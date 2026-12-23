@@ -1,0 +1,33 @@
+
+> briefready-frontend@1.0.0 test:provenance
+> node --test tests/*.mjs
+
+✔ graph includes neighbors, no dangling edges (4.252143ms)
+✔ search and bounds do not produce dangling links (0.605654ms)
+✔ cycle detection identifies only cyclic dependency nodes (0.655497ms)
+✔ IDs are local, not identity (2.278024ms)
+✔ impact follows inferred dependencies and explicit deliverables (1.281406ms)
+✔ renamed requirements require manual matching (0.376427ms)
+✔ deliverable and question changes require review even when scope does not change (2.074668ms)
+✔ changed numeric bounds and inferred links require review independently of requirement IDs (0.558221ms)
+✔ local mode explicitly selects its own endpoint (4.052192ms)
+✔ a provider-mode request cannot silently become a local response (1.858486ms)
+✔ local mode refuses unlabelled or provider responses (1.134558ms)
+✔ local omissions must match the exact submitted UTF-16 source (0.968214ms)
+✔ unedited confirmed scope has evidence references (3.1976ms)
+✔ edited and newly added scope are not confirmed (2.291283ms)
+✔ edited confirmed deliverable is suggested (0.71107ms)
+✔ modified overview is labelled (0.844464ms)
+✔ evidence is exported (1.003932ms)
+✔ trace includes only verified evidence and linked items (1.755666ms)
+✔ spreadsheet formula cells are escaped (0.594223ms)
+✔ readiness cannot override blockers (0.583791ms)
+✔ per-item review rejects mixed and incomplete decisions (0.492001ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 258.229511

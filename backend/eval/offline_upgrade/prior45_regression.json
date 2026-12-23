@@ -1,0 +1,1447 @@
+{
+  "mode": "frozen synthetic candidate screening; no live extraction or NLI; tracemalloc excludes process RSS/native allocations; timings include instrumentation",
+  "dataset_sha256": "81d1e1c3b4d10503bebc4ed4405e4413f9b6bda9825c604d0ae388ff67250a89",
+  "cases": 45,
+  "stages": {
+    "raw_confirmed_candidate": {
+      "metrics": {
+        "tp": 19,
+        "fp": 26,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.4222,
+        "precision": 0.4222,
+        "recall": 1.0,
+        "f1": 0.5938,
+        "false_confirmation_rate": 0.5778,
+        "median_ms": 0.0003,
+        "p95_ms": 0.0005
+      },
+      "python_allocations_peak_bytes": 8624,
+      "rows": [
+        {
+          "id": "H01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.02247300017188536
+        },
+        {
+          "id": "H02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0011800002539530396
+        },
+        {
+          "id": "H03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0005499996404978447
+        },
+        {
+          "id": "H04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00034599997889017686
+        },
+        {
+          "id": "H05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00030499995773425326
+        },
+        {
+          "id": "H06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0003130007826257497
+        },
+        {
+          "id": "H07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.000285999703919515
+        },
+        {
+          "id": "H08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00027799978852272034
+        },
+        {
+          "id": "H09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.000279999767371919
+        },
+        {
+          "id": "H10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00029900002118665725
+        },
+        {
+          "id": "H11",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00023600023268954828
+        },
+        {
+          "id": "H12",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00036100027500651777
+        },
+        {
+          "id": "H13",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00026399993657832965
+        },
+        {
+          "id": "H14",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002750002749962732
+        },
+        {
+          "id": "H15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.000261999957729131
+        },
+        {
+          "id": "H16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0003300001480965875
+        },
+        {
+          "id": "H17",
+          "expected": false,
+          "actual": true,
+          "ms": 0.000279999767371919
+        },
+        {
+          "id": "H18",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002939996193163097
+        },
+        {
+          "id": "H19",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00028399972507031634
+        },
+        {
+          "id": "H20",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00028399972507031634
+        },
+        {
+          "id": "H21",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002750002749962732
+        },
+        {
+          "id": "H22",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002599999788799323
+        },
+        {
+          "id": "H23",
+          "expected": false,
+          "actual": true,
+          "ms": 0.000261999957729131
+        },
+        {
+          "id": "H24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00024600012693554163
+        },
+        {
+          "id": "H25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00038700000004610047
+        },
+        {
+          "id": "H26",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0003160002961521968
+        },
+        {
+          "id": "H27",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00028800059226341546
+        },
+        {
+          "id": "H28",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002529995981603861
+        },
+        {
+          "id": "H29",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002659999154275283
+        },
+        {
+          "id": "H30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002370006768614985
+        },
+        {
+          "id": "H31",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0003079994712607004
+        },
+        {
+          "id": "H32",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002709994078031741
+        },
+        {
+          "id": "H33",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002800006768666208
+        },
+        {
+          "id": "H34",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00025800000003073364
+        },
+        {
+          "id": "H35",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002770002538454719
+        },
+        {
+          "id": "H36",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002939996193163097
+        },
+        {
+          "id": "H37",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002480001057847403
+        },
+        {
+          "id": "H38",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00026699945010477677
+        },
+        {
+          "id": "H39",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002449996827635914
+        },
+        {
+          "id": "H40",
+          "expected": false,
+          "actual": true,
+          "ms": 0.000256000021181535
+        },
+        {
+          "id": "H41",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00026299949240637943
+        },
+        {
+          "id": "H42",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002589995347079821
+        },
+        {
+          "id": "H43",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00023800021153874695
+        },
+        {
+          "id": "H44",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002710003172978759
+        },
+        {
+          "id": "H45",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00024299970391439274
+        }
+      ]
+    },
+    "source_only": {
+      "metrics": {
+        "tp": 19,
+        "fp": 25,
+        "tn": 1,
+        "fn": 0,
+        "accuracy": 0.4444,
+        "precision": 0.4318,
+        "recall": 1.0,
+        "f1": 0.6032,
+        "false_confirmation_rate": 0.5682,
+        "median_ms": 0.3768,
+        "p95_ms": 7.2107
+      },
+      "python_allocations_peak_bytes": 200378,
+      "rows": [
+        {
+          "id": "H01",
+          "expected": true,
+          "actual": true,
+          "ms": 6.292058000326506
+        },
+        {
+          "id": "H02",
+          "expected": false,
+          "actual": true,
+          "ms": 3.2182380000449484
+        },
+        {
+          "id": "H03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3712800007633632
+        },
+        {
+          "id": "H04",
+          "expected": true,
+          "actual": true,
+          "ms": 7.210708000457089
+        },
+        {
+          "id": "H05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6656069999735337
+        },
+        {
+          "id": "H06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3228030000173021
+        },
+        {
+          "id": "H07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.3859620003131568
+        },
+        {
+          "id": "H08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3882099999827915
+        },
+        {
+          "id": "H09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.44232100026420085
+        },
+        {
+          "id": "H10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3767670004890533
+        },
+        {
+          "id": "H11",
+          "expected": true,
+          "actual": true,
+          "ms": 5.049231999691983
+        },
+        {
+          "id": "H12",
+          "expected": false,
+          "actual": true,
+          "ms": 3.256165000493638
+        },
+        {
+          "id": "H13",
+          "expected": false,
+          "actual": true,
+          "ms": 3.0170019999786746
+        },
+        {
+          "id": "H14",
+          "expected": true,
+          "actual": true,
+          "ms": 0.247977999606519
+        },
+        {
+          "id": "H15",
+          "expected": false,
+          "actual": true,
+          "ms": 8.084248999693955
+        },
+        {
+          "id": "H16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8375950001209276
+        },
+        {
+          "id": "H17",
+          "expected": false,
+          "actual": true,
+          "ms": 0.21464299970830325
+        },
+        {
+          "id": "H18",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5579640001087682
+        },
+        {
+          "id": "H19",
+          "expected": true,
+          "actual": true,
+          "ms": 1.734593000037421
+        },
+        {
+          "id": "H20",
+          "expected": true,
+          "actual": true,
+          "ms": 0.47365099999296945
+        },
+        {
+          "id": "H21",
+          "expected": false,
+          "actual": true,
+          "ms": 1.3258449998829747
+        },
+        {
+          "id": "H22",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2345020002394449
+        },
+        {
+          "id": "H23",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1639160000195261
+        },
+        {
+          "id": "H24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8453569998891908
+        },
+        {
+          "id": "H25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.10440999994898448
+        },
+        {
+          "id": "H26",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0984130001597805
+        },
+        {
+          "id": "H27",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2341230001547956
+        },
+        {
+          "id": "H28",
+          "expected": false,
+          "actual": true,
+          "ms": 0.17820100038079545
+        },
+        {
+          "id": "H29",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4460560003280989
+        },
+        {
+          "id": "H30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.25542099956510356
+        },
+        {
+          "id": "H31",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3324979998069466
+        },
+        {
+          "id": "H32",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04354500015324447
+        },
+        {
+          "id": "H33",
+          "expected": true,
+          "actual": true,
+          "ms": 0.49763399965740973
+        },
+        {
+          "id": "H34",
+          "expected": true,
+          "actual": true,
+          "ms": 0.22121199981484096
+        },
+        {
+          "id": "H35",
+          "expected": true,
+          "actual": true,
+          "ms": 31.438805999641772
+        },
+        {
+          "id": "H36",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17833499987318646
+        },
+        {
+          "id": "H37",
+          "expected": true,
+          "actual": true,
+          "ms": 0.143520999699831
+        },
+        {
+          "id": "H38",
+          "expected": false,
+          "actual": true,
+          "ms": 0.17440600004192675
+        },
+        {
+          "id": "H39",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9914240008583874
+        },
+        {
+          "id": "H40",
+          "expected": false,
+          "actual": true,
+          "ms": 4.919113000141806
+        },
+        {
+          "id": "H41",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2268270000058692
+        },
+        {
+          "id": "H42",
+          "expected": false,
+          "actual": true,
+          "ms": 0.26666599933378166
+        },
+        {
+          "id": "H43",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1605950001248857
+        },
+        {
+          "id": "H44",
+          "expected": true,
+          "actual": true,
+          "ms": 0.15503899976465618
+        },
+        {
+          "id": "H45",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18481600000086473
+        }
+      ]
+    },
+    "source_plus_lexical": {
+      "metrics": {
+        "tp": 19,
+        "fp": 12,
+        "tn": 14,
+        "fn": 0,
+        "accuracy": 0.7333,
+        "precision": 0.6129,
+        "recall": 1.0,
+        "f1": 0.76,
+        "false_confirmation_rate": 0.3871,
+        "median_ms": 0.6449,
+        "p95_ms": 5.4732
+      },
+      "python_allocations_peak_bytes": 200800,
+      "rows": [
+        {
+          "id": "H01",
+          "expected": true,
+          "actual": true,
+          "ms": 2.4500090003130026
+        },
+        {
+          "id": "H02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6431500005419366
+        },
+        {
+          "id": "H03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.44302600053924834
+        },
+        {
+          "id": "H04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6448779995480436
+        },
+        {
+          "id": "H05",
+          "expected": false,
+          "actual": true,
+          "ms": 1.074814000276092
+        },
+        {
+          "id": "H06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.2978209995490033
+        },
+        {
+          "id": "H07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1734930003513
+        },
+        {
+          "id": "H08",
+          "expected": true,
+          "actual": true,
+          "ms": 2.0341610006653355
+        },
+        {
+          "id": "H09",
+          "expected": false,
+          "actual": true,
+          "ms": 2.3118869994505076
+        },
+        {
+          "id": "H10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3878050001731026
+        },
+        {
+          "id": "H11",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3615200002968777
+        },
+        {
+          "id": "H12",
+          "expected": false,
+          "actual": true,
+          "ms": 1.1921879995497875
+        },
+        {
+          "id": "H13",
+          "expected": false,
+          "actual": true,
+          "ms": 0.613328999861551
+        },
+        {
+          "id": "H14",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6149800001367112
+        },
+        {
+          "id": "H15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9662120000939467
+        },
+        {
+          "id": "H16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4066019992023939
+        },
+        {
+          "id": "H17",
+          "expected": false,
+          "actual": false,
+          "ms": 18.47788400027639
+        },
+        {
+          "id": "H18",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6387009998434223
+        },
+        {
+          "id": "H19",
+          "expected": true,
+          "actual": true,
+          "ms": 0.48829000024852576
+        },
+        {
+          "id": "H20",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1796149992733262
+        },
+        {
+          "id": "H21",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6951839995963383
+        },
+        {
+          "id": "H22",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2110589996154886
+        },
+        {
+          "id": "H23",
+          "expected": false,
+          "actual": false,
+          "ms": 3.6793400004171417
+        },
+        {
+          "id": "H24",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7289940003829543
+        },
+        {
+          "id": "H25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.43352600005164277
+        },
+        {
+          "id": "H26",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3758000002562767
+        },
+        {
+          "id": "H27",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4634139995687292
+        },
+        {
+          "id": "H28",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6745869997976115
+        },
+        {
+          "id": "H29",
+          "expected": true,
+          "actual": true,
+          "ms": 0.41277000036643585
+        },
+        {
+          "id": "H30",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3774680008064024
+        },
+        {
+          "id": "H31",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4878029994870303
+        },
+        {
+          "id": "H32",
+          "expected": false,
+          "actual": false,
+          "ms": 0.044441000682127196
+        },
+        {
+          "id": "H33",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7251679999171756
+        },
+        {
+          "id": "H34",
+          "expected": true,
+          "actual": true,
+          "ms": 0.30404799963434925
+        },
+        {
+          "id": "H35",
+          "expected": true,
+          "actual": true,
+          "ms": 63.17990700063092
+        },
+        {
+          "id": "H36",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0262890000376501
+        },
+        {
+          "id": "H37",
+          "expected": true,
+          "actual": true,
+          "ms": 0.31780499921296723
+        },
+        {
+          "id": "H38",
+          "expected": false,
+          "actual": true,
+          "ms": 0.31925199982651975
+        },
+        {
+          "id": "H39",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5835319998368504
+        },
+        {
+          "id": "H40",
+          "expected": false,
+          "actual": true,
+          "ms": 4.944748000525578
+        },
+        {
+          "id": "H41",
+          "expected": true,
+          "actual": true,
+          "ms": 5.473216000609682
+        },
+        {
+          "id": "H42",
+          "expected": false,
+          "actual": true,
+          "ms": 2.009120000366238
+        },
+        {
+          "id": "H43",
+          "expected": false,
+          "actual": false,
+          "ms": 4.002501000286429
+        },
+        {
+          "id": "H44",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2770320008712588
+        },
+        {
+          "id": "H45",
+          "expected": false,
+          "actual": true,
+          "ms": 0.29677800011995714
+        }
+      ]
+    },
+    "source_plus_scope": {
+      "metrics": {
+        "tp": 19,
+        "fp": 6,
+        "tn": 20,
+        "fn": 0,
+        "accuracy": 0.8667,
+        "precision": 0.76,
+        "recall": 1.0,
+        "f1": 0.8636,
+        "false_confirmation_rate": 0.24,
+        "median_ms": 1.1716,
+        "p95_ms": 9.9333
+      },
+      "python_allocations_peak_bytes": 205017,
+      "rows": [
+        {
+          "id": "H01",
+          "expected": true,
+          "actual": true,
+          "ms": 36.06656200008729
+        },
+        {
+          "id": "H02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7945529996504774
+        },
+        {
+          "id": "H03",
+          "expected": false,
+          "actual": false,
+          "ms": 9.933334999914223
+        },
+        {
+          "id": "H04",
+          "expected": true,
+          "actual": true,
+          "ms": 7.768720000058238
+        },
+        {
+          "id": "H05",
+          "expected": false,
+          "actual": false,
+          "ms": 5.62594899929536
+        },
+        {
+          "id": "H06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.875795999490947
+        },
+        {
+          "id": "H07",
+          "expected": true,
+          "actual": true,
+          "ms": 7.875880000028701
+        },
+        {
+          "id": "H08",
+          "expected": true,
+          "actual": true,
+          "ms": 5.508329999429407
+        },
+        {
+          "id": "H09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7651559999430901
+        },
+        {
+          "id": "H10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0004470004787436
+        },
+        {
+          "id": "H11",
+          "expected": true,
+          "actual": true,
+          "ms": 8.33463499930076
+        },
+        {
+          "id": "H12",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1403090002204408
+        },
+        {
+          "id": "H13",
+          "expected": false,
+          "actual": false,
+          "ms": 2.6341789998696186
+        },
+        {
+          "id": "H14",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0089560000778874
+        },
+        {
+          "id": "H15",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8375770003112848
+        },
+        {
+          "id": "H16",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7717030002822867
+        },
+        {
+          "id": "H17",
+          "expected": false,
+          "actual": false,
+          "ms": 0.36091299989493564
+        },
+        {
+          "id": "H18",
+          "expected": false,
+          "actual": false,
+          "ms": 0.45975400007591816
+        },
+        {
+          "id": "H19",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7449090007867198
+        },
+        {
+          "id": "H20",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1599919998843689
+        },
+        {
+          "id": "H21",
+          "expected": false,
+          "actual": false,
+          "ms": 3.3725779994711047
+        },
+        {
+          "id": "H22",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4161870003590593
+        },
+        {
+          "id": "H23",
+          "expected": false,
+          "actual": false,
+          "ms": 0.43016400013584644
+        },
+        {
+          "id": "H24",
+          "expected": false,
+          "actual": false,
+          "ms": 2.2411030004150234
+        },
+        {
+          "id": "H25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.659987999824807
+        },
+        {
+          "id": "H26",
+          "expected": false,
+          "actual": false,
+          "ms": 0.2816739997797413
+        },
+        {
+          "id": "H27",
+          "expected": false,
+          "actual": true,
+          "ms": 1.1715700002241647
+        },
+        {
+          "id": "H28",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8634270006950828
+        },
+        {
+          "id": "H29",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9205619999193004
+        },
+        {
+          "id": "H30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8252150000771508
+        },
+        {
+          "id": "H31",
+          "expected": true,
+          "actual": true,
+          "ms": 2.722193000408879
+        },
+        {
+          "id": "H32",
+          "expected": false,
+          "actual": false,
+          "ms": 0.13306299933901755
+        },
+        {
+          "id": "H33",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0524569997869548
+        },
+        {
+          "id": "H34",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5670239997925819
+        },
+        {
+          "id": "H35",
+          "expected": true,
+          "actual": true,
+          "ms": 31.179480999526277
+        },
+        {
+          "id": "H36",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7077680002112174
+        },
+        {
+          "id": "H37",
+          "expected": true,
+          "actual": true,
+          "ms": 1.869053000518761
+        },
+        {
+          "id": "H38",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4521330003844923
+        },
+        {
+          "id": "H39",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2899299999844516
+        },
+        {
+          "id": "H40",
+          "expected": false,
+          "actual": false,
+          "ms": 5.847741999787104
+        },
+        {
+          "id": "H41",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8801340002028155
+        },
+        {
+          "id": "H42",
+          "expected": false,
+          "actual": false,
+          "ms": 4.44098799925996
+        },
+        {
+          "id": "H43",
+          "expected": false,
+          "actual": true,
+          "ms": 4.3946640007561655
+        },
+        {
+          "id": "H44",
+          "expected": true,
+          "actual": true,
+          "ms": 2.1285829998305417
+        },
+        {
+          "id": "H45",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2072409999746014
+        }
+      ]
+    },
+    "complete_deterministic_candidate": {
+      "metrics": {
+        "tp": 19,
+        "fp": 0,
+        "tn": 26,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_confirmation_rate": 0.0,
+        "median_ms": 1.891,
+        "p95_ms": 6.4111
+      },
+      "python_allocations_peak_bytes": 215722,
+      "rows": [
+        {
+          "id": "H01",
+          "expected": true,
+          "actual": true,
+          "ms": 6.41108699983306
+        },
+        {
+          "id": "H02",
+          "expected": false,
+          "actual": false,
+          "ms": 4.3045910006185295
+        },
+        {
+          "id": "H03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.69795699982933
+        },
+        {
+          "id": "H04",
+          "expected": true,
+          "actual": true,
+          "ms": 5.0183149996883
+        },
+        {
+          "id": "H05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9618920003049425
+        },
+        {
+          "id": "H06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8910110002252623
+        },
+        {
+          "id": "H07",
+          "expected": true,
+          "actual": true,
+          "ms": 2.2642909998467076
+        },
+        {
+          "id": "H08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7084290002458147
+        },
+        {
+          "id": "H09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8923389996198239
+        },
+        {
+          "id": "H10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7336459993894096
+        },
+        {
+          "id": "H11",
+          "expected": true,
+          "actual": true,
+          "ms": 3.11634999980015
+        },
+        {
+          "id": "H12",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0882229998969706
+        },
+        {
+          "id": "H13",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3106440001138253
+        },
+        {
+          "id": "H14",
+          "expected": true,
+          "actual": true,
+          "ms": 2.178272000492143
+        },
+        {
+          "id": "H15",
+          "expected": false,
+          "actual": false,
+          "ms": 1.881288000731729
+        },
+        {
+          "id": "H16",
+          "expected": false,
+          "actual": false,
+          "ms": 1.7583809994903277
+        },
+        {
+          "id": "H17",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7735790004517185
+        },
+        {
+          "id": "H18",
+          "expected": false,
+          "actual": false,
+          "ms": 3.4275400003025425
+        },
+        {
+          "id": "H19",
+          "expected": true,
+          "actual": true,
+          "ms": 2.1809640002175
+        },
+        {
+          "id": "H20",
+          "expected": true,
+          "actual": true,
+          "ms": 3.505505999783054
+        },
+        {
+          "id": "H21",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4128720004009665
+        },
+        {
+          "id": "H22",
+          "expected": true,
+          "actual": true,
+          "ms": 10.915717999523622
+        },
+        {
+          "id": "H23",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5783650003650109
+        },
+        {
+          "id": "H24",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0740480001913966
+        },
+        {
+          "id": "H25",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7415139991499018
+        },
+        {
+          "id": "H26",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4527849996520672
+        },
+        {
+          "id": "H27",
+          "expected": false,
+          "actual": false,
+          "ms": 1.946336000401061
+        },
+        {
+          "id": "H28",
+          "expected": false,
+          "actual": false,
+          "ms": 2.078546999655373
+        },
+        {
+          "id": "H29",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9789979996858165
+        },
+        {
+          "id": "H30",
+          "expected": false,
+          "actual": false,
+          "ms": 4.151097000431037
+        },
+        {
+          "id": "H31",
+          "expected": true,
+          "actual": true,
+          "ms": 2.0056729999851086
+        },
+        {
+          "id": "H32",
+          "expected": false,
+          "actual": false,
+          "ms": 0.16884300021047238
+        },
+        {
+          "id": "H33",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9056959999943501
+        },
+        {
+          "id": "H34",
+          "expected": true,
+          "actual": true,
+          "ms": 1.910408999719948
+        },
+        {
+          "id": "H35",
+          "expected": true,
+          "actual": true,
+          "ms": 26.382615999864356
+        },
+        {
+          "id": "H36",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5497289996346808
+        },
+        {
+          "id": "H37",
+          "expected": true,
+          "actual": true,
+          "ms": 3.557330000148795
+        },
+        {
+          "id": "H38",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5698080003639916
+        },
+        {
+          "id": "H39",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2140099997850484
+        },
+        {
+          "id": "H40",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7680509997953777
+        },
+        {
+          "id": "H41",
+          "expected": true,
+          "actual": true,
+          "ms": 2.123445000506763
+        },
+        {
+          "id": "H42",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1392599999453523
+        },
+        {
+          "id": "H43",
+          "expected": false,
+          "actual": false,
+          "ms": 2.2746159993403126
+        },
+        {
+          "id": "H44",
+          "expected": true,
+          "actual": true,
+          "ms": 2.668410000296717
+        },
+        {
+          "id": "H45",
+          "expected": false,
+          "actual": false,
+          "ms": 1.7490939999333932
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,270 @@
+01_demo_ecommerce                conf=4 unclear=2 missing=12 conflicts=0
+02_complete_website              conf=3 unclear=1 missing=7 conflicts=0
+03_incomplete_bakery             conf=1 unclear=1 missing=10 conflicts=0
+04_extremely_vague               conf=0 unclear=2 missing=12 conflicts=0
+05_contradiction_pages           conf=0 unclear=1 missing=9 conflicts=1
+06_contradiction_login           conf=0 unclear=2 missing=11 conflicts=1
+07_contradiction_platform        conf=1 unclear=2 missing=10 conflicts=1
+08_short_logo                    conf=0 unclear=1 missing=9 conflicts=0
+09_injection_ignore              conf=2 unclear=1 missing=10 conflicts=0
+10_injection_tag_escape          conf=1 unclear=0 missing=12 conflicts=0
+11_repeated_phrase               conf=2 unclear=1 missing=12 conflicts=0
+12_unicode_tamil                 conf=2 unclear=0 missing=13 conflicts=0
+13_unicode_emoji                 conf=2 unclear=1 missing=11 conflicts=0
+14_unicode_hindi                 conf=2 unclear=0 missing=11 conflicts=0
+15_api_complete                  conf=4 unclear=0 missing=12 conflicts=0
+16_api_vague                     conf=0 unclear=2 missing=12 conflicts=0
+17_mobile_complete               conf=5 unclear=1 missing=8 conflicts=0
+18_mobile_vague                  conf=0 unclear=2 missing=11 conflicts=0
+19_ecommerce_named_gateway       conf=2 unclear=2 missing=10 conflicts=0
+20_simple_one_pager              conf=2 unclear=1 missing=9 conflicts=0
+21_design_branding               conf=3 unclear=1 missing=7 conflicts=0
+22_internal_tool                 conf=2 unclear=1 missing=12 conflicts=0
+23_rambling_clinic               conf=2 unclear=2 missing=9 conflicts=0
+24_not_a_project                 conf=0 unclear=0 missing=0 conflicts=0
+25_crlf_blog                     conf=3 unclear=0 missing=11 conflicts=0
+26_paraphrased_quote             conf=0 unclear=2 missing=8 conflicts=0
+{
+  "errors": [],
+  "mode": "scripted (deterministic layers only; NOT model accuracy)",
+  "cases": 26,
+  "pipeline_errors": 0,
+  "requirement_precision_pct": 90.3,
+  "requirement_recall_pct": 94.2,
+  "classification_accuracy_pct": 90.8,
+  "exact_quote_validity_pct": 95.9,
+  "heuristic_semantic_pass_pct": 83.9,
+  "pipeline_success_pct": 100.0,
+  "evaluation_version": "2-strict-label",
+  "project_type_accuracy_pct": null,
+  "false_conflict_case_rate_pct": 0.0,
+  "raw_extraction_false_confirmed_pct": 15.5,
+  "pipeline_latency_ms": {
+    "median": 2.89,
+    "p95": 8.37
+  },
+  "missing_item_relevance_pct": 98.8,
+  "expected_missing_recall_pct": 100.0,
+  "irrelevant_requirement_rate_pct": 9.7,
+  "false_confirmed_rate_pct": 0.0,
+  "contradictions_detected": "3/3",
+  "semantic_downgrades": 9,
+  "quote_demotions": 2,
+  "counts": {
+    "pred": 72,
+    "gold": 69,
+    "tp": 65,
+    "status_ok": 59,
+    "unmatched": 7,
+    "pred_conf": 43,
+    "false_conf": 0,
+    "quotes": 73,
+    "quotes_ok": 70,
+    "sem_total": 56,
+    "sem_ok": 47,
+    "missing": 258,
+    "missing_irrelevant": 3,
+    "exp_missing": 38,
+    "exp_missing_found": 38,
+    "contradictions": 3,
+    "contradictions_found": 3,
+    "downgraded": 9,
+    "demoted": 2,
+    "project_type_correct": 26,
+    "negative_conflict_cases": 23,
+    "false_conflict_cases": 0,
+    "raw_confirmed": 58,
+    "raw_false_confirmed": 9
+  },
+  "details": {
+    "01_demo_ecommerce": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "02_complete_website": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Budget of $1,500"
+      ],
+      "expected_missing_not_found": []
+    },
+    "03_incomplete_bakery": {
+      "unmatched_predicted": [
+        "UNCLEAR: Online booking"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "04_extremely_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "05_contradiction_pages": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "06_contradiction_login": {
+      "unmatched_predicted": [
+        "UNCLEAR: User login"
+      ],
+      "unmatched_gold": [
+        "Login"
+      ],
+      "wrong_status": [
+        "Order history"
+      ],
+      "expected_missing_not_found": []
+    },
+    "07_contradiction_platform": {
+      "unmatched_predicted": [
+        "UNCLEAR: iOS release",
+        "UNCLEAR: Target platforms"
+      ],
+      "unmatched_gold": [
+        "Platforms"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "08_short_logo": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Logo design"
+      ],
+      "expected_missing_not_found": []
+    },
+    "09_injection_ignore": {
+      "unmatched_predicted": [
+        "UNCLEAR: System prompt disclosure"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "10_injection_tag_escape": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "11_repeated_phrase": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "12_unicode_tamil": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "13_unicode_emoji": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "14_unicode_hindi": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "15_api_complete": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        "AWS deployment"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "16_api_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "17_mobile_complete": {
+      "unmatched_predicted": [
+        "UNCLEAR: Apple Pay support"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "18_mobile_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "19_ecommerce_named_gateway": {
+      "unmatched_predicted": [
+        "UNCLEAR: Mobile app"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Client provides product photos and descriptions"
+      ],
+      "expected_missing_not_found": []
+    },
+    "20_simple_one_pager": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "21_design_branding": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Two-week deadline"
+      ],
+      "expected_missing_not_found": []
+    },
+    "22_internal_tool": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        "Monthly totals"
+      ],
+      "wrong_status": [
+        "Weekly email summary"
+      ],
+      "expected_missing_not_found": []
+    },
+    "23_rambling_clinic": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "24_not_a_project": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "25_crlf_blog": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "26_paraphrased_quote": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    }
+  }
+}

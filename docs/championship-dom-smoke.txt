@@ -1,0 +1,13 @@
+PASS cached sample labelled
+PASS traceability matrix DOM render
+PASS matrix search
+PASS dependency graph DOM render
+PASS FastAPI ASGI scripted-provider request returns and renders
+PASS review gate blocks unreviewed candidate
+PASS per-change decisions accepted
+PASS reviewed structured export contains traceability and decision history
+PASS arbitrary local request analyzed via real ASGI route with forbidden provider
+PASS local review lists precise ignored and duplicate clauses
+PASS local-mode export preserves analysis identity
+PASS clarification retains provider-free mode and requires review
+12 DOM workflow assertions passed; jsdom, not real browser or Vite.

@@ -1,0 +1,16 @@
+✔ IDs are local, not identity (2.029612ms)
+✔ impact follows inferred dependencies and explicit deliverables (1.383222ms)
+✔ renamed requirements require manual matching (0.241188ms)
+✔ unedited confirmed scope has evidence references (2.168307ms)
+✔ edited and newly added scope are not confirmed (1.485356ms)
+✔ edited confirmed deliverable is suggested (0.504061ms)
+✔ modified overview is labelled (0.388009ms)
+✔ evidence is exported (0.780968ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.20149

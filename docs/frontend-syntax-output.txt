@@ -1,0 +1,1 @@
+All frontend JS/JSX parsed; not a Vite build or browser test.

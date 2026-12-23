@@ -1,0 +1,24 @@
+✔ graph includes neighbors, no dangling edges (3.991896ms)
+✔ search and bounds do not produce dangling links (0.543119ms)
+✔ cycle detection identifies only cyclic dependency nodes (0.445358ms)
+✔ IDs are local, not identity (1.433163ms)
+✔ impact follows inferred dependencies and explicit deliverables (0.993195ms)
+✔ renamed requirements require manual matching (0.320317ms)
+✔ deliverable and question changes require review even when scope does not change (0.456375ms)
+✔ unedited confirmed scope has evidence references (1.878049ms)
+✔ edited and newly added scope are not confirmed (1.430213ms)
+✔ edited confirmed deliverable is suggested (0.550502ms)
+✔ modified overview is labelled (0.539715ms)
+✔ evidence is exported (1.083249ms)
+✔ trace includes only verified evidence and linked items (1.231424ms)
+✔ spreadsheet formula cells are escaped (0.61179ms)
+✔ readiness cannot override blockers (0.616157ms)
+✔ per-item review rejects mixed and incomplete decisions (0.443937ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.417425

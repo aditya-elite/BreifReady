@@ -1,0 +1,1297 @@
+{
+  "mode": "frozen synthetic candidate screening; no live extraction or NLI; tracemalloc excludes process RSS/native allocations; timings include instrumentation",
+  "dataset_sha256": "5391f5b7e049cc3a2af7b969f9559f1116f881b4eb7120b104428beddbbea050",
+  "cases": 40,
+  "stages": {
+    "raw_confirmed_candidate": {
+      "metrics": {
+        "tp": 16,
+        "fp": 24,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.4,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714,
+        "false_confirmation_rate": 0.6,
+        "median_ms": 0.0002,
+        "p95_ms": 0.0004
+      },
+      "python_allocations_peak_bytes": 7608,
+      "rows": [
+        {
+          "id": "X01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0033360000202264928
+        },
+        {
+          "id": "X02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0007249999498526449
+        },
+        {
+          "id": "X03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0003549999973984086
+        },
+        {
+          "id": "X04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00021299996433299384
+        },
+        {
+          "id": "X05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018500003307053703
+        },
+        {
+          "id": "X06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00023600000531587284
+        },
+        {
+          "id": "X07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017399997886968777
+        },
+        {
+          "id": "X08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "X09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001650000172048749
+        },
+        {
+          "id": "X10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001800000291041215
+        },
+        {
+          "id": "X11",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014200003306541475
+        },
+        {
+          "id": "X12",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00020899994979117764
+        },
+        {
+          "id": "X13",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001419999762219959
+        },
+        {
+          "id": "X14",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017399997886968777
+        },
+        {
+          "id": "X15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015199998415482696
+        },
+        {
+          "id": "X16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017000002117129043
+        },
+        {
+          "id": "X17",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017000002117129043
+        },
+        {
+          "id": "X18",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "X19",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018200000795332016
+        },
+        {
+          "id": "X20",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013699997225558036
+        },
+        {
+          "id": "X21",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001679999854786729
+        },
+        {
+          "id": "X22",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00015900002381386003
+        },
+        {
+          "id": "X23",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001829999973779195
+        },
+        {
+          "id": "X24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016199999208765803
+        },
+        {
+          "id": "X25",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018200000795332016
+        },
+        {
+          "id": "X26",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018399998680251883
+        },
+        {
+          "id": "X27",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00019899999870176543
+        },
+        {
+          "id": "X28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014000005421621609
+        },
+        {
+          "id": "X29",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001459999907638121
+        },
+        {
+          "id": "X30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "X31",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018200000795332016
+        },
+        {
+          "id": "X32",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001690000317466911
+        },
+        {
+          "id": "X33",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017799999341150397
+        },
+        {
+          "id": "X34",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001650000172048749
+        },
+        {
+          "id": "X35",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017299998944508843
+        },
+        {
+          "id": "X36",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017299998944508843
+        },
+        {
+          "id": "X37",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017400003571310663
+        },
+        {
+          "id": "X38",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001720000000204891
+        },
+        {
+          "id": "X39",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001709999537524709
+        },
+        {
+          "id": "X40",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013599998283098103
+        }
+      ]
+    },
+    "source_only": {
+      "metrics": {
+        "tp": 16,
+        "fp": 24,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.4,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714,
+        "false_confirmation_rate": 0.6,
+        "median_ms": 0.3953,
+        "p95_ms": 0.7354
+      },
+      "python_allocations_peak_bytes": 24253,
+      "rows": [
+        {
+          "id": "X01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.982072999988759
+        },
+        {
+          "id": "X02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3472079999937705
+        },
+        {
+          "id": "X03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17985599998837642
+        },
+        {
+          "id": "X04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.36635100002513354
+        },
+        {
+          "id": "X05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3610870000443356
+        },
+        {
+          "id": "X06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2929219999714405
+        },
+        {
+          "id": "X07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3207980000183852
+        },
+        {
+          "id": "X08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.20244600000296487
+        },
+        {
+          "id": "X09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.41790699998500713
+        },
+        {
+          "id": "X10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3704080000375143
+        },
+        {
+          "id": "X11",
+          "expected": false,
+          "actual": true,
+          "ms": 0.26594700000259763
+        },
+        {
+          "id": "X12",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3492470000310277
+        },
+        {
+          "id": "X13",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17666799999460636
+        },
+        {
+          "id": "X14",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6574359999831358
+        },
+        {
+          "id": "X15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3449280000040744
+        },
+        {
+          "id": "X16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5936370000085844
+        },
+        {
+          "id": "X17",
+          "expected": true,
+          "actual": true,
+          "ms": 0.33811299999797484
+        },
+        {
+          "id": "X18",
+          "expected": true,
+          "actual": true,
+          "ms": 0.18821199995500137
+        },
+        {
+          "id": "X19",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6910960000254818
+        },
+        {
+          "id": "X20",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3559340000265365
+        },
+        {
+          "id": "X21",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6240890000412946
+        },
+        {
+          "id": "X22",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3922110000189605
+        },
+        {
+          "id": "X23",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3143359999739914
+        },
+        {
+          "id": "X24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.575765999997202
+        },
+        {
+          "id": "X25",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4548919999933787
+        },
+        {
+          "id": "X26",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2904419999936181
+        },
+        {
+          "id": "X27",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3931449999754477
+        },
+        {
+          "id": "X28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6559189999961745
+        },
+        {
+          "id": "X29",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5316710000329294
+        },
+        {
+          "id": "X30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5406800000287149
+        },
+        {
+          "id": "X31",
+          "expected": false,
+          "actual": true,
+          "ms": 0.44861899999659727
+        },
+        {
+          "id": "X32",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5210130000250501
+        },
+        {
+          "id": "X33",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7353729999977077
+        },
+        {
+          "id": "X34",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4645550000077492
+        },
+        {
+          "id": "X35",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3973920000248654
+        },
+        {
+          "id": "X36",
+          "expected": false,
+          "actual": true,
+          "ms": 0.47768900003575254
+        },
+        {
+          "id": "X37",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5226170000014463
+        },
+        {
+          "id": "X38",
+          "expected": true,
+          "actual": true,
+          "ms": 0.32781800001657757
+        },
+        {
+          "id": "X39",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7790469999804372
+        },
+        {
+          "id": "X40",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4699060000348254
+        }
+      ]
+    },
+    "source_plus_lexical": {
+      "metrics": {
+        "tp": 16,
+        "fp": 24,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.4,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714,
+        "false_confirmation_rate": 0.6,
+        "median_ms": 0.7617,
+        "p95_ms": 1.1363
+      },
+      "python_allocations_peak_bytes": 15712,
+      "rows": [
+        {
+          "id": "X01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9793300000069394
+        },
+        {
+          "id": "X02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0633520000169483
+        },
+        {
+          "id": "X03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5542850000210819
+        },
+        {
+          "id": "X04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7214789999920868
+        },
+        {
+          "id": "X05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6473839999898701
+        },
+        {
+          "id": "X06",
+          "expected": false,
+          "actual": true,
+          "ms": 1.0722910000140473
+        },
+        {
+          "id": "X07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8299880000208759
+        },
+        {
+          "id": "X08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.49345600001515777
+        },
+        {
+          "id": "X09",
+          "expected": false,
+          "actual": true,
+          "ms": 1.0112630000094214
+        },
+        {
+          "id": "X10",
+          "expected": false,
+          "actual": true,
+          "ms": 1.2077410000301825
+        },
+        {
+          "id": "X11",
+          "expected": false,
+          "actual": true,
+          "ms": 1.039250000019365
+        },
+        {
+          "id": "X12",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7547829999907663
+        },
+        {
+          "id": "X13",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4958320000127969
+        },
+        {
+          "id": "X14",
+          "expected": false,
+          "actual": true,
+          "ms": 1.1362810000150603
+        },
+        {
+          "id": "X15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9651290000078916
+        },
+        {
+          "id": "X16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6475759999489128
+        },
+        {
+          "id": "X17",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6856380000499485
+        },
+        {
+          "id": "X18",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7153270000230805
+        },
+        {
+          "id": "X19",
+          "expected": false,
+          "actual": true,
+          "ms": 1.173095000012836
+        },
+        {
+          "id": "X20",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7232050000425261
+        },
+        {
+          "id": "X21",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8576200000334211
+        },
+        {
+          "id": "X22",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0350780000294435
+        },
+        {
+          "id": "X23",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7124969999949826
+        },
+        {
+          "id": "X24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9909870000228693
+        },
+        {
+          "id": "X25",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7992239999907724
+        },
+        {
+          "id": "X26",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6166559999769561
+        },
+        {
+          "id": "X27",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7379200000059427
+        },
+        {
+          "id": "X28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4998759999921276
+        },
+        {
+          "id": "X29",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9877159999973628
+        },
+        {
+          "id": "X30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.732740999978887
+        },
+        {
+          "id": "X31",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7123919999685313
+        },
+        {
+          "id": "X32",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6886599999802456
+        },
+        {
+          "id": "X33",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5681430000095133
+        },
+        {
+          "id": "X34",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9920889999648352
+        },
+        {
+          "id": "X35",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8842100000379105
+        },
+        {
+          "id": "X36",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6209040000157984
+        },
+        {
+          "id": "X37",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7686670000452978
+        },
+        {
+          "id": "X38",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4337839999948301
+        },
+        {
+          "id": "X39",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9899290000134897
+        },
+        {
+          "id": "X40",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8765449999827979
+        }
+      ]
+    },
+    "source_plus_scope": {
+      "metrics": {
+        "tp": 16,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_confirmation_rate": 0.0,
+        "median_ms": 1.1489,
+        "p95_ms": 1.9225
+      },
+      "python_allocations_peak_bytes": 31567,
+      "rows": [
+        {
+          "id": "X01",
+          "expected": false,
+          "actual": false,
+          "ms": 5.490645999998378
+        },
+        {
+          "id": "X02",
+          "expected": true,
+          "actual": true,
+          "ms": 4.947901999969417
+        },
+        {
+          "id": "X03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9249809999687386
+        },
+        {
+          "id": "X04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0246329999858972
+        },
+        {
+          "id": "X05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2007770000082019
+        },
+        {
+          "id": "X06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9252119999700881
+        },
+        {
+          "id": "X07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1858830000051057
+        },
+        {
+          "id": "X08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8216730000185635
+        },
+        {
+          "id": "X09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.537089000009928
+        },
+        {
+          "id": "X10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.5537600000357088
+        },
+        {
+          "id": "X11",
+          "expected": false,
+          "actual": false,
+          "ms": 1.013015000012274
+        },
+        {
+          "id": "X12",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1220240000398007
+        },
+        {
+          "id": "X13",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0089259999972455
+        },
+        {
+          "id": "X14",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0387140000034378
+        },
+        {
+          "id": "X15",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1779050000200186
+        },
+        {
+          "id": "X16",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9219880000159719
+        },
+        {
+          "id": "X17",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2133819999462503
+        },
+        {
+          "id": "X18",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7670220000477457
+        },
+        {
+          "id": "X19",
+          "expected": false,
+          "actual": false,
+          "ms": 1.06549599996697
+        },
+        {
+          "id": "X20",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3863490000289858
+        },
+        {
+          "id": "X21",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7926680000309716
+        },
+        {
+          "id": "X22",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1758219999933317
+        },
+        {
+          "id": "X23",
+          "expected": true,
+          "actual": true,
+          "ms": 0.773127000002205
+        },
+        {
+          "id": "X24",
+          "expected": false,
+          "actual": false,
+          "ms": 1.469115000020338
+        },
+        {
+          "id": "X25",
+          "expected": false,
+          "actual": false,
+          "ms": 1.64397500003588
+        },
+        {
+          "id": "X26",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7920289999674424
+        },
+        {
+          "id": "X27",
+          "expected": true,
+          "actual": true,
+          "ms": 1.3270229999875482
+        },
+        {
+          "id": "X28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8437109999590575
+        },
+        {
+          "id": "X29",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0915999999951964
+        },
+        {
+          "id": "X30",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4820689999623937
+        },
+        {
+          "id": "X31",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8923560000084763
+        },
+        {
+          "id": "X32",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2532459999761159
+        },
+        {
+          "id": "X33",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9948829999757436
+        },
+        {
+          "id": "X34",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2021850000110135
+        },
+        {
+          "id": "X35",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8580820000124731
+        },
+        {
+          "id": "X36",
+          "expected": false,
+          "actual": false,
+          "ms": 0.903290999985984
+        },
+        {
+          "id": "X37",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9225409999990006
+        },
+        {
+          "id": "X38",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9421770000130891
+        },
+        {
+          "id": "X39",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1852210000142804
+        },
+        {
+          "id": "X40",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6346990000215555
+        }
+      ]
+    },
+    "complete_deterministic_candidate": {
+      "metrics": {
+        "tp": 16,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_confirmation_rate": 0.0,
+        "median_ms": 2.083,
+        "p95_ms": 4.3428
+      },
+      "python_allocations_peak_bytes": 31034,
+      "rows": [
+        {
+          "id": "X01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6496680000273045
+        },
+        {
+          "id": "X02",
+          "expected": true,
+          "actual": true,
+          "ms": 2.680015999999341
+        },
+        {
+          "id": "X03",
+          "expected": true,
+          "actual": true,
+          "ms": 2.2111750000135544
+        },
+        {
+          "id": "X04",
+          "expected": false,
+          "actual": false,
+          "ms": 2.6187000000277294
+        },
+        {
+          "id": "X05",
+          "expected": false,
+          "actual": false,
+          "ms": 3.0157099999996717
+        },
+        {
+          "id": "X06",
+          "expected": false,
+          "actual": false,
+          "ms": 4.342844999996487
+        },
+        {
+          "id": "X07",
+          "expected": true,
+          "actual": true,
+          "ms": 7.2541609999916545
+        },
+        {
+          "id": "X08",
+          "expected": true,
+          "actual": true,
+          "ms": 2.3963509999589405
+        },
+        {
+          "id": "X09",
+          "expected": false,
+          "actual": false,
+          "ms": 2.0102569999949083
+        },
+        {
+          "id": "X10",
+          "expected": false,
+          "actual": false,
+          "ms": 2.1043349999558814
+        },
+        {
+          "id": "X11",
+          "expected": false,
+          "actual": false,
+          "ms": 2.563972000018566
+        },
+        {
+          "id": "X12",
+          "expected": true,
+          "actual": true,
+          "ms": 3.8187959999618215
+        },
+        {
+          "id": "X13",
+          "expected": true,
+          "actual": true,
+          "ms": 4.370189999974627
+        },
+        {
+          "id": "X14",
+          "expected": false,
+          "actual": false,
+          "ms": 1.570783999966352
+        },
+        {
+          "id": "X15",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9945579999784968
+        },
+        {
+          "id": "X16",
+          "expected": false,
+          "actual": false,
+          "ms": 1.310503000013341
+        },
+        {
+          "id": "X17",
+          "expected": true,
+          "actual": true,
+          "ms": 2.6606280000009974
+        },
+        {
+          "id": "X18",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7380130000219651
+        },
+        {
+          "id": "X19",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6583190000005743
+        },
+        {
+          "id": "X20",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8446290000042609
+        },
+        {
+          "id": "X21",
+          "expected": false,
+          "actual": false,
+          "ms": 1.7597739999928308
+        },
+        {
+          "id": "X22",
+          "expected": true,
+          "actual": true,
+          "ms": 2.7753589999974793
+        },
+        {
+          "id": "X23",
+          "expected": true,
+          "actual": true,
+          "ms": 1.861920999999711
+        },
+        {
+          "id": "X24",
+          "expected": false,
+          "actual": false,
+          "ms": 2.186328999982834
+        },
+        {
+          "id": "X25",
+          "expected": false,
+          "actual": false,
+          "ms": 2.2103080000306363
+        },
+        {
+          "id": "X26",
+          "expected": false,
+          "actual": false,
+          "ms": 1.7812199999980294
+        },
+        {
+          "id": "X27",
+          "expected": true,
+          "actual": true,
+          "ms": 3.0104500000334156
+        },
+        {
+          "id": "X28",
+          "expected": true,
+          "actual": true,
+          "ms": 2.061693000030118
+        },
+        {
+          "id": "X29",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8055830000207607
+        },
+        {
+          "id": "X30",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9210579999935362
+        },
+        {
+          "id": "X31",
+          "expected": false,
+          "actual": false,
+          "ms": 1.5386190000299393
+        },
+        {
+          "id": "X32",
+          "expected": true,
+          "actual": true,
+          "ms": 3.6999000000150772
+        },
+        {
+          "id": "X33",
+          "expected": true,
+          "actual": true,
+          "ms": 2.194078000002264
+        },
+        {
+          "id": "X34",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9735480000235839
+        },
+        {
+          "id": "X35",
+          "expected": false,
+          "actual": false,
+          "ms": 1.892120000036357
+        },
+        {
+          "id": "X36",
+          "expected": false,
+          "actual": false,
+          "ms": 1.5876090000119802
+        },
+        {
+          "id": "X37",
+          "expected": true,
+          "actual": true,
+          "ms": 3.6517879999564684
+        },
+        {
+          "id": "X38",
+          "expected": true,
+          "actual": true,
+          "ms": 2.1617379999838704
+        },
+        {
+          "id": "X39",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8966819999945983
+        },
+        {
+          "id": "X40",
+          "expected": false,
+          "actual": false,
+          "ms": 1.909528999988197
+        }
+      ]
+    }
+  }
+}

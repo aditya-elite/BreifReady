@@ -1,0 +1,3 @@
+# Optional local inference; install separately and supply a licensed local model.
+torch>=2.2,<3
+transformers>=4.40,<5

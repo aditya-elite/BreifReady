@@ -1,0 +1,19 @@
+✔ graph includes neighbors, no dangling edges (2.896702ms)
+✔ search and bounds do not produce dangling links (0.569485ms)
+✔ IDs are local, not identity (3.540249ms)
+✔ impact follows inferred dependencies and explicit deliverables (2.312152ms)
+✔ renamed requirements require manual matching (0.702067ms)
+✔ deliverable and question changes require review even when scope does not change (1.961999ms)
+✔ unedited confirmed scope has evidence references (2.372412ms)
+✔ edited and newly added scope are not confirmed (1.67903ms)
+✔ edited confirmed deliverable is suggested (0.400224ms)
+✔ modified overview is labelled (0.344705ms)
+✔ evidence is exported (1.000598ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 418.682619

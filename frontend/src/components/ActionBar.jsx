@@ -1,0 +1,63 @@
+import React, { useEffect, useRef, useState } from "react";
+import { Button } from "./ui.jsx";
+
+export function ActionBar({ editing, onToggleEdit, onCopyBrief, onCopyQuestions, onReset, onPrint, toast }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onDown = (e) => wrapRef.current && !wrapRef.current.contains(e.target) && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open]);
+
+  const choose = (format) => {
+    setOpen(false);
+    onCopyBrief(format);
+  };
+
+  return (
+    <div role="toolbar" aria-label="Brief actions" className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      <Button
+        variant={editing ? "primary" : "secondary"}
+        onClick={onToggleEdit}
+        aria-pressed={editing}
+      >
+        {editing ? "Done editing" : "Edit mode"}
+      </Button>
+
+      <div className="relative" ref={wrapRef}>
+        <Button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open}>
+          Copy brief <span aria-hidden="true">{"\u25BE"}</span>
+        </Button>
+        {open ? (
+          <div role="menu" aria-label="Copy brief as" className="absolute left-0 z-20 mt-1 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
+            <button role="menuitem" type="button" onClick={() => choose("text")} className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-slate-100">
+              Plain text
+            </button>
+            <button role="menuitem" type="button" onClick={() => choose("markdown")} className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-slate-100">
+              Markdown
+            </button>
+            <button role="menuitem" type="button" onClick={() => choose("json")} className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-slate-100">Structured JSON (with evidence)</button>
+          </div>
+        ) : null}
+      </div>
+
+      <Button onClick={onCopyQuestions}>Copy questions</Button>
+      {onPrint && <Button onClick={onPrint}>Print / Save PDF</Button>}
+      <Button variant="secondary" className="sm:ml-auto" onClick={onReset}>
+        Analyse another request
+      </Button>
+
+      <div role="status" aria-live="polite" className="w-full text-sm font-medium text-emerald-800 sm:w-auto">
+        {toast ? <span className={toast.ok ? "text-emerald-800" : "text-rose-800"}>{toast.message}</span> : null}
+      </div>
+    </div>
+  );
+}

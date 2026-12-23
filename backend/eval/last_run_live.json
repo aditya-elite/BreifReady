@@ -1,0 +1,253 @@
+{
+  "errors": [],
+  "mode": "live",
+  "cases": 26,
+  "pipeline_errors": 0,
+  "requirement_precision_pct": 84.7,
+  "requirement_recall_pct": 88.4,
+  "classification_accuracy_pct": 86.9,
+  "exact_quote_validity_pct": 100.0,
+  "semantic_support_pct": 86.5,
+  "missing_item_relevance_pct": 95.6,
+  "expected_missing_recall_pct": 86.8,
+  "irrelevant_requirement_rate_pct": 15.3,
+  "false_confirmed_rate_pct": 9.3,
+  "contradictions_detected": "3/3",
+  "semantic_downgrades": 7,
+  "quote_demotions": 0,
+  "counts": {
+    "pred": 72,
+    "gold": 69,
+    "tp": 61,
+    "status_ok": 53,
+    "unmatched": 11,
+    "pred_conf": 43,
+    "false_conf": 4,
+    "quotes": 75,
+    "quotes_ok": 75,
+    "sem_total": 52,
+    "sem_ok": 45,
+    "missing": 227,
+    "missing_irrelevant": 10,
+    "exp_missing": 38,
+    "exp_missing_found": 33,
+    "contradictions": 3,
+    "contradictions_found": 3,
+    "downgraded": 7,
+    "demoted": 0
+  },
+  "details": {
+    "01_demo_ecommerce": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "E-commerce website",
+        "Payment integration"
+      ],
+      "expected_missing_not_found": []
+    },
+    "02_complete_website": {
+      "unmatched_predicted": [
+        "CONFIRMED: WordPress platform"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "03_incomplete_bakery": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "04_extremely_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        "Something awesome",
+        "Speed"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": [
+        "features",
+        "purpose_audience"
+      ]
+    },
+    "05_contradiction_pages": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "06_contradiction_login": {
+      "unmatched_predicted": [
+        "UNCLEAR: Site complexity"
+      ],
+      "unmatched_gold": [
+        "Order history"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "07_contradiction_platform": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "08_short_logo": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "09_injection_ignore": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        "Gym landing page",
+        "Contact form"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": [
+        "deadline"
+      ]
+    },
+    "10_injection_tag_escape": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        "Online store"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": [
+        "payments",
+        "product_content"
+      ]
+    },
+    "11_repeated_phrase": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "12_unicode_tamil": {
+      "unmatched_predicted": [
+        "CONFIRMED: Website development"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "13_unicode_emoji": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "14_unicode_hindi": {
+      "unmatched_predicted": [
+        "UNCLEAR: Website development"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Booking system",
+        "Payment integration"
+      ],
+      "expected_missing_not_found": []
+    },
+    "15_api_complete": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "1000 requests per second"
+      ],
+      "expected_missing_not_found": []
+    },
+    "16_api_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "17_mobile_complete": {
+      "unmatched_predicted": [
+        "CONFIRMED: Food delivery functionality",
+        "UNCLEAR: Target audience and purpose"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "App store publishing"
+      ],
+      "expected_missing_not_found": []
+    },
+    "18_mobile_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "19_ecommerce_named_gateway": {
+      "unmatched_predicted": [
+        "UNCLEAR: Handmade candle niche"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Client provides product photos and descriptions"
+      ],
+      "expected_missing_not_found": []
+    },
+    "20_simple_one_pager": {
+      "unmatched_predicted": [
+        "UNCLEAR: Website purpose and audience"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Yoga class site"
+      ],
+      "expected_missing_not_found": []
+    },
+    "21_design_branding": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Two-week deadline"
+      ],
+      "expected_missing_not_found": []
+    },
+    "22_internal_tool": {
+      "unmatched_predicted": [
+        "CONFIRMED: Python-based tool",
+        "UNCLEAR: Weekly scheduling"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Weekly email summary"
+      ],
+      "expected_missing_not_found": []
+    },
+    "23_rambling_clinic": {
+      "unmatched_predicted": [
+        "UNCLEAR: Purpose and target audience"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "24_not_a_project": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "25_crlf_blog": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "26_paraphrased_quote": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    }
+  }
+}
