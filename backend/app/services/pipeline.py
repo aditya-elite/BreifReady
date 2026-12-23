@@ -103,6 +103,8 @@ def enrich_ambiguity(
             amb = classify(req.vague_term, quotes, project_type) if quotes else None
             if req.reason=="Stated tentatively":
                 asks[req.id]=Ask(f"Is “{req.title}” required for this release or only a suggestion?", "the proposed scope", Priority.MEDIUM, None)
+            elif req.semantic_support.value=="weak" and not req.vague_term and req.clarification_needed:
+                asks[req.id]=Ask(req.clarification_needed, req.title.lower(), Priority.HIGH if "date" in req.clarification_needed.lower() or "deadline" in req.clarification_needed.lower() else Priority.MEDIUM, None)
             elif amb is not None:
                 req = req.model_copy(
                     update={

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from app.services.deadlines import extract_deadlines
 from app.services.tentative import HEDGE
 from dataclasses import dataclass
 from app.services.scope_safety import evidence_contexts, NEG, OPTIONAL, CLAUSE
@@ -214,6 +215,13 @@ _WHEN = re.compile(r"\b(?:deadline|delivery date|deliver(?:y)?|due|launch|releas
 _FEATURES = re.compile(r"\b(login|authentication|registration|signup|search|payments?|checkout|admin (?:dashboard|panel)|dashboard|reports?|analytics|notifications?|chat|booking|catalog|cart|wishlist|export|calendar|blog|contact form|inventory|reviews?|maps?|tracking|uploads?|profiles?)\b",re.I)
 
 def _date(raw):
+    exprs = extract_deadlines(raw)
+    if exprs and exprs[0].kind == "date" and exprs[0].is_usable:
+        if exprs[0].parsed_date is not None:
+            return exprs[0].parsed_date
+        if exprs[0].month and exprs[0].day:
+            from datetime import date
+            return date(1900, exprs[0].month, exprs[0].day)
     for fmt in ("%Y-%m-%d","%d/%m/%Y","%d %B %Y","%d %b %Y","%B %d %Y","%b %d %Y","%d %B","%d %b","%B %d","%b %d"):
         try:
             return datetime.strptime(raw.replace(",","").title(),fmt).date()
@@ -240,11 +248,22 @@ def additional_rules(text):
                    for b in positive if a!=b and affirmative.search(b) and _compatible(a,b)),None)
         if pair:
             yield Conflict(key,title,pair,question,question,title.lower(),{"budget":"budget","payment":"payments","admin":"admin_management"}[key],words)
-    dates=[(s,_date(m[1])) for s in positive for m in [_WHEN.search(s)] if m]
-    for i,(a,d) in enumerate(dates):
-        for b,e in dates[i+1:]:
-            if d and e and d!=e and _compatible(a,b) and (d.year==1900)==(e.year==1900):
-                yield Conflict("deadline","Deadline",(a,b),"Two dates were given for the same delivery.","Which delivery date should we use?","the delivery date","deadline",("deadline","deliver","due","launch","release date"))
+    dates=[]
+    for s in positive:
+        for e in extract_deadlines(s):
+            if e.is_usable and e.is_delivery and not e.is_tentative and not e.is_unrelated:
+                if e.kind == "date":
+                    d = e.parsed_date if e.parsed_date is not None else (datetime(1900, e.month, e.day).date() if (e.month and e.day) else None)
+                    if d is not None:
+                        dates.append((s, ("date", d, d.year == 1900)))
+                elif e.kind == "duration" and e.duration_days is not None:
+                    dates.append((s, ("duration_days", e.duration_days, False)))
+                elif e.kind == "duration" and e.duration_months is not None:
+                    dates.append((s, ("duration_months", e.duration_months, False)))
+    for i,(a,(ka,va,noy_a)) in enumerate(dates):
+        for b,(kb,vb,noy_b) in dates[i+1:]:
+            if ka == kb and va != vb and noy_a == noy_b and _compatible(a,b) and a != b:
+                yield Conflict("deadline","Deadline",(a,b),"Two conflicting delivery dates or durations were given for the same milestone.","Which delivery date or duration should we use?","the delivery date","deadline",("deadline","deliver","due","launch","release date"))
                 return
 
 def scope_warning(text):
