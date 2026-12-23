@@ -1,0 +1,142 @@
+{
+  "mode": "post-fix developer-authored synthetic probe, not independent human annotation",
+  "total": 15,
+  "passed": 13,
+  "results": [
+    {
+      "id": 1,
+      "source": "The site needs both Spanish and Portuguese.",
+      "claim": "The site needs both Spanish and Italian.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The quote exists, but it may not support this requirement, so it needs human review."
+    },
+    {
+      "id": 2,
+      "source": "Managers may approve requests; staff may view requests.",
+      "claim": "Managers may view requests.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The requested action is not supported for the stated actor."
+    },
+    {
+      "id": 3,
+      "source": "Build a website with a contact form.",
+      "claim": "Contact form",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": 4,
+      "source": "We need a calendar without reminders.",
+      "claim": "Calendar",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": 5,
+      "source": "We need a calendar without reminders.",
+      "claim": "Reminders",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Source contains an exclusion or negation; confirm polarity before committing."
+    },
+    {
+      "id": 6,
+      "source": "A future version may support export.",
+      "claim": "Export",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "A later project phase is not confirmed initial scope; preserve the phase for review."
+    },
+    {
+      "id": 7,
+      "source": "Budget cannot exceed INR 10000.",
+      "claim": "Budget is INR 10000.",
+      "expected": false,
+      "actual": true,
+      "passed": false,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": 8,
+      "source": "Storage capacity is 2 GiB.",
+      "claim": "Storage capacity is 2 GB.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Numerical constraint, comparator, metric, unit or currency does not match source evidence."
+    },
+    {
+      "id": 9,
+      "source": "Server response time below 0.25 seconds.",
+      "claim": "Server response time below 250 ms.",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": 10,
+      "source": "The new system must keep the legacy website's login.",
+      "claim": "Login",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": 11,
+      "source": "Visitors can browse products, employees can manage products.",
+      "claim": "Visitors can manage products.",
+      "expected": false,
+      "actual": true,
+      "passed": false,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": 12,
+      "source": "Checkout is subject to approval.",
+      "claim": "Checkout",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Source contains a condition, option or later phase; do not treat as committed scope."
+    },
+    {
+      "id": 13,
+      "source": "Use PostgreSQL.",
+      "claim": "Use MySQL.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The quote exists, but it may not support this requirement, so it needs human review."
+    },
+    {
+      "id": 14,
+      "source": "We need three reports.",
+      "claim": "We need four reports.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The quote exists, but it may not support this requirement, so it needs human review."
+    },
+    {
+      "id": 15,
+      "source": "Website must support screen readers.",
+      "claim": "Website must support screen readers.",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    }
+  ]
+}

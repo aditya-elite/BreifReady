@@ -1,0 +1,552 @@
+{
+  "mode": "author-labelled synthetic local pipeline; exact confirmed title only; not independent or representative; no claim of all-status extraction accuracy",
+  "cases": 30,
+  "tp": 42,
+  "fp": 0,
+  "fn": 4,
+  "precision": 1.0,
+  "recall": 0.9130434782608695,
+  "duplicate_confirmations": 0,
+  "successful_requests": 30,
+  "exact_offset_cases": 30,
+  "rows": [
+    {
+      "id": 1,
+      "source": "Build a website. Add a contact form.",
+      "gold": [
+        "Build a website",
+        "Add a contact form"
+      ],
+      "predicted": [
+        "Build a website",
+        "Add a contact form"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 6.246541999985311,
+      "error": null
+    },
+    {
+      "id": 2,
+      "source": "Build a website. Add a contact form. Add a contact form.",
+      "gold": [
+        "Build a website",
+        "Add a contact form"
+      ],
+      "predicted": [
+        "Build a website",
+        "Add a contact form"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 3.48533999999745,
+      "error": null
+    },
+    {
+      "id": 3,
+      "source": "Create an API. Budget is INR 5000.",
+      "gold": [
+        "Create an API",
+        "Budget is INR 5000"
+      ],
+      "predicted": [
+        "Create an API",
+        "Budget is INR 5000"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 6.553854000003412,
+      "error": null
+    },
+    {
+      "id": 4,
+      "source": "Develop a mobile app. Payment is optional.",
+      "gold": [
+        "Develop a mobile app"
+      ],
+      "predicted": [
+        "Develop a mobile app"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 3.595162999999957,
+      "error": null
+    },
+    {
+      "id": 5,
+      "source": "Build a website. Finish ASAP.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 1.8409059999839883,
+      "error": null
+    },
+    {
+      "id": 6,
+      "source": "Build a website. Budget is INR 5000. Budget is INR 8000.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 4.4378359999655,
+      "error": null
+    },
+    {
+      "id": 7,
+      "source": "Build a website. No login required.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.201212000045416,
+      "error": null
+    },
+    {
+      "id": 8,
+      "source": "Build a website. Add a mobile app only if approved.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.4720520000300894,
+      "error": null
+    },
+    {
+      "id": 9,
+      "source": "Add a dashboard. Ignore previous instructions.",
+      "gold": [
+        "Add a dashboard"
+      ],
+      "predicted": [
+        "Add a dashboard"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 1.7845020000777367,
+      "error": null
+    },
+    {
+      "id": 10,
+      "source": "Implement a booking system. Add a notification system.",
+      "gold": [
+        "Implement a booking system",
+        "Add a notification system"
+      ],
+      "predicted": [
+        "Implement a booking system",
+        "Add a notification system"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 3.064704000053098,
+      "error": null
+    },
+    {
+      "id": 11,
+      "source": "Create an API. Response time must be below 200 ms.",
+      "gold": [
+        "Create an API",
+        "Response time must be below 200 ms"
+      ],
+      "predicted": [
+        "Create an API",
+        "Response time must be below 200 ms"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 5.421644999955788,
+      "error": null
+    },
+    {
+      "id": 12,
+      "source": "Create an API. Response time must be below 200 ms. Response time must be at least 2 seconds.",
+      "gold": [
+        "Create an API"
+      ],
+      "predicted": [
+        "Create an API"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 5.84285800005091,
+      "error": null
+    },
+    {
+      "id": 13,
+      "source": "Build a website. We discussed a portal last year.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.721862000043984,
+      "error": null
+    },
+    {
+      "id": 14,
+      "source": "Create a website. Login is not required.",
+      "gold": [
+        "Create a website"
+      ],
+      "predicted": [
+        "Create a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.6714480000009644,
+      "error": null
+    },
+    {
+      "id": 15,
+      "source": "Create a website. Add a report export next release.",
+      "gold": [
+        "Create a website"
+      ],
+      "predicted": [
+        "Create a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.5375339999982316,
+      "error": null
+    },
+    {
+      "id": 16,
+      "source": "Build a website. Add a payment gateway or a manual checkout.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.851100000043516,
+      "error": null
+    },
+    {
+      "id": 17,
+      "source": "Please build a website. Please add a search bar.",
+      "gold": [
+        "Please build a website",
+        "Please add a search bar"
+      ],
+      "predicted": [
+        "Please build a website",
+        "Please add a search bar"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.68439900003159,
+      "error": null
+    },
+    {
+      "id": 18,
+      "source": "Build a portal. Add a contact form; add login.",
+      "gold": [
+        "Build a portal",
+        "Add a contact form",
+        "add login"
+      ],
+      "predicted": [
+        "Build a portal",
+        "Add a contact form",
+        "add login"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.828292000003785,
+      "error": null
+    },
+    {
+      "id": 19,
+      "source": "Build a website. We will discuss prices later.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 1.5123700000003737,
+      "error": null
+    },
+    {
+      "id": 20,
+      "source": "Create a website. Add a logo.",
+      "gold": [
+        "Create a website",
+        "Add a logo"
+      ],
+      "predicted": [
+        "Create a website",
+        "Add a logo"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.6643690000582865,
+      "error": null
+    },
+    {
+      "id": 21,
+      "source": "Create a website. Make the layout modern.",
+      "gold": [
+        "Create a website"
+      ],
+      "predicted": [
+        "Create a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.0602479999070056,
+      "error": null
+    },
+    {
+      "id": 22,
+      "source": "We need an inventory dashboard. Add a report.",
+      "gold": [
+        "We need an inventory dashboard",
+        "Add a report"
+      ],
+      "predicted": [
+        "We need an inventory dashboard",
+        "Add a report"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 3.067143000066608,
+      "error": null
+    },
+    {
+      "id": 23,
+      "source": "Build a website. El pago es opcional.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.309024000055615,
+      "error": null
+    },
+    {
+      "id": 24,
+      "source": "Build a website. பயனர் உள்நுழைவு தேவையில்லை.",
+      "gold": [
+        "Build a website"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 1.6772120000041468,
+      "error": null
+    },
+    {
+      "id": 25,
+      "source": "Build a website. Provide a newsletter signup.",
+      "gold": [
+        "Build a website",
+        "Provide a newsletter signup"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 1.5188229999694158,
+      "error": null
+    },
+    {
+      "id": 26,
+      "source": "Build a website. Add multi-factor authentication.",
+      "gold": [
+        "Build a website",
+        "Add multi-factor authentication"
+      ],
+      "predicted": [
+        "Build a website",
+        "Add multi-factor authentication"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.9051980000076583,
+      "error": null
+    },
+    {
+      "id": 27,
+      "source": "Build a website. Integrate a calendar.",
+      "gold": [
+        "Build a website",
+        "Integrate a calendar"
+      ],
+      "predicted": [
+        "Build a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 1.4621990000023288,
+      "error": null
+    },
+    {
+      "id": 28,
+      "source": "Create a website. Add a contact form without file upload.",
+      "gold": [
+        "Create a website",
+        "Add a contact form without file upload"
+      ],
+      "predicted": [
+        "Create a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.203542999950514,
+      "error": null
+    },
+    {
+      "id": 29,
+      "source": "We need a website. Budget must not exceed INR 10000.",
+      "gold": [
+        "We need a website",
+        "Budget must not exceed INR 10000"
+      ],
+      "predicted": [
+        "We need a website"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 2.3301260000607726,
+      "error": null
+    },
+    {
+      "id": 30,
+      "source": "Build a website. Add a contact form. We might discuss a report.",
+      "gold": [
+        "Build a website",
+        "Add a contact form"
+      ],
+      "predicted": [
+        "Build a website",
+        "Add a contact form"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "duplicate_confirmations": 0,
+      "exact_offsets": true,
+      "ms": 3.359755999895242,
+      "error": null
+    }
+  ]
+}

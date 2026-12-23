@@ -1,0 +1,428 @@
+{
+  "mode": "synthetic developer labels, candidate-level only",
+  "cases": 60,
+  "passed": 60,
+  "milliseconds": 23.8,
+  "details": [
+    {
+      "id": "V1",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V2",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V3",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V4",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V5",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V6",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V7",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V8",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V9",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V10",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V11",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V12",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V13",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V14",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V15",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V16",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V17",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V18",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V19",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V20",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V21",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V22",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V23",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V24",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V25",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V26",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V27",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V28",
+      "group": "development",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V29",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V30",
+      "group": "development",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V31",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V32",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V33",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V34",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V35",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V36",
+      "group": "additional_synthetic",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V37",
+      "group": "additional_synthetic",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V38",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V39",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V40",
+      "group": "additional_synthetic",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V41",
+      "group": "additional_synthetic",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V42",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V43",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V44",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V45",
+      "group": "additional_synthetic",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V46",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V47",
+      "group": "additional_synthetic",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V48",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "V49",
+      "group": "additional_synthetic",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "V50",
+      "group": "additional_synthetic",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "C1",
+      "group": "conflict",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "C2",
+      "group": "conflict",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "C3",
+      "group": "conflict",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "C4",
+      "group": "conflict",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "C5",
+      "group": "conflict",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "C6",
+      "group": "conflict",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "C7",
+      "group": "conflict",
+      "expected": false,
+      "actual": false,
+      "pass_": true
+    },
+    {
+      "id": "C8",
+      "group": "conflict",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "C9",
+      "group": "conflict",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    },
+    {
+      "id": "C10",
+      "group": "conflict",
+      "expected": true,
+      "actual": true,
+      "pass_": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {traceRows,traceCsv,readinessReport,reviewItems,reviewGate} from "../src/lib/traceability.js";
+const data={requirements:[{id:"R1",title:"=HYPERLINK()",status:"CONFIRMED",evidence:[{quote:"valid",backend:{verified:true,start:2,end:7}},{quote:"fake",backend:{verified:false}}]},{id:"R2",title:"Login",status:"UNCLEAR",evidence:[]}],questions:[{id:"Q1",priority:"HIGH",text:"Which login?",requirement_ids:["R2"]}],deliverables:[],intelligence:{requirements:[{requirement_id:"R1",acceptance_proposal:"Review requirement"}],edges:[{relation:"depends_on",source:"R1",target:"R2",inferred:true}]}};
+test("trace includes only verified evidence and linked items",()=>{const rows=traceRows(data);assert.equal(rows[0].evidence.length,1);assert.equal(rows[0].dependencies[0].id,"R2");assert.equal(rows[1].questions[0].id,"Q1");});
+test("spreadsheet formula cells are escaped",()=>{assert.ok(traceCsv(traceRows(data)).includes("'=HYPERLINK()"));});
+test("readiness cannot override blockers",()=>{assert.match(readinessReport(data,true).status,/Blocked/);assert.match(readinessReport(data,false).status,/pending/);});
+test("per-item review rejects mixed and incomplete decisions",()=>{const diff={changes:[{kind:"added",after:{title:"A"}},{kind:"modified",before:{title:"B"},after:{title:"C"}}],sectionChanges:["questions"]};assert.equal(reviewItems(diff).length,3);assert.equal(reviewGate(diff,{"requirement-0":"accept"}).canAccept,false);assert.equal(reviewGate(diff,{"requirement-0":"accept","requirement-1":"reject","section-0":"accept"}).canAccept,false);assert.equal(reviewGate(diff,{"requirement-0":"accept","requirement-1":"accept","section-0":"accept"}).canAccept,true);});

@@ -1,0 +1,1161 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BriefReady API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze": {
+      "post": {
+        "summary": "Analyze",
+        "operationId": "analyze_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/local": {
+      "post": {
+        "summary": "Analyze Local",
+        "description": "Explicit no-provider analysis; never falls back silently from /analyze.",
+        "operationId": "analyze_local_analyze_local_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyzeRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "project_type_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "AnalyzeRequest"
+      },
+      "AnalyzeResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.1",
+            "title": "Schema Version",
+            "default": "1.1"
+          },
+          "project_type": {
+            "$ref": "#/components/schemas/ProjectType"
+          },
+          "analysis_mode": {
+            "type": "string",
+            "enum": [
+              "provider",
+              "local_rules",
+              "scripted_sample"
+            ],
+            "title": "Analysis Mode",
+            "default": "provider"
+          },
+          "project_type_overridden": {
+            "type": "boolean",
+            "title": "Project Type Overridden",
+            "default": false
+          },
+          "prompt_injection_detected": {
+            "type": "boolean",
+            "title": "Prompt Injection Detected",
+            "default": false
+          },
+          "notice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice"
+          },
+          "local_omissions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/LocalOmission"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Omissions"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "deliverables": {
+            "items": {
+              "$ref": "#/components/schemas/Deliverable"
+            },
+            "type": "array",
+            "title": "Deliverables"
+          },
+          "brief": {
+            "$ref": "#/components/schemas/Brief"
+          },
+          "intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IntelligenceReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_type",
+          "requirements",
+          "questions",
+          "deliverables",
+          "brief"
+        ],
+        "title": "AnalyzeResponse"
+      },
+      "BackendEvidence": {
+        "properties": {
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "unit": {
+            "type": "string",
+            "const": "utf16",
+            "title": "Unit",
+            "default": "utf16"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "matched_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Text"
+          },
+          "multiple_matches": {
+            "type": "boolean",
+            "title": "Multiple Matches",
+            "default": false
+          },
+          "occurrences": {
+            "items": {
+              "$ref": "#/components/schemas/Occurrence"
+            },
+            "type": "array",
+            "title": "Occurrences"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "verified"
+        ],
+        "title": "BackendEvidence",
+        "description": "Verification result for one quote. Offsets are UTF-16 code units into the exact\nstring the browser submitted (JavaScript `String.prototype.slice` compatible)."
+      },
+      "Brief": {
+        "properties": {
+          "project_overview": {
+            "type": "string",
+            "title": "Project Overview"
+          },
+          "confirmed_scope": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Confirmed Scope"
+          },
+          "to_be_confirmed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "To Be Confirmed"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Draft for human review. Not a contract or a client-approved agreement."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "project_overview",
+          "confirmed_scope",
+          "to_be_confirmed"
+        ],
+        "title": "Brief"
+      },
+      "ConstraintRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "requirement_id": {
+            "type": "string",
+            "title": "Requirement Id"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "comparator": {
+            "type": "string",
+            "title": "Comparator"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "canonical_value": {
+            "type": "string",
+            "title": "Canonical Value"
+          },
+          "canonical_unit": {
+            "type": "string",
+            "title": "Canonical Unit"
+          },
+          "lower_bound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower Bound"
+          },
+          "upper_bound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper Bound"
+          },
+          "actors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actors"
+          },
+          "phase": {
+            "type": "string",
+            "title": "Phase"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "evidence_start": {
+            "type": "integer",
+            "title": "Evidence Start"
+          },
+          "evidence_end": {
+            "type": "integer",
+            "title": "Evidence End"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "requirement_id",
+          "metric",
+          "comparator",
+          "value",
+          "unit",
+          "canonical_value",
+          "canonical_unit",
+          "actors",
+          "phase",
+          "quote",
+          "evidence_start",
+          "evidence_end"
+        ],
+        "title": "ConstraintRecord"
+      },
+      "Deliverable": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Item"
+          },
+          "requirement_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requirement Id"
+          },
+          "tag": {
+            "$ref": "#/components/schemas/DeliverableTag"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "item",
+          "tag"
+        ],
+        "title": "Deliverable"
+      },
+      "DeliverableTag": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "suggested"
+        ],
+        "title": "DeliverableTag"
+      },
+      "Edge": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "depends_on",
+              "clarifies",
+              "implements"
+            ],
+            "title": "Relation"
+          },
+          "inferred": {
+            "type": "boolean",
+            "title": "Inferred"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "relation",
+          "inferred",
+          "rationale"
+        ],
+        "title": "Edge"
+      },
+      "Evidence": {
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Quote"
+          },
+          "backend": {
+            "$ref": "#/components/schemas/BackendEvidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quote",
+          "backend"
+        ],
+        "title": "Evidence"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Insight": {
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "title": "Requirement Id"
+          },
+          "disposition": {
+            "type": "string",
+            "title": "Disposition"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "verification": {
+            "type": "string",
+            "title": "Verification"
+          },
+          "actors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actors"
+          },
+          "phase": {
+            "type": "string",
+            "title": "Phase"
+          },
+          "evidence_source": {
+            "type": "string",
+            "const": "submitted_request",
+            "title": "Evidence Source",
+            "default": "submitted_request"
+          },
+          "clarification_status": {
+            "type": "string",
+            "title": "Clarification Status"
+          },
+          "condition_or_exception": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition Or Exception"
+          },
+          "acceptance_proposal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acceptance Proposal"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "requirement_id",
+          "disposition",
+          "category",
+          "verification",
+          "actors",
+          "phase",
+          "clarification_status"
+        ],
+        "title": "Insight"
+      },
+      "IntelligenceReport": {
+        "properties": {
+          "verification_mode": {
+            "type": "string",
+            "title": "Verification Mode"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/Insight"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/ConstraintRecord"
+            },
+            "type": "array",
+            "title": "Constraints"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "priorities": {
+            "items": {
+              "$ref": "#/components/schemas/RankedQuestion"
+            },
+            "type": "array",
+            "title": "Priorities"
+          },
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blockers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "verification_mode",
+          "requirements",
+          "constraints",
+          "nodes",
+          "edges",
+          "priorities",
+          "blockers"
+        ],
+        "title": "IntelligenceReport"
+      },
+      "LocalOmission": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "End"
+          },
+          "matched_text": {
+            "type": "string",
+            "title": "Matched Text"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "unsupported_pattern",
+              "clause_too_long",
+              "requirement_limit",
+              "injection_like_text",
+              "duplicate_clause"
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "matched_text",
+          "reason"
+        ],
+        "title": "LocalOmission"
+      },
+      "Node": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "requirement",
+              "question",
+              "deliverable"
+            ],
+            "title": "Kind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "kind"
+        ],
+        "title": "Node"
+      },
+      "Occurrence": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "End"
+          },
+          "matched_text": {
+            "type": "string",
+            "title": "Matched Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "matched_text"
+        ],
+        "title": "Occurrence"
+      },
+      "Priority": {
+        "type": "string",
+        "enum": [
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ],
+        "title": "Priority"
+      },
+      "ProjectType": {
+        "type": "string",
+        "enum": [
+          "website",
+          "website_with_login",
+          "ecommerce",
+          "web_app",
+          "mobile_app",
+          "design_branding",
+          "api_backend",
+          "general_software"
+        ],
+        "title": "ProjectType"
+      },
+      "Question": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "requirement_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Requirement Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "priority",
+          "requirement_ids"
+        ],
+        "title": "Question"
+      },
+      "RankedQuestion": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "affected_requirements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Affected Requirements"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question_id",
+          "score",
+          "affected_requirements",
+          "rationale"
+        ],
+        "title": "RankedQuestion"
+      },
+      "Requirement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Evidence"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "vague_term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vague Term"
+          },
+          "clarification_needed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification Needed"
+          },
+          "why_relevant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why Relevant"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RequirementSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verification_warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Warning"
+          },
+          "demoted": {
+            "type": "boolean",
+            "title": "Demoted",
+            "default": false
+          },
+          "is_contradiction": {
+            "type": "boolean",
+            "title": "Is Contradiction",
+            "default": false
+          },
+          "semantic_support": {
+            "$ref": "#/components/schemas/SemanticSupport",
+            "default": "not_applicable"
+          },
+          "verification_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerificationStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ambiguity_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ambiguity Category"
+          },
+          "verification_checks": {
+            "items": {
+              "$ref": "#/components/schemas/VerificationCheck"
+            },
+            "type": "array",
+            "title": "Verification Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status"
+        ],
+        "title": "Requirement"
+      },
+      "RequirementSource": {
+        "type": "string",
+        "enum": [
+          "checklist",
+          "model_suggested"
+        ],
+        "title": "RequirementSource"
+      },
+      "SemanticSupport": {
+        "type": "string",
+        "enum": [
+          "supported",
+          "weak",
+          "not_applicable"
+        ],
+        "title": "SemanticSupport",
+        "description": "Conservative heuristic check that a verified quote actually supports the requirement.\nIt is NOT a proof of meaning: it can only catch obvious mismatches."
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "CONFIRMED",
+          "UNCLEAR",
+          "MISSING"
+        ],
+        "title": "Status"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerificationCheck": {
+        "properties": {
+          "check": {
+            "type": "string",
+            "enum": [
+              "source_evidence",
+              "scope_constraints",
+              "lexical_support",
+              "local_nli"
+            ],
+            "title": "Check"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "partial",
+              "skipped",
+              "inconclusive"
+            ],
+            "title": "Result"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "check",
+          "result",
+          "reason"
+        ],
+        "title": "VerificationCheck"
+      },
+      "VerificationStatus": {
+        "type": "string",
+        "enum": [
+          "verified",
+          "partially_verified",
+          "needs_review",
+          "unverified",
+          "not_applicable"
+        ],
+        "title": "VerificationStatus"
+      }
+    }
+  }
+}

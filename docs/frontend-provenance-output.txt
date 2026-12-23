@@ -1,0 +1,13 @@
+✔ unedited confirmed scope has evidence references (2.188288ms)
+✔ edited and newly added scope are not confirmed (2.356271ms)
+✔ edited confirmed deliverable is suggested (0.367666ms)
+✔ modified overview is labelled (0.519044ms)
+✔ evidence is exported (0.878487ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.63673

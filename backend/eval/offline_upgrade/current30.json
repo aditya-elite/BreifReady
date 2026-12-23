@@ -1,0 +1,997 @@
+{
+  "mode": "frozen synthetic candidate screening; no live extraction or NLI; tracemalloc excludes process RSS/native allocations; timings include instrumentation",
+  "dataset_sha256": "8c2a94a8d9cc45707114a0acc8e0568c14c65ce5407ae2f10c28a4196eb86ca5",
+  "cases": 30,
+  "stages": {
+    "raw_confirmed_candidate": {
+      "metrics": {
+        "tp": 11,
+        "fp": 19,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.3667,
+        "precision": 0.3667,
+        "recall": 1.0,
+        "f1": 0.5366,
+        "false_confirmation_rate": 0.6333,
+        "median_ms": 0.0002,
+        "p95_ms": 0.0009
+      },
+      "python_allocations_peak_bytes": 5704,
+      "rows": [
+        {
+          "id": "F01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0029080001695547253
+        },
+        {
+          "id": "F02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0009149998732027598
+        },
+        {
+          "id": "F03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00039000042306724936
+        },
+        {
+          "id": "F04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00024000019038794562
+        },
+        {
+          "id": "F05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00019999970390927047
+        },
+        {
+          "id": "F06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018699938664212823
+        },
+        {
+          "id": "F07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00019900016923202202
+        },
+        {
+          "id": "F08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015000023267930374
+        },
+        {
+          "id": "F09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001660000634728931
+        },
+        {
+          "id": "F10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016699959815014154
+        },
+        {
+          "id": "F11",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016500052879564464
+        },
+        {
+          "id": "F12",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001400003384333104
+        },
+        {
+          "id": "F13",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014700071915285662
+        },
+        {
+          "id": "F14",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00015799923858139664
+        },
+        {
+          "id": "F15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001369999154121615
+        },
+        {
+          "id": "F16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016300054994644597
+        },
+        {
+          "id": "F17",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00018400078261038288
+        },
+        {
+          "id": "F18",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014199940778780729
+        },
+        {
+          "id": "F19",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016800004232209176
+        },
+        {
+          "id": "F20",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001369999154121615
+        },
+        {
+          "id": "F21",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013499993656296283
+        },
+        {
+          "id": "F22",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013799945008940995
+        },
+        {
+          "id": "F23",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015899968275334686
+        },
+        {
+          "id": "F24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014400029613170773
+        },
+        {
+          "id": "F25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00018699938664212823
+        },
+        {
+          "id": "F26",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001429998519597575
+        },
+        {
+          "id": "F27",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016200010577449575
+        },
+        {
+          "id": "F28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014099987311055884
+        },
+        {
+          "id": "F29",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001580001480760984
+        },
+        {
+          "id": "F30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001400003384333104
+        }
+      ]
+    },
+    "source_only": {
+      "metrics": {
+        "tp": 11,
+        "fp": 19,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.3667,
+        "precision": 0.3667,
+        "recall": 1.0,
+        "f1": 0.5366,
+        "false_confirmation_rate": 0.6333,
+        "median_ms": 0.2289,
+        "p95_ms": 0.396
+      },
+      "python_allocations_peak_bytes": 20247,
+      "rows": [
+        {
+          "id": "F01",
+          "expected": false,
+          "actual": true,
+          "ms": 1.0622549998515751
+        },
+        {
+          "id": "F02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.30004800009919563
+        },
+        {
+          "id": "F03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.22610300038650166
+        },
+        {
+          "id": "F04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.21906599977228325
+        },
+        {
+          "id": "F05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.29578900011983933
+        },
+        {
+          "id": "F06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2954279998448328
+        },
+        {
+          "id": "F07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2771599993138807
+        },
+        {
+          "id": "F08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.29076500049995957
+        },
+        {
+          "id": "F09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.38168700029928004
+        },
+        {
+          "id": "F10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.19977800002379809
+        },
+        {
+          "id": "F11",
+          "expected": false,
+          "actual": true,
+          "ms": 0.16062600025179563
+        },
+        {
+          "id": "F12",
+          "expected": true,
+          "actual": true,
+          "ms": 0.22287899992079474
+        },
+        {
+          "id": "F13",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2617410000311793
+        },
+        {
+          "id": "F14",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2169839999623946
+        },
+        {
+          "id": "F15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.31319600020651706
+        },
+        {
+          "id": "F16",
+          "expected": false,
+          "actual": true,
+          "ms": 0.20373000006657094
+        },
+        {
+          "id": "F17",
+          "expected": true,
+          "actual": true,
+          "ms": 0.19450699983281083
+        },
+        {
+          "id": "F18",
+          "expected": true,
+          "actual": true,
+          "ms": 0.24494999979651766
+        },
+        {
+          "id": "F19",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18861100033973344
+        },
+        {
+          "id": "F20",
+          "expected": false,
+          "actual": true,
+          "ms": 0.12169300043751718
+        },
+        {
+          "id": "F21",
+          "expected": true,
+          "actual": true,
+          "ms": 0.24213100004999433
+        },
+        {
+          "id": "F22",
+          "expected": false,
+          "actual": true,
+          "ms": 0.327899999319925
+        },
+        {
+          "id": "F23",
+          "expected": false,
+          "actual": true,
+          "ms": 0.22772299962525722
+        },
+        {
+          "id": "F24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.19915699976991164
+        },
+        {
+          "id": "F25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.1384820006933296
+        },
+        {
+          "id": "F26",
+          "expected": true,
+          "actual": true,
+          "ms": 0.23013200006971601
+        },
+        {
+          "id": "F27",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2383129994996125
+        },
+        {
+          "id": "F28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.1709830003164825
+        },
+        {
+          "id": "F29",
+          "expected": false,
+          "actual": true,
+          "ms": 0.16908000088733388
+        },
+        {
+          "id": "F30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3959989999202662
+        }
+      ]
+    },
+    "source_plus_lexical": {
+      "metrics": {
+        "tp": 11,
+        "fp": 14,
+        "tn": 5,
+        "fn": 0,
+        "accuracy": 0.5333,
+        "precision": 0.44,
+        "recall": 1.0,
+        "f1": 0.6111,
+        "false_confirmation_rate": 0.56,
+        "median_ms": 0.6634,
+        "p95_ms": 2.2988
+      },
+      "python_allocations_peak_bytes": 149213,
+      "rows": [
+        {
+          "id": "F01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4903859999103588
+        },
+        {
+          "id": "F02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9345979997306131
+        },
+        {
+          "id": "F03",
+          "expected": false,
+          "actual": true,
+          "ms": 1.9352200006323983
+        },
+        {
+          "id": "F04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4379309993964853
+        },
+        {
+          "id": "F05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4398699993544142
+        },
+        {
+          "id": "F06",
+          "expected": false,
+          "actual": true,
+          "ms": 1.2856289995397674
+        },
+        {
+          "id": "F07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5497550000654883
+        },
+        {
+          "id": "F08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4068219996042899
+        },
+        {
+          "id": "F09",
+          "expected": false,
+          "actual": true,
+          "ms": 1.336749000074633
+        },
+        {
+          "id": "F10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4386639995791484
+        },
+        {
+          "id": "F11",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8484489999318612
+        },
+        {
+          "id": "F12",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7688129999223747
+        },
+        {
+          "id": "F13",
+          "expected": false,
+          "actual": true,
+          "ms": 1.3407930000539636
+        },
+        {
+          "id": "F14",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1033279997718637
+        },
+        {
+          "id": "F15",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9595040000931476
+        },
+        {
+          "id": "F16",
+          "expected": false,
+          "actual": false,
+          "ms": 7.394893000309821
+        },
+        {
+          "id": "F17",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7374809993052622
+        },
+        {
+          "id": "F18",
+          "expected": true,
+          "actual": true,
+          "ms": 1.3564820001192857
+        },
+        {
+          "id": "F19",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6196989997988567
+        },
+        {
+          "id": "F20",
+          "expected": false,
+          "actual": false,
+          "ms": 2.2987960001046304
+        },
+        {
+          "id": "F21",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4406140005812631
+        },
+        {
+          "id": "F22",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5708499993488658
+        },
+        {
+          "id": "F23",
+          "expected": false,
+          "actual": true,
+          "ms": 0.36010100029670866
+        },
+        {
+          "id": "F24",
+          "expected": false,
+          "actual": true,
+          "ms": 0.46320800083776703
+        },
+        {
+          "id": "F25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2951320002466673
+        },
+        {
+          "id": "F26",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3451369993854314
+        },
+        {
+          "id": "F27",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3671060003398452
+        },
+        {
+          "id": "F28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.45465599941962864
+        },
+        {
+          "id": "F29",
+          "expected": false,
+          "actual": false,
+          "ms": 0.37069100017106393
+        },
+        {
+          "id": "F30",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7071709997035214
+        }
+      ]
+    },
+    "source_plus_scope": {
+      "metrics": {
+        "tp": 11,
+        "fp": 1,
+        "tn": 18,
+        "fn": 0,
+        "accuracy": 0.9667,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "false_confirmation_rate": 0.0833,
+        "median_ms": 0.7646,
+        "p95_ms": 4.7807
+      },
+      "python_allocations_peak_bytes": 25277,
+      "rows": [
+        {
+          "id": "F01",
+          "expected": false,
+          "actual": false,
+          "ms": 4.780701000527188
+        },
+        {
+          "id": "F02",
+          "expected": true,
+          "actual": true,
+          "ms": 5.104662000121607
+        },
+        {
+          "id": "F03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5378930000006221
+        },
+        {
+          "id": "F04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.534598000740516
+        },
+        {
+          "id": "F05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5925450004724553
+        },
+        {
+          "id": "F06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.627923000138253
+        },
+        {
+          "id": "F07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5831889993714867
+        },
+        {
+          "id": "F08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6872509993627318
+        },
+        {
+          "id": "F09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7767709994368488
+        },
+        {
+          "id": "F10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7248609999805922
+        },
+        {
+          "id": "F11",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4123049993722816
+        },
+        {
+          "id": "F12",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9273230007238453
+        },
+        {
+          "id": "F13",
+          "expected": false,
+          "actual": false,
+          "ms": 1.161027000307513
+        },
+        {
+          "id": "F14",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8848150000630994
+        },
+        {
+          "id": "F15",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5911479993301327
+        },
+        {
+          "id": "F16",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5245650008873781
+        },
+        {
+          "id": "F17",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9975480006687576
+        },
+        {
+          "id": "F18",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9580429996276507
+        },
+        {
+          "id": "F19",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4590269991240348
+        },
+        {
+          "id": "F20",
+          "expected": false,
+          "actual": false,
+          "ms": 0.30894900010025594
+        },
+        {
+          "id": "F21",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8778719993642881
+        },
+        {
+          "id": "F22",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8121970004140167
+        },
+        {
+          "id": "F23",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5130990002726321
+        },
+        {
+          "id": "F24",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7523589993070345
+        },
+        {
+          "id": "F25",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8356669995919219
+        },
+        {
+          "id": "F26",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8727069998712977
+        },
+        {
+          "id": "F27",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9055180007635499
+        },
+        {
+          "id": "F28",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9833919993980089
+        },
+        {
+          "id": "F29",
+          "expected": false,
+          "actual": true,
+          "ms": 1.0434750001877546
+        },
+        {
+          "id": "F30",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6705020005028928
+        }
+      ]
+    },
+    "complete_deterministic_candidate": {
+      "metrics": {
+        "tp": 11,
+        "fp": 0,
+        "tn": 19,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_confirmation_rate": 0.0,
+        "median_ms": 1.3038,
+        "p95_ms": 3.2226
+      },
+      "python_allocations_peak_bytes": 26841,
+      "rows": [
+        {
+          "id": "F01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3487930000337656
+        },
+        {
+          "id": "F02",
+          "expected": true,
+          "actual": true,
+          "ms": 2.541483000641165
+        },
+        {
+          "id": "F03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6186819991853554
+        },
+        {
+          "id": "F04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8028209995245561
+        },
+        {
+          "id": "F05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0905620001722127
+        },
+        {
+          "id": "F06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.036042000123416
+        },
+        {
+          "id": "F07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.097252000363369
+        },
+        {
+          "id": "F08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0950239993690047
+        },
+        {
+          "id": "F09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2587219998749788
+        },
+        {
+          "id": "F10",
+          "expected": true,
+          "actual": true,
+          "ms": 2.7748319998863735
+        },
+        {
+          "id": "F11",
+          "expected": false,
+          "actual": false,
+          "ms": 4.246278999744391
+        },
+        {
+          "id": "F12",
+          "expected": true,
+          "actual": true,
+          "ms": 2.653941000062332
+        },
+        {
+          "id": "F13",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2209260003146483
+        },
+        {
+          "id": "F14",
+          "expected": true,
+          "actual": true,
+          "ms": 2.108901999235968
+        },
+        {
+          "id": "F15",
+          "expected": false,
+          "actual": false,
+          "ms": 0.933168999836198
+        },
+        {
+          "id": "F16",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8450440000160597
+        },
+        {
+          "id": "F17",
+          "expected": true,
+          "actual": true,
+          "ms": 2.5042890001714113
+        },
+        {
+          "id": "F18",
+          "expected": true,
+          "actual": true,
+          "ms": 2.9453079996528686
+        },
+        {
+          "id": "F19",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6930680001460132
+        },
+        {
+          "id": "F20",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5904749996261671
+        },
+        {
+          "id": "F21",
+          "expected": true,
+          "actual": true,
+          "ms": 3.22259499989741
+        },
+        {
+          "id": "F22",
+          "expected": false,
+          "actual": false,
+          "ms": 1.12485200043011
+        },
+        {
+          "id": "F23",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0704149999583024
+        },
+        {
+          "id": "F24",
+          "expected": false,
+          "actual": false,
+          "ms": 1.866902000074333
+        },
+        {
+          "id": "F25",
+          "expected": true,
+          "actual": true,
+          "ms": 2.1791839999423246
+        },
+        {
+          "id": "F26",
+          "expected": true,
+          "actual": true,
+          "ms": 2.0035210000060033
+        },
+        {
+          "id": "F27",
+          "expected": true,
+          "actual": true,
+          "ms": 2.477904999977909
+        },
+        {
+          "id": "F28",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9702849995155702
+        },
+        {
+          "id": "F29",
+          "expected": false,
+          "actual": false,
+          "ms": 1.890006999929028
+        },
+        {
+          "id": "F30",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6431299998439499
+        }
+      ]
+    }
+  }
+}

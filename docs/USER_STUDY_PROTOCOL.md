@@ -1,0 +1,5 @@
+# Proposed user study (not executed)
+
+Recruit 10–15 consenting adult volunteers from freelancers, students and project coordinators. Do not collect private client requests without consent; anonymise examples. Assign a pair of comparable briefs to manual and BriefReady conditions, counterbalance which method comes first. Use same task instructions: identify explicit scope, questions and ambiguities, then create a draft for review. Record time to finish, task completion, omissions, unsupported commitments, assistance required and user satisfaction from 1–5; record free feedback only with consent. Two independent raters grade each question's specificity, relevance and redundancy (1–5), reconcile disagreements. Report sample size, individual anonymised observations, median paired differences and limitations; no unexecuted measurements. For a no-provider run disclose that it uses rules, not AI.
+
+Record columns: anonymous participant ID, task ID, method, order, elapsed seconds, completed, unsupported commitments, missed requirements, assistance count, usefulness 1–5, trust 1–5, notes. Do not store names or contact details in results.

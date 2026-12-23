@@ -1,0 +1,9 @@
+PASS cached sample labelled
+PASS traceability matrix DOM render
+PASS matrix search
+PASS dependency graph DOM render
+PASS FastAPI ASGI scripted-provider request returns and renders
+PASS review gate blocks unreviewed candidate
+PASS per-change decisions accepted
+PASS reviewed structured export contains traceability and decision history
+8 DOM workflow assertions passed; jsdom, not real browser or Vite.

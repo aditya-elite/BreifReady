@@ -1,0 +1,6097 @@
+{
+  "mode": "frozen synthetic candidate screening; no live extraction or NLI; tracemalloc excludes process RSS/native allocations; timings include instrumentation",
+  "dataset_sha256": "cec2ea8fcf2bed4827421134df7ba6b01e459e9d15a09df9a19b8eda1c4ad587",
+  "cases": 200,
+  "stages": {
+    "raw_confirmed_candidate": {
+      "metrics": {
+        "tp": 80,
+        "fp": 120,
+        "tn": 0,
+        "fn": 0,
+        "accuracy": 0.4,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714,
+        "false_confirmation_rate": 0.6,
+        "median_ms": 0.0002,
+        "p95_ms": 0.0002
+      },
+      "python_allocations_peak_bytes": 38016,
+      "rows": [
+        {
+          "id": "C01-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.01734600004965614
+        },
+        {
+          "id": "C01-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0010049999445982394
+        },
+        {
+          "id": "C01-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00037600000268867007
+        },
+        {
+          "id": "C01-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001800000291041215
+        },
+        {
+          "id": "C01-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C01-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002489999815225019
+        },
+        {
+          "id": "C01-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00019700007669598563
+        },
+        {
+          "id": "C01-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00018499997622711817
+        },
+        {
+          "id": "C01-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017299998944508843
+        },
+        {
+          "id": "C01-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001419999762219959
+        },
+        {
+          "id": "C02-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C02-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001669999392106547
+        },
+        {
+          "id": "C02-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014299996564659523
+        },
+        {
+          "id": "C02-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "C02-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C02-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "C02-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013499993656296283
+        },
+        {
+          "id": "C02-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001529999735794263
+        },
+        {
+          "id": "C02-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C02-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001390000079481979
+        },
+        {
+          "id": "C03-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001390000079481979
+        },
+        {
+          "id": "C03-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013599992598756216
+        },
+        {
+          "id": "C03-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C03-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C03-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C03-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001660000634728931
+        },
+        {
+          "id": "C03-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016500007404829375
+        },
+        {
+          "id": "C03-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001800000291041215
+        },
+        {
+          "id": "C03-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C03-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00015900002381386003
+        },
+        {
+          "id": "C04-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013599992598756216
+        },
+        {
+          "id": "C04-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "C04-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013600003967439989
+        },
+        {
+          "id": "C04-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014299996564659523
+        },
+        {
+          "id": "C04-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C04-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016500007404829375
+        },
+        {
+          "id": "C04-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C04-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014200008990883362
+        },
+        {
+          "id": "C04-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014200008990883362
+        },
+        {
+          "id": "C04-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001390000079481979
+        },
+        {
+          "id": "C05-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015399996300402563
+        },
+        {
+          "id": "C05-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C05-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014200008990883362
+        },
+        {
+          "id": "C05-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "C05-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013899989426136017
+        },
+        {
+          "id": "C05-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "C05-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C05-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C05-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016199999208765803
+        },
+        {
+          "id": "C05-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C06-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C06-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C06-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015700004496466136
+        },
+        {
+          "id": "C06-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "C06-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017000002117129043
+        },
+        {
+          "id": "C06-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C06-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C06-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C06-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C06-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001580000343892607
+        },
+        {
+          "id": "C07-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C07-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016499996036145603
+        },
+        {
+          "id": "C07-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015900002381386003
+        },
+        {
+          "id": "C07-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C07-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015699993127782363
+        },
+        {
+          "id": "C07-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "C07-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017600007140572416
+        },
+        {
+          "id": "C07-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002020000238189823
+        },
+        {
+          "id": "C07-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017800005025492283
+        },
+        {
+          "id": "C07-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017299998944508843
+        },
+        {
+          "id": "C08-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001419999762219959
+        },
+        {
+          "id": "C08-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001660000634728931
+        },
+        {
+          "id": "C08-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015699993127782363
+        },
+        {
+          "id": "C08-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018100001852872083
+        },
+        {
+          "id": "C08-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001660000634728931
+        },
+        {
+          "id": "C08-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017000002117129043
+        },
+        {
+          "id": "C08-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016499996036145603
+        },
+        {
+          "id": "C08-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001690000317466911
+        },
+        {
+          "id": "C08-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017000002117129043
+        },
+        {
+          "id": "C08-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001749999682942871
+        },
+        {
+          "id": "C09-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001690000317466911
+        },
+        {
+          "id": "C09-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016599994978605537
+        },
+        {
+          "id": "C09-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016899991805985337
+        },
+        {
+          "id": "C09-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0004070000159117626
+        },
+        {
+          "id": "C09-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017399997886968777
+        },
+        {
+          "id": "C09-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002540000423323363
+        },
+        {
+          "id": "C09-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0002750000476225978
+        },
+        {
+          "id": "C09-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016599994978605537
+        },
+        {
+          "id": "C09-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C09-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "C10-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C10-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001660000634728931
+        },
+        {
+          "id": "C10-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016300009519909509
+        },
+        {
+          "id": "C10-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014399995507119456
+        },
+        {
+          "id": "C10-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C10-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C10-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001580000343892607
+        },
+        {
+          "id": "C10-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00019000003703695256
+        },
+        {
+          "id": "C10-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013700002909899922
+        },
+        {
+          "id": "C10-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C11-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013300007140060188
+        },
+        {
+          "id": "C11-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C11-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013299995771376416
+        },
+        {
+          "id": "C11-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013700002909899922
+        },
+        {
+          "id": "C11-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C11-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C11-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013500005024980055
+        },
+        {
+          "id": "C11-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001749999682942871
+        },
+        {
+          "id": "C11-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017299998944508843
+        },
+        {
+          "id": "C11-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017999991541728377
+        },
+        {
+          "id": "C12-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001390000079481979
+        },
+        {
+          "id": "C12-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00020800007405341603
+        },
+        {
+          "id": "C12-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001419999762219959
+        },
+        {
+          "id": "C12-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001449999444957939
+        },
+        {
+          "id": "C12-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C12-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00018200000795332016
+        },
+        {
+          "id": "C12-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014900001588102896
+        },
+        {
+          "id": "C12-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00018100001852872083
+        },
+        {
+          "id": "C12-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001690000317466911
+        },
+        {
+          "id": "C12-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001740000925565255
+        },
+        {
+          "id": "C13-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016800004232209176
+        },
+        {
+          "id": "C13-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00015399996300402563
+        },
+        {
+          "id": "C13-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C13-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001390000079481979
+        },
+        {
+          "id": "C13-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016199999208765803
+        },
+        {
+          "id": "C13-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "C13-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016199999208765803
+        },
+        {
+          "id": "C13-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016599994978605537
+        },
+        {
+          "id": "C13-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00015999989955162164
+        },
+        {
+          "id": "C13-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001390000079481979
+        },
+        {
+          "id": "C14-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013800001852359856
+        },
+        {
+          "id": "C14-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001419999762219959
+        },
+        {
+          "id": "C14-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001690000317466911
+        },
+        {
+          "id": "C14-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001419999762219959
+        },
+        {
+          "id": "C14-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C14-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C14-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C14-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014299996564659523
+        },
+        {
+          "id": "C14-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C14-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C15-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001690000317466911
+        },
+        {
+          "id": "C15-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016499996036145603
+        },
+        {
+          "id": "C15-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C15-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00020599998151737964
+        },
+        {
+          "id": "C15-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00030499995773425326
+        },
+        {
+          "id": "C15-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0002479999920979026
+        },
+        {
+          "id": "C15-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0004119999630347593
+        },
+        {
+          "id": "C15-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00018499997622711817
+        },
+        {
+          "id": "C15-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014400006875803228
+        },
+        {
+          "id": "C15-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016599994978605537
+        },
+        {
+          "id": "C16-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015900002381386003
+        },
+        {
+          "id": "C16-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001589999101270223
+        },
+        {
+          "id": "C16-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001580000343892607
+        },
+        {
+          "id": "C16-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015799992070242297
+        },
+        {
+          "id": "C16-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017900003967952216
+        },
+        {
+          "id": "C16-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001829999973779195
+        },
+        {
+          "id": "C16-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001859999656517175
+        },
+        {
+          "id": "C16-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00019200001588615123
+        },
+        {
+          "id": "C16-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C16-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015499995242862497
+        },
+        {
+          "id": "C17-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00015900002381386003
+        },
+        {
+          "id": "C17-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001770000608303235
+        },
+        {
+          "id": "C17-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00018100001852872083
+        },
+        {
+          "id": "C17-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0003200000264769187
+        },
+        {
+          "id": "C17-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C17-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C17-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "C17-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001800000291041215
+        },
+        {
+          "id": "C17-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016599994978605537
+        },
+        {
+          "id": "C17-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017399997886968777
+        },
+        {
+          "id": "C18-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C18-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001580000343892607
+        },
+        {
+          "id": "C18-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015900002381386003
+        },
+        {
+          "id": "C18-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016800004232209176
+        },
+        {
+          "id": "C18-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013999999737279722
+        },
+        {
+          "id": "C18-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017000002117129043
+        },
+        {
+          "id": "C18-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001610000026630587
+        },
+        {
+          "id": "C18-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017800005025492283
+        },
+        {
+          "id": "C18-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015900002381386003
+        },
+        {
+          "id": "C18-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00017399997886968777
+        },
+        {
+          "id": "C19-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00038099994981166674
+        },
+        {
+          "id": "C19-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017399997886968777
+        },
+        {
+          "id": "C19-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014999989161879057
+        },
+        {
+          "id": "C19-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00017300010313192615
+        },
+        {
+          "id": "C19-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001390000079481979
+        },
+        {
+          "id": "C19-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00018499997622711817
+        },
+        {
+          "id": "C19-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00014600004760723095
+        },
+        {
+          "id": "C19-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C19-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.0001449999444957939
+        },
+        {
+          "id": "C19-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.00016000001323845936
+        },
+        {
+          "id": "C20-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "C20-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "C20-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016299998151225736
+        },
+        {
+          "id": "C20-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001639999709368567
+        },
+        {
+          "id": "C20-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00015799992070242297
+        },
+        {
+          "id": "C20-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C20-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00014099998679739656
+        },
+        {
+          "id": "C20-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.0001690000317466911
+        },
+        {
+          "id": "C20-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00013700002909899922
+        },
+        {
+          "id": "C20-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.00016599994978605537
+        }
+      ]
+    },
+    "source_only": {
+      "metrics": {
+        "tp": 80,
+        "fp": 110,
+        "tn": 10,
+        "fn": 0,
+        "accuracy": 0.45,
+        "precision": 0.4211,
+        "recall": 1.0,
+        "f1": 0.5926,
+        "false_confirmation_rate": 0.5789,
+        "median_ms": 0.2648,
+        "p95_ms": 0.5166
+      },
+      "python_allocations_peak_bytes": 57481,
+      "rows": [
+        {
+          "id": "C01-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5312639999365274
+        },
+        {
+          "id": "C01-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3799830000161819
+        },
+        {
+          "id": "C01-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.18687299996145157
+        },
+        {
+          "id": "C01-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17566700000770652
+        },
+        {
+          "id": "C01-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17322499991223594
+        },
+        {
+          "id": "C01-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.14952599997286597
+        },
+        {
+          "id": "C01-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3294819999837273
+        },
+        {
+          "id": "C01-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.16378899999835994
+        },
+        {
+          "id": "C01-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.16594099997746525
+        },
+        {
+          "id": "C01-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.1814009999634436
+        },
+        {
+          "id": "C02-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17799800002649135
+        },
+        {
+          "id": "C02-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2598340000758981
+        },
+        {
+          "id": "C02-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.36508700009107997
+        },
+        {
+          "id": "C02-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.18931500005692214
+        },
+        {
+          "id": "C02-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.18288399996890803
+        },
+        {
+          "id": "C02-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2047780000111743
+        },
+        {
+          "id": "C02-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.21533599999656872
+        },
+        {
+          "id": "C02-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.1725580000311311
+        },
+        {
+          "id": "C02-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.18159699993702816
+        },
+        {
+          "id": "C02-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.40338999997402425
+        },
+        {
+          "id": "C03-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.22323600001072919
+        },
+        {
+          "id": "C03-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.23335499997756415
+        },
+        {
+          "id": "C03-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.23026599990316754
+        },
+        {
+          "id": "C03-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3150999999661508
+        },
+        {
+          "id": "C03-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3399679999347427
+        },
+        {
+          "id": "C03-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.23779699995429837
+        },
+        {
+          "id": "C03-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.28616800000236253
+        },
+        {
+          "id": "C03-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2162089999728778
+        },
+        {
+          "id": "C03-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5067280000048413
+        },
+        {
+          "id": "C03-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.26919599997654586
+        },
+        {
+          "id": "C04-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2692169999818361
+        },
+        {
+          "id": "C04-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18723099992712378
+        },
+        {
+          "id": "C04-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18478900005902688
+        },
+        {
+          "id": "C04-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2667449999762539
+        },
+        {
+          "id": "C04-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2202969999416382
+        },
+        {
+          "id": "C04-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.16001000005871902
+        },
+        {
+          "id": "C04-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.20902500000374857
+        },
+        {
+          "id": "C04-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.16819400002532348
+        },
+        {
+          "id": "C04-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.17464400002609182
+        },
+        {
+          "id": "C04-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.21013699995364732
+        },
+        {
+          "id": "C05-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.22122400002899667
+        },
+        {
+          "id": "C05-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2593279999700826
+        },
+        {
+          "id": "C05-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2808809999805817
+        },
+        {
+          "id": "C05-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.251456999990296
+        },
+        {
+          "id": "C05-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4018890000452302
+        },
+        {
+          "id": "C05-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.20801199991637986
+        },
+        {
+          "id": "C05-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.31265699999494245
+        },
+        {
+          "id": "C05-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.21647500000199216
+        },
+        {
+          "id": "C05-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.21897199997056305
+        },
+        {
+          "id": "C05-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.23095699998521013
+        },
+        {
+          "id": "C06-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.373402000036549
+        },
+        {
+          "id": "C06-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18398199995317555
+        },
+        {
+          "id": "C06-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18125899998722161
+        },
+        {
+          "id": "C06-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1772750000554879
+        },
+        {
+          "id": "C06-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1743980000128431
+        },
+        {
+          "id": "C06-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1796010000134629
+        },
+        {
+          "id": "C06-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.20716500000617089
+        },
+        {
+          "id": "C06-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.16706100007013447
+        },
+        {
+          "id": "C06-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1723939999465074
+        },
+        {
+          "id": "C06-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2994460000991239
+        },
+        {
+          "id": "C07-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2845280000656203
+        },
+        {
+          "id": "C07-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.32862399996247404
+        },
+        {
+          "id": "C07-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.26968999998189247
+        },
+        {
+          "id": "C07-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3002549999564508
+        },
+        {
+          "id": "C07-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.30861499999446096
+        },
+        {
+          "id": "C07-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7451220000120884
+        },
+        {
+          "id": "C07-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2933600000005754
+        },
+        {
+          "id": "C07-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.25163899999824935
+        },
+        {
+          "id": "C07-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.301233000072898
+        },
+        {
+          "id": "C07-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.27224699999806035
+        },
+        {
+          "id": "C08-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2110129998982302
+        },
+        {
+          "id": "C08-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.48173499999393243
+        },
+        {
+          "id": "C08-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.23198100006993627
+        },
+        {
+          "id": "C08-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.33723900003224117
+        },
+        {
+          "id": "C08-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.22380199993676797
+        },
+        {
+          "id": "C08-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.43669199999385455
+        },
+        {
+          "id": "C08-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2507419999346894
+        },
+        {
+          "id": "C08-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5066040000656358
+        },
+        {
+          "id": "C08-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.21664300004431425
+        },
+        {
+          "id": "C08-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.31115399997361237
+        },
+        {
+          "id": "C09-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4497279999213788
+        },
+        {
+          "id": "C09-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.29345799998736766
+        },
+        {
+          "id": "C09-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.29112800007169426
+        },
+        {
+          "id": "C09-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4124099999671671
+        },
+        {
+          "id": "C09-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4173629999968398
+        },
+        {
+          "id": "C09-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.26915599994481454
+        },
+        {
+          "id": "C09-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6392059999598132
+        },
+        {
+          "id": "C09-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.27773299996169953
+        },
+        {
+          "id": "C09-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.37395000003925816
+        },
+        {
+          "id": "C09-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3010940000649498
+        },
+        {
+          "id": "C10-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.26292999996258004
+        },
+        {
+          "id": "C10-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.353154999970684
+        },
+        {
+          "id": "C10-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.303991999999198
+        },
+        {
+          "id": "C10-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.27432100000623905
+        },
+        {
+          "id": "C10-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5413359999693057
+        },
+        {
+          "id": "C10-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.33000499990976095
+        },
+        {
+          "id": "C10-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.30267199997524585
+        },
+        {
+          "id": "C10-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3106010000237802
+        },
+        {
+          "id": "C10-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.270992000082515
+        },
+        {
+          "id": "C10-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2763810000487865
+        },
+        {
+          "id": "C11-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.30931899993902334
+        },
+        {
+          "id": "C11-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2866139999468942
+        },
+        {
+          "id": "C11-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.26167399994392326
+        },
+        {
+          "id": "C11-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2555069999061743
+        },
+        {
+          "id": "C11-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3576589999738644
+        },
+        {
+          "id": "C11-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4371940000282848
+        },
+        {
+          "id": "C11-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4748550001067997
+        },
+        {
+          "id": "C11-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5292419999705089
+        },
+        {
+          "id": "C11-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.25993600002038875
+        },
+        {
+          "id": "C11-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4360020000149234
+        },
+        {
+          "id": "C12-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2845779999915976
+        },
+        {
+          "id": "C12-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3064840000206459
+        },
+        {
+          "id": "C12-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3416559999322999
+        },
+        {
+          "id": "C12-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.29616899996653956
+        },
+        {
+          "id": "C12-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.29549199996381503
+        },
+        {
+          "id": "C12-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.28670699998656346
+        },
+        {
+          "id": "C12-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.34061999997447856
+        },
+        {
+          "id": "C12-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.307077999991634
+        },
+        {
+          "id": "C12-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3302899999653164
+        },
+        {
+          "id": "C12-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3859329999613692
+        },
+        {
+          "id": "C13-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.28297799997289985
+        },
+        {
+          "id": "C13-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3874950000408717
+        },
+        {
+          "id": "C13-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.29152199999771256
+        },
+        {
+          "id": "C13-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2830679999306085
+        },
+        {
+          "id": "C13-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.31378400001358386
+        },
+        {
+          "id": "C13-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.26373800005785597
+        },
+        {
+          "id": "C13-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3103120000105264
+        },
+        {
+          "id": "C13-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1998420000054466
+        },
+        {
+          "id": "C13-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4507319999902393
+        },
+        {
+          "id": "C13-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.30102099992745934
+        },
+        {
+          "id": "C14-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.08721599999717
+        },
+        {
+          "id": "C14-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05189600005905959
+        },
+        {
+          "id": "C14-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05011999996895611
+        },
+        {
+          "id": "C14-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04934399999001471
+        },
+        {
+          "id": "C14-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.07571499997993669
+        },
+        {
+          "id": "C14-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.2422349999733342
+        },
+        {
+          "id": "C14-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05634299998291681
+        },
+        {
+          "id": "C14-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04669600002671359
+        },
+        {
+          "id": "C14-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.047388999973918544
+        },
+        {
+          "id": "C14-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05031299997426686
+        },
+        {
+          "id": "C15-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.24939000002177636
+        },
+        {
+          "id": "C15-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2877310000712896
+        },
+        {
+          "id": "C15-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.25730300001214346
+        },
+        {
+          "id": "C15-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.24900500000057946
+        },
+        {
+          "id": "C15-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.31978800006982055
+        },
+        {
+          "id": "C15-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.26580999997349863
+        },
+        {
+          "id": "C15-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3590879999819663
+        },
+        {
+          "id": "C15-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.29292800002167496
+        },
+        {
+          "id": "C15-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4854159999467811
+        },
+        {
+          "id": "C15-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2603199999384742
+        },
+        {
+          "id": "C16-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2720109999927445
+        },
+        {
+          "id": "C16-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.40584900000339985
+        },
+        {
+          "id": "C16-03",
+          "expected": false,
+          "actual": true,
+          "ms": 2.860838999936277
+        },
+        {
+          "id": "C16-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3807220000453526
+        },
+        {
+          "id": "C16-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.28241600000455946
+        },
+        {
+          "id": "C16-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3019340000491866
+        },
+        {
+          "id": "C16-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.516618999995444
+        },
+        {
+          "id": "C16-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2923340000506869
+        },
+        {
+          "id": "C16-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.30555499995443824
+        },
+        {
+          "id": "C16-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.28627100004996464
+        },
+        {
+          "id": "C17-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4046930000640714
+        },
+        {
+          "id": "C17-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4656820000027437
+        },
+        {
+          "id": "C17-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.19631100008155045
+        },
+        {
+          "id": "C17-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.1871540000593086
+        },
+        {
+          "id": "C17-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.18379999994522223
+        },
+        {
+          "id": "C17-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2677219999895897
+        },
+        {
+          "id": "C17-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.21242599996185163
+        },
+        {
+          "id": "C17-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17265700000734796
+        },
+        {
+          "id": "C17-09",
+          "expected": true,
+          "actual": true,
+          "ms": 2.427625999985139
+        },
+        {
+          "id": "C17-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.2018669999870326
+        },
+        {
+          "id": "C18-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1613489999954254
+        },
+        {
+          "id": "C18-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1851920000035534
+        },
+        {
+          "id": "C18-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.17341700004180893
+        },
+        {
+          "id": "C18-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.20605800000339514
+        },
+        {
+          "id": "C18-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.16929500009155163
+        },
+        {
+          "id": "C18-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.14614099995924335
+        },
+        {
+          "id": "C18-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.234788999932789
+        },
+        {
+          "id": "C18-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9505909999916184
+        },
+        {
+          "id": "C18-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.20947300004081626
+        },
+        {
+          "id": "C18-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.20063400006620213
+        },
+        {
+          "id": "C19-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.1864890000433661
+        },
+        {
+          "id": "C19-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.22185000000263244
+        },
+        {
+          "id": "C19-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.19885599999724946
+        },
+        {
+          "id": "C19-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.22219200002382422
+        },
+        {
+          "id": "C19-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.22690600007990724
+        },
+        {
+          "id": "C19-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17089400000713795
+        },
+        {
+          "id": "C19-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.21735600000738486
+        },
+        {
+          "id": "C19-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.17973100000290287
+        },
+        {
+          "id": "C19-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.18462599996382778
+        },
+        {
+          "id": "C19-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.30101499999091175
+        },
+        {
+          "id": "C20-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.17911700001604913
+        },
+        {
+          "id": "C20-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.23617199997261196
+        },
+        {
+          "id": "C20-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18863899992993538
+        },
+        {
+          "id": "C20-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.33709199999520933
+        },
+        {
+          "id": "C20-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.18625900008828467
+        },
+        {
+          "id": "C20-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.2039019999529046
+        },
+        {
+          "id": "C20-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.21282899990637816
+        },
+        {
+          "id": "C20-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.431635000040842
+        },
+        {
+          "id": "C20-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.1803019999897515
+        },
+        {
+          "id": "C20-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.22631800004546676
+        }
+      ]
+    },
+    "source_plus_lexical": {
+      "metrics": {
+        "tp": 80,
+        "fp": 91,
+        "tn": 29,
+        "fn": 0,
+        "accuracy": 0.545,
+        "precision": 0.4678,
+        "recall": 1.0,
+        "f1": 0.6375,
+        "false_confirmation_rate": 0.5322,
+        "median_ms": 0.4912,
+        "p95_ms": 1.0219
+      },
+      "python_allocations_peak_bytes": 54773,
+      "rows": [
+        {
+          "id": "C01-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8943990000034319
+        },
+        {
+          "id": "C01-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.36346400008824276
+        },
+        {
+          "id": "C01-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3402720000167392
+        },
+        {
+          "id": "C01-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.37419599993882
+        },
+        {
+          "id": "C01-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3557180000370863
+        },
+        {
+          "id": "C01-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.42477399995277665
+        },
+        {
+          "id": "C01-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.37767600008464797
+        },
+        {
+          "id": "C01-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.34817499999917345
+        },
+        {
+          "id": "C01-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.340500999982396
+        },
+        {
+          "id": "C01-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.613424999959534
+        },
+        {
+          "id": "C02-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.39894300005016703
+        },
+        {
+          "id": "C02-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.36020699997152406
+        },
+        {
+          "id": "C02-03",
+          "expected": true,
+          "actual": true,
+          "ms": 2.732553999976517
+        },
+        {
+          "id": "C02-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.38190199995824514
+        },
+        {
+          "id": "C02-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.607118000061746
+        },
+        {
+          "id": "C02-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3217759999643022
+        },
+        {
+          "id": "C02-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.530465999986518
+        },
+        {
+          "id": "C02-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3527500000473083
+        },
+        {
+          "id": "C02-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3741529999388149
+        },
+        {
+          "id": "C02-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.37785600000006525
+        },
+        {
+          "id": "C03-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4731809999611869
+        },
+        {
+          "id": "C03-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.45114599993212323
+        },
+        {
+          "id": "C03-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.768963999917105
+        },
+        {
+          "id": "C03-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4274240000086138
+        },
+        {
+          "id": "C03-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4196569999521671
+        },
+        {
+          "id": "C03-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.42835500005367066
+        },
+        {
+          "id": "C03-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5051510000839698
+        },
+        {
+          "id": "C03-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6413889999521416
+        },
+        {
+          "id": "C03-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6363490000467209
+        },
+        {
+          "id": "C03-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4017780000585844
+        },
+        {
+          "id": "C04-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6149220000679634
+        },
+        {
+          "id": "C04-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.580603000003066
+        },
+        {
+          "id": "C04-03",
+          "expected": false,
+          "actual": true,
+          "ms": 1.698016999966967
+        },
+        {
+          "id": "C04-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.472439999953167
+        },
+        {
+          "id": "C04-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4587440000705101
+        },
+        {
+          "id": "C04-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6524189999481678
+        },
+        {
+          "id": "C04-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.49056700004257436
+        },
+        {
+          "id": "C04-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5130470000267451
+        },
+        {
+          "id": "C04-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.46014800000193645
+        },
+        {
+          "id": "C04-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3584989999581012
+        },
+        {
+          "id": "C05-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5668520000199351
+        },
+        {
+          "id": "C05-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.41927600000235543
+        },
+        {
+          "id": "C05-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6332850000489998
+        },
+        {
+          "id": "C05-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4297499999665888
+        },
+        {
+          "id": "C05-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7041759999992792
+        },
+        {
+          "id": "C05-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.45470699990346475
+        },
+        {
+          "id": "C05-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.47242999994523416
+        },
+        {
+          "id": "C05-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.43330900007276796
+        },
+        {
+          "id": "C05-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5875100000594102
+        },
+        {
+          "id": "C05-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4696359999343258
+        },
+        {
+          "id": "C06-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5055970000285015
+        },
+        {
+          "id": "C06-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.35669099997903686
+        },
+        {
+          "id": "C06-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.380435000010948
+        },
+        {
+          "id": "C06-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6699370001115312
+        },
+        {
+          "id": "C06-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4918079999924885
+        },
+        {
+          "id": "C06-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4440289999365632
+        },
+        {
+          "id": "C06-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4889449999154749
+        },
+        {
+          "id": "C06-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.557050999987041
+        },
+        {
+          "id": "C06-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3382469999451132
+        },
+        {
+          "id": "C06-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.34704999995938124
+        },
+        {
+          "id": "C07-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6418839999469128
+        },
+        {
+          "id": "C07-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8078509999904782
+        },
+        {
+          "id": "C07-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7310219999681067
+        },
+        {
+          "id": "C07-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9047790000522582
+        },
+        {
+          "id": "C07-05",
+          "expected": false,
+          "actual": true,
+          "ms": 1.6035979999742267
+        },
+        {
+          "id": "C07-06",
+          "expected": false,
+          "actual": true,
+          "ms": 1.0886310000159938
+        },
+        {
+          "id": "C07-07",
+          "expected": false,
+          "actual": true,
+          "ms": 2.0643469999868103
+        },
+        {
+          "id": "C07-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5962050000789532
+        },
+        {
+          "id": "C07-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6872390000580708
+        },
+        {
+          "id": "C07-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.904870999988816
+        },
+        {
+          "id": "C08-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.49387499996100814
+        },
+        {
+          "id": "C08-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9111029999075981
+        },
+        {
+          "id": "C08-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4557429999749729
+        },
+        {
+          "id": "C08-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4259249999449821
+        },
+        {
+          "id": "C08-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5657499999642823
+        },
+        {
+          "id": "C08-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4603109999834487
+        },
+        {
+          "id": "C08-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.564660999998523
+        },
+        {
+          "id": "C08-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9214540000357374
+        },
+        {
+          "id": "C08-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4602650000151698
+        },
+        {
+          "id": "C08-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.41783999995459453
+        },
+        {
+          "id": "C09-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5323740000449106
+        },
+        {
+          "id": "C09-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6165169999121645
+        },
+        {
+          "id": "C09-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5326990000185106
+        },
+        {
+          "id": "C09-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6360630000017409
+        },
+        {
+          "id": "C09-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8416489999945043
+        },
+        {
+          "id": "C09-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7333089999974618
+        },
+        {
+          "id": "C09-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7575189999897702
+        },
+        {
+          "id": "C09-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5560470000318674
+        },
+        {
+          "id": "C09-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8442179999974542
+        },
+        {
+          "id": "C09-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7899119999592585
+        },
+        {
+          "id": "C10-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9204010000303242
+        },
+        {
+          "id": "C10-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5382120000376744
+        },
+        {
+          "id": "C10-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7048659999782103
+        },
+        {
+          "id": "C10-04",
+          "expected": false,
+          "actual": true,
+          "ms": 1.694747999977153
+        },
+        {
+          "id": "C10-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7185140000274259
+        },
+        {
+          "id": "C10-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6626240000286998
+        },
+        {
+          "id": "C10-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5747810000684694
+        },
+        {
+          "id": "C10-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5391060000192738
+        },
+        {
+          "id": "C10-09",
+          "expected": false,
+          "actual": true,
+          "ms": 1.0218899999472342
+        },
+        {
+          "id": "C10-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7450330000438043
+        },
+        {
+          "id": "C11-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8941529999901832
+        },
+        {
+          "id": "C11-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1896610000121655
+        },
+        {
+          "id": "C11-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7253740000123798
+        },
+        {
+          "id": "C11-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9190490000037244
+        },
+        {
+          "id": "C11-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7468850000122984
+        },
+        {
+          "id": "C11-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6500089999690317
+        },
+        {
+          "id": "C11-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5863889999773164
+        },
+        {
+          "id": "C11-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9819329999345427
+        },
+        {
+          "id": "C11-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7821680000006381
+        },
+        {
+          "id": "C11-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.557046000039918
+        },
+        {
+          "id": "C12-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7708169999887104
+        },
+        {
+          "id": "C12-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7663100000172562
+        },
+        {
+          "id": "C12-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5806970000321598
+        },
+        {
+          "id": "C12-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5673739999565441
+        },
+        {
+          "id": "C12-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6881839999550721
+        },
+        {
+          "id": "C12-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.476595999998608
+        },
+        {
+          "id": "C12-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5690670000149112
+        },
+        {
+          "id": "C12-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4874060000474856
+        },
+        {
+          "id": "C12-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7101109999894106
+        },
+        {
+          "id": "C12-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5552630000238423
+        },
+        {
+          "id": "C13-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9327420000317943
+        },
+        {
+          "id": "C13-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.507474000073671
+        },
+        {
+          "id": "C13-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4757030000064333
+        },
+        {
+          "id": "C13-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5173170000034588
+        },
+        {
+          "id": "C13-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6021659999078111
+        },
+        {
+          "id": "C13-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4154629999675308
+        },
+        {
+          "id": "C13-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7982079999919733
+        },
+        {
+          "id": "C13-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5593890000454849
+        },
+        {
+          "id": "C13-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.41770500001803157
+        },
+        {
+          "id": "C13-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5465379999805009
+        },
+        {
+          "id": "C14-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.050088999955733016
+        },
+        {
+          "id": "C14-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05082299992409389
+        },
+        {
+          "id": "C14-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05048299999543815
+        },
+        {
+          "id": "C14-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.048687000003155845
+        },
+        {
+          "id": "C14-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04843299996082351
+        },
+        {
+          "id": "C14-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04411899999468005
+        },
+        {
+          "id": "C14-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05477600006997818
+        },
+        {
+          "id": "C14-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04591399999753776
+        },
+        {
+          "id": "C14-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04651500000818487
+        },
+        {
+          "id": "C14-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04933900004289171
+        },
+        {
+          "id": "C15-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5206900000302994
+        },
+        {
+          "id": "C15-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6371449999278411
+        },
+        {
+          "id": "C15-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6119050000279458
+        },
+        {
+          "id": "C15-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.44093100007103203
+        },
+        {
+          "id": "C15-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4698819999475745
+        },
+        {
+          "id": "C15-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.44717399998717156
+        },
+        {
+          "id": "C15-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5206009999483285
+        },
+        {
+          "id": "C15-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.42667899992920866
+        },
+        {
+          "id": "C15-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.44774099990263494
+        },
+        {
+          "id": "C15-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7045460000654202
+        },
+        {
+          "id": "C16-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5381390000138708
+        },
+        {
+          "id": "C16-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5472409999356387
+        },
+        {
+          "id": "C16-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5175260000669368
+        },
+        {
+          "id": "C16-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9956279999414619
+        },
+        {
+          "id": "C16-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5677870000226903
+        },
+        {
+          "id": "C16-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.47526499997729843
+        },
+        {
+          "id": "C16-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.6973449999350123
+        },
+        {
+          "id": "C16-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4955859999427048
+        },
+        {
+          "id": "C16-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.5328140000528947
+        },
+        {
+          "id": "C16-10",
+          "expected": false,
+          "actual": true,
+          "ms": 1.1430499999960375
+        },
+        {
+          "id": "C17-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4880159999629541
+        },
+        {
+          "id": "C17-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3590589999475924
+        },
+        {
+          "id": "C17-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7085810000262427
+        },
+        {
+          "id": "C17-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.35457699993912684
+        },
+        {
+          "id": "C17-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4693780000479819
+        },
+        {
+          "id": "C17-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.35210100008953304
+        },
+        {
+          "id": "C17-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3940789999887784
+        },
+        {
+          "id": "C17-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3448259999458969
+        },
+        {
+          "id": "C17-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3375920000507904
+        },
+        {
+          "id": "C17-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.37232400006814714
+        },
+        {
+          "id": "C18-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3637350000644801
+        },
+        {
+          "id": "C18-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3671090000807453
+        },
+        {
+          "id": "C18-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3974630000129764
+        },
+        {
+          "id": "C18-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.394924000033825
+        },
+        {
+          "id": "C18-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3616429999055981
+        },
+        {
+          "id": "C18-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3167120000853174
+        },
+        {
+          "id": "C18-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4092310000487487
+        },
+        {
+          "id": "C18-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5941819999861764
+        },
+        {
+          "id": "C18-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.35998200007725245
+        },
+        {
+          "id": "C18-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3655660000276839
+        },
+        {
+          "id": "C19-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.36575500007529627
+        },
+        {
+          "id": "C19-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.5732179999995424
+        },
+        {
+          "id": "C19-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.43923199996243056
+        },
+        {
+          "id": "C19-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3836549999505223
+        },
+        {
+          "id": "C19-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.37426100004722684
+        },
+        {
+          "id": "C19-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.35280600002352
+        },
+        {
+          "id": "C19-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.41506699994897645
+        },
+        {
+          "id": "C19-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.4820010000230468
+        },
+        {
+          "id": "C19-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3552919999947335
+        },
+        {
+          "id": "C19-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.3762080000342394
+        },
+        {
+          "id": "C20-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.35502900004757976
+        },
+        {
+          "id": "C20-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.35704200001873687
+        },
+        {
+          "id": "C20-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.46563199998672644
+        },
+        {
+          "id": "C20-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.36396799998783536
+        },
+        {
+          "id": "C20-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.35478400002375565
+        },
+        {
+          "id": "C20-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3446030000304745
+        },
+        {
+          "id": "C20-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.4086609999376378
+        },
+        {
+          "id": "C20-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.32714700000724406
+        },
+        {
+          "id": "C20-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3739009999890186
+        },
+        {
+          "id": "C20-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.3594779999502862
+        }
+      ]
+    },
+    "source_plus_scope": {
+      "metrics": {
+        "tp": 80,
+        "fp": 20,
+        "tn": 100,
+        "fn": 0,
+        "accuracy": 0.9,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "false_confirmation_rate": 0.2,
+        "median_ms": 0.9109,
+        "p95_ms": 1.9643
+      },
+      "python_allocations_peak_bytes": 63078,
+      "rows": [
+        {
+          "id": "C01-01",
+          "expected": true,
+          "actual": true,
+          "ms": 7.791218999955163
+        },
+        {
+          "id": "C01-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1285159999943062
+        },
+        {
+          "id": "C01-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.165141000001313
+        },
+        {
+          "id": "C01-04",
+          "expected": true,
+          "actual": true,
+          "ms": 1.012420999927599
+        },
+        {
+          "id": "C01-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8512360000167973
+        },
+        {
+          "id": "C01-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9537129999444005
+        },
+        {
+          "id": "C01-07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.325478000012481
+        },
+        {
+          "id": "C01-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6334660000675285
+        },
+        {
+          "id": "C01-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8838629998990655
+        },
+        {
+          "id": "C01-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7141950000004726
+        },
+        {
+          "id": "C02-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8249640000030922
+        },
+        {
+          "id": "C02-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9109330000001137
+        },
+        {
+          "id": "C02-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8240979999527553
+        },
+        {
+          "id": "C02-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6900020000557561
+        },
+        {
+          "id": "C02-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8765680000806242
+        },
+        {
+          "id": "C02-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7883639999590741
+        },
+        {
+          "id": "C02-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8872920000158047
+        },
+        {
+          "id": "C02-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.6598709999252605
+        },
+        {
+          "id": "C02-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8521949999931167
+        },
+        {
+          "id": "C02-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8187329999600479
+        },
+        {
+          "id": "C03-01",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8844839999255782
+        },
+        {
+          "id": "C03-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8547540001018206
+        },
+        {
+          "id": "C03-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9137089999740056
+        },
+        {
+          "id": "C03-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9370149999767818
+        },
+        {
+          "id": "C03-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.151012999912382
+        },
+        {
+          "id": "C03-06",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1734010000736816
+        },
+        {
+          "id": "C03-07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.171911999904296
+        },
+        {
+          "id": "C03-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.031034999982694
+        },
+        {
+          "id": "C03-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.907533999907173
+        },
+        {
+          "id": "C03-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.909145000036915
+        },
+        {
+          "id": "C04-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7226110000146946
+        },
+        {
+          "id": "C04-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6922590000613127
+        },
+        {
+          "id": "C04-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7795490000717109
+        },
+        {
+          "id": "C04-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.671696000040356
+        },
+        {
+          "id": "C04-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7478219999939029
+        },
+        {
+          "id": "C04-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.689437000005455
+        },
+        {
+          "id": "C04-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9418470000355228
+        },
+        {
+          "id": "C04-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6426679999549378
+        },
+        {
+          "id": "C04-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6828479999967385
+        },
+        {
+          "id": "C04-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9559139999737454
+        },
+        {
+          "id": "C05-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8318379999536774
+        },
+        {
+          "id": "C05-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9103489999233716
+        },
+        {
+          "id": "C05-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6974050000962961
+        },
+        {
+          "id": "C05-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9004350000623162
+        },
+        {
+          "id": "C05-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8230109999658453
+        },
+        {
+          "id": "C05-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9254709999595434
+        },
+        {
+          "id": "C05-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8318330000065544
+        },
+        {
+          "id": "C05-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.057080999999016
+        },
+        {
+          "id": "C05-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.736771999982011
+        },
+        {
+          "id": "C05-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7889250000516768
+        },
+        {
+          "id": "C06-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5081990000235237
+        },
+        {
+          "id": "C06-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4930949999106815
+        },
+        {
+          "id": "C06-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5685400000174923
+        },
+        {
+          "id": "C06-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5815480000137541
+        },
+        {
+          "id": "C06-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5345089999764241
+        },
+        {
+          "id": "C06-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.468221000005542
+        },
+        {
+          "id": "C06-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9650819999933447
+        },
+        {
+          "id": "C06-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5374910000455202
+        },
+        {
+          "id": "C06-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.41513400003623246
+        },
+        {
+          "id": "C06-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4743079999798283
+        },
+        {
+          "id": "C07-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0740389999455147
+        },
+        {
+          "id": "C07-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0672660000636824
+        },
+        {
+          "id": "C07-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9510099999943122
+        },
+        {
+          "id": "C07-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1292919999732476
+        },
+        {
+          "id": "C07-05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1468889999832754
+        },
+        {
+          "id": "C07-06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4312270000118588
+        },
+        {
+          "id": "C07-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0168260000682494
+        },
+        {
+          "id": "C07-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.445814000021528
+        },
+        {
+          "id": "C07-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3520379999363286
+        },
+        {
+          "id": "C07-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1493920000020807
+        },
+        {
+          "id": "C08-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9485030000178085
+        },
+        {
+          "id": "C08-02",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9197499999800129
+        },
+        {
+          "id": "C08-03",
+          "expected": false,
+          "actual": true,
+          "ms": 1.9964510000818336
+        },
+        {
+          "id": "C08-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8518660000618183
+        },
+        {
+          "id": "C08-05",
+          "expected": false,
+          "actual": true,
+          "ms": 2.2097180000173466
+        },
+        {
+          "id": "C08-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7353770000690929
+        },
+        {
+          "id": "C08-07",
+          "expected": false,
+          "actual": true,
+          "ms": 1.0478550000243558
+        },
+        {
+          "id": "C08-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8361410000361502
+        },
+        {
+          "id": "C08-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9108820000847118
+        },
+        {
+          "id": "C08-10",
+          "expected": false,
+          "actual": true,
+          "ms": 1.2065920000168262
+        },
+        {
+          "id": "C09-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2247460000480714
+        },
+        {
+          "id": "C09-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1458539999011919
+        },
+        {
+          "id": "C09-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9795830000930437
+        },
+        {
+          "id": "C09-04",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2291830000776827
+        },
+        {
+          "id": "C09-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.033882999990965
+        },
+        {
+          "id": "C09-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9133169999131496
+        },
+        {
+          "id": "C09-07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.118590000032782
+        },
+        {
+          "id": "C09-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9851700000353958
+        },
+        {
+          "id": "C09-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9734779999917009
+        },
+        {
+          "id": "C09-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2677180000082444
+        },
+        {
+          "id": "C10-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8671750000530665
+        },
+        {
+          "id": "C10-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8035739999741054
+        },
+        {
+          "id": "C10-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7950250000021697
+        },
+        {
+          "id": "C10-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8351479999646472
+        },
+        {
+          "id": "C10-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8945049999056209
+        },
+        {
+          "id": "C10-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7264359999226144
+        },
+        {
+          "id": "C10-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8632669999997233
+        },
+        {
+          "id": "C10-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7449470000437941
+        },
+        {
+          "id": "C10-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7650009999906615
+        },
+        {
+          "id": "C10-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2656569999762723
+        },
+        {
+          "id": "C11-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.712318000045343
+        },
+        {
+          "id": "C11-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0404439999547321
+        },
+        {
+          "id": "C11-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1518990000922713
+        },
+        {
+          "id": "C11-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0825859999386012
+        },
+        {
+          "id": "C11-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9547220000740708
+        },
+        {
+          "id": "C11-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8809710000150517
+        },
+        {
+          "id": "C11-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0559490000332517
+        },
+        {
+          "id": "C11-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2747250000302301
+        },
+        {
+          "id": "C11-09",
+          "expected": false,
+          "actual": false,
+          "ms": 2.1611039999243076
+        },
+        {
+          "id": "C11-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3501889999361083
+        },
+        {
+          "id": "C12-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4034250000349857
+        },
+        {
+          "id": "C12-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4245889999529027
+        },
+        {
+          "id": "C12-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.415505999943889
+        },
+        {
+          "id": "C12-04",
+          "expected": true,
+          "actual": true,
+          "ms": 1.2312899999642468
+        },
+        {
+          "id": "C12-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7268999999942025
+        },
+        {
+          "id": "C12-06",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9248050000442163
+        },
+        {
+          "id": "C12-07",
+          "expected": true,
+          "actual": true,
+          "ms": 2.7440019999858123
+        },
+        {
+          "id": "C12-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.045956999973896
+        },
+        {
+          "id": "C12-09",
+          "expected": true,
+          "actual": true,
+          "ms": 2.2258319999082232
+        },
+        {
+          "id": "C12-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8505790000062916
+        },
+        {
+          "id": "C13-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1613450000140801
+        },
+        {
+          "id": "C13-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9899579999910202
+        },
+        {
+          "id": "C13-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1315890000105355
+        },
+        {
+          "id": "C13-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.992354000004525
+        },
+        {
+          "id": "C13-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9079180000526321
+        },
+        {
+          "id": "C13-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7334089999631033
+        },
+        {
+          "id": "C13-07",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9394999999585707
+        },
+        {
+          "id": "C13-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7627579999507361
+        },
+        {
+          "id": "C13-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0371759999543428
+        },
+        {
+          "id": "C13-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8285909999585783
+        },
+        {
+          "id": "C14-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05162499996913539
+        },
+        {
+          "id": "C14-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9850129999667843
+        },
+        {
+          "id": "C14-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05691900003057526
+        },
+        {
+          "id": "C14-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05128099996909441
+        },
+        {
+          "id": "C14-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05474199997479445
+        },
+        {
+          "id": "C14-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04565000006095943
+        },
+        {
+          "id": "C14-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.05736600007821835
+        },
+        {
+          "id": "C14-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04751800008762075
+        },
+        {
+          "id": "C14-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.04845299997668917
+        },
+        {
+          "id": "C14-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.0509249999822714
+        },
+        {
+          "id": "C15-01",
+          "expected": false,
+          "actual": false,
+          "ms": 4.595671000060975
+        },
+        {
+          "id": "C15-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6283559999692443
+        },
+        {
+          "id": "C15-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2258399999609537
+        },
+        {
+          "id": "C15-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0090029999219041
+        },
+        {
+          "id": "C15-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7879810000304133
+        },
+        {
+          "id": "C15-06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.12271000000419
+        },
+        {
+          "id": "C15-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.234551000038664
+        },
+        {
+          "id": "C15-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.818759000026148
+        },
+        {
+          "id": "C15-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7735980000234122
+        },
+        {
+          "id": "C15-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8776569999326966
+        },
+        {
+          "id": "C16-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0541700000885612
+        },
+        {
+          "id": "C16-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0819039999887536
+        },
+        {
+          "id": "C16-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.195473000052516
+        },
+        {
+          "id": "C16-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.362954000001082
+        },
+        {
+          "id": "C16-05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.09385200005363
+        },
+        {
+          "id": "C16-06",
+          "expected": false,
+          "actual": false,
+          "ms": 3.423836000024494
+        },
+        {
+          "id": "C16-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9643389999828287
+        },
+        {
+          "id": "C16-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1489450000681245
+        },
+        {
+          "id": "C16-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0484499999847685
+        },
+        {
+          "id": "C16-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6376129999571276
+        },
+        {
+          "id": "C17-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4542870000013863
+        },
+        {
+          "id": "C17-02",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8572399999593472
+        },
+        {
+          "id": "C17-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.1736320000181877
+        },
+        {
+          "id": "C17-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9937710000258448
+        },
+        {
+          "id": "C17-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.047310999979345
+        },
+        {
+          "id": "C17-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7772390000582163
+        },
+        {
+          "id": "C17-07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.04934300009063
+        },
+        {
+          "id": "C17-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.122981999969852
+        },
+        {
+          "id": "C17-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7777820000001157
+        },
+        {
+          "id": "C17-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.053918000025078
+        },
+        {
+          "id": "C18-01",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8478150000428286
+        },
+        {
+          "id": "C18-02",
+          "expected": false,
+          "actual": true,
+          "ms": 1.5260610000495944
+        },
+        {
+          "id": "C18-03",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8659220000026835
+        },
+        {
+          "id": "C18-04",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8590989999675003
+        },
+        {
+          "id": "C18-05",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7766439999841168
+        },
+        {
+          "id": "C18-06",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8026860000427405
+        },
+        {
+          "id": "C18-07",
+          "expected": false,
+          "actual": true,
+          "ms": 0.9162840000271899
+        },
+        {
+          "id": "C18-08",
+          "expected": false,
+          "actual": true,
+          "ms": 0.8685429999104599
+        },
+        {
+          "id": "C18-09",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7701199999701203
+        },
+        {
+          "id": "C18-10",
+          "expected": false,
+          "actual": true,
+          "ms": 0.7785280000689454
+        },
+        {
+          "id": "C19-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.0182549999626644
+        },
+        {
+          "id": "C19-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.007930000014312
+        },
+        {
+          "id": "C19-03",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8548550000568866
+        },
+        {
+          "id": "C19-04",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7176749999189269
+        },
+        {
+          "id": "C19-05",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8220139999366438
+        },
+        {
+          "id": "C19-06",
+          "expected": true,
+          "actual": true,
+          "ms": 0.8007550000002084
+        },
+        {
+          "id": "C19-07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.107312000044658
+        },
+        {
+          "id": "C19-08",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7199510000646114
+        },
+        {
+          "id": "C19-09",
+          "expected": true,
+          "actual": true,
+          "ms": 0.7241719999910856
+        },
+        {
+          "id": "C19-10",
+          "expected": true,
+          "actual": true,
+          "ms": 0.9261799999649156
+        },
+        {
+          "id": "C20-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4214509999656002
+        },
+        {
+          "id": "C20-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5887700000357654
+        },
+        {
+          "id": "C20-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5237010000200826
+        },
+        {
+          "id": "C20-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4789719999962472
+        },
+        {
+          "id": "C20-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.444875999960459
+        },
+        {
+          "id": "C20-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3851100000247243
+        },
+        {
+          "id": "C20-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5931499999860534
+        },
+        {
+          "id": "C20-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4152129999965837
+        },
+        {
+          "id": "C20-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4550980000885829
+        },
+        {
+          "id": "C20-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.4771720000462665
+        }
+      ]
+    },
+    "complete_deterministic_candidate": {
+      "metrics": {
+        "tp": 80,
+        "fp": 11,
+        "tn": 109,
+        "fn": 0,
+        "accuracy": 0.945,
+        "precision": 0.8791,
+        "recall": 1.0,
+        "f1": 0.9357,
+        "false_confirmation_rate": 0.1209,
+        "median_ms": 1.6307,
+        "p95_ms": 2.7309
+      },
+      "python_allocations_peak_bytes": 76080,
+      "rows": [
+        {
+          "id": "C01-01",
+          "expected": true,
+          "actual": true,
+          "ms": 2.161047999948096
+        },
+        {
+          "id": "C01-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.6090720000647707
+        },
+        {
+          "id": "C01-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7653999999538428
+        },
+        {
+          "id": "C01-04",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5674840000201584
+        },
+        {
+          "id": "C01-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4729289999877437
+        },
+        {
+          "id": "C01-06",
+          "expected": true,
+          "actual": true,
+          "ms": 1.517242000090846
+        },
+        {
+          "id": "C01-07",
+          "expected": true,
+          "actual": true,
+          "ms": 3.7693259999969086
+        },
+        {
+          "id": "C01-08",
+          "expected": true,
+          "actual": true,
+          "ms": 2.0167089999176824
+        },
+        {
+          "id": "C01-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9073170000183381
+        },
+        {
+          "id": "C01-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7867789999854722
+        },
+        {
+          "id": "C02-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.6386290000127701
+        },
+        {
+          "id": "C02-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.977117000024009
+        },
+        {
+          "id": "C02-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.883185999986381
+        },
+        {
+          "id": "C02-04",
+          "expected": true,
+          "actual": true,
+          "ms": 2.0681080000031216
+        },
+        {
+          "id": "C02-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8644790000053035
+        },
+        {
+          "id": "C02-06",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8406049999839524
+        },
+        {
+          "id": "C02-07",
+          "expected": true,
+          "actual": true,
+          "ms": 2.033351000022776
+        },
+        {
+          "id": "C02-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8078729999615462
+        },
+        {
+          "id": "C02-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.6582949999701668
+        },
+        {
+          "id": "C02-10",
+          "expected": true,
+          "actual": true,
+          "ms": 2.064215000018521
+        },
+        {
+          "id": "C03-01",
+          "expected": true,
+          "actual": true,
+          "ms": 2.033721999964655
+        },
+        {
+          "id": "C03-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9433170000411337
+        },
+        {
+          "id": "C03-03",
+          "expected": true,
+          "actual": true,
+          "ms": 2.1265450000100827
+        },
+        {
+          "id": "C03-04",
+          "expected": true,
+          "actual": true,
+          "ms": 2.627847000098882
+        },
+        {
+          "id": "C03-05",
+          "expected": true,
+          "actual": true,
+          "ms": 2.679241999999249
+        },
+        {
+          "id": "C03-06",
+          "expected": true,
+          "actual": true,
+          "ms": 2.0279319999190193
+        },
+        {
+          "id": "C03-07",
+          "expected": true,
+          "actual": true,
+          "ms": 2.307834000021103
+        },
+        {
+          "id": "C03-08",
+          "expected": true,
+          "actual": true,
+          "ms": 2.280217000020457
+        },
+        {
+          "id": "C03-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8094309999696634
+        },
+        {
+          "id": "C03-10",
+          "expected": true,
+          "actual": true,
+          "ms": 2.1302490000607577
+        },
+        {
+          "id": "C04-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9035100000573948
+        },
+        {
+          "id": "C04-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8226059999051358
+        },
+        {
+          "id": "C04-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3117400000055568
+        },
+        {
+          "id": "C04-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4352440000493516
+        },
+        {
+          "id": "C04-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9199349999562401
+        },
+        {
+          "id": "C04-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8361159999594747
+        },
+        {
+          "id": "C04-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0821379999015335
+        },
+        {
+          "id": "C04-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.030173999993167
+        },
+        {
+          "id": "C04-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0662749999710286
+        },
+        {
+          "id": "C04-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0295539999560788
+        },
+        {
+          "id": "C05-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7744120000552357
+        },
+        {
+          "id": "C05-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.943833000064842
+        },
+        {
+          "id": "C05-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8837720000656191
+        },
+        {
+          "id": "C05-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.277727000001505
+        },
+        {
+          "id": "C05-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9401230000776195
+        },
+        {
+          "id": "C05-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9211999999934051
+        },
+        {
+          "id": "C05-07",
+          "expected": false,
+          "actual": false,
+          "ms": 2.01779400003943
+        },
+        {
+          "id": "C05-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9664329999168331
+        },
+        {
+          "id": "C05-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0309350000170525
+        },
+        {
+          "id": "C05-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9483100000124978
+        },
+        {
+          "id": "C06-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5962069999441155
+        },
+        {
+          "id": "C06-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6855510000605136
+        },
+        {
+          "id": "C06-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7770839999921009
+        },
+        {
+          "id": "C06-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5785399999922447
+        },
+        {
+          "id": "C06-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6842679999863321
+        },
+        {
+          "id": "C06-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7992600000079619
+        },
+        {
+          "id": "C06-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9497730000020965
+        },
+        {
+          "id": "C06-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6312969999271445
+        },
+        {
+          "id": "C06-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7091969999919456
+        },
+        {
+          "id": "C06-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8519369999930859
+        },
+        {
+          "id": "C07-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1443920000147045
+        },
+        {
+          "id": "C07-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.209853999966981
+        },
+        {
+          "id": "C07-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.5235060000122758
+        },
+        {
+          "id": "C07-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2035180000111723
+        },
+        {
+          "id": "C07-05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.5009580000651113
+        },
+        {
+          "id": "C07-06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1292730000604934
+        },
+        {
+          "id": "C07-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.253182000027664
+        },
+        {
+          "id": "C07-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0868990000290069
+        },
+        {
+          "id": "C07-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0520360000327855
+        },
+        {
+          "id": "C07-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1125249999395237
+        },
+        {
+          "id": "C08-01",
+          "expected": false,
+          "actual": true,
+          "ms": 1.7263910000338
+        },
+        {
+          "id": "C08-02",
+          "expected": false,
+          "actual": true,
+          "ms": 1.8055919999824255
+        },
+        {
+          "id": "C08-03",
+          "expected": false,
+          "actual": true,
+          "ms": 2.39023200003885
+        },
+        {
+          "id": "C08-04",
+          "expected": false,
+          "actual": true,
+          "ms": 1.8550339999592325
+        },
+        {
+          "id": "C08-05",
+          "expected": false,
+          "actual": true,
+          "ms": 2.026548999992883
+        },
+        {
+          "id": "C08-06",
+          "expected": false,
+          "actual": true,
+          "ms": 1.8748850000065431
+        },
+        {
+          "id": "C08-07",
+          "expected": false,
+          "actual": true,
+          "ms": 2.930009000010614
+        },
+        {
+          "id": "C08-08",
+          "expected": false,
+          "actual": true,
+          "ms": 2.913476999992781
+        },
+        {
+          "id": "C08-09",
+          "expected": false,
+          "actual": true,
+          "ms": 2.3142329999927824
+        },
+        {
+          "id": "C08-10",
+          "expected": false,
+          "actual": true,
+          "ms": 2.2938459999295446
+        },
+        {
+          "id": "C09-01",
+          "expected": true,
+          "actual": true,
+          "ms": 2.768165000020417
+        },
+        {
+          "id": "C09-02",
+          "expected": true,
+          "actual": true,
+          "ms": 3.242286999920907
+        },
+        {
+          "id": "C09-03",
+          "expected": true,
+          "actual": true,
+          "ms": 2.730929999984255
+        },
+        {
+          "id": "C09-04",
+          "expected": true,
+          "actual": true,
+          "ms": 2.7264930000683307
+        },
+        {
+          "id": "C09-05",
+          "expected": true,
+          "actual": true,
+          "ms": 2.7818339999612363
+        },
+        {
+          "id": "C09-06",
+          "expected": true,
+          "actual": true,
+          "ms": 2.5736920000554164
+        },
+        {
+          "id": "C09-07",
+          "expected": true,
+          "actual": true,
+          "ms": 2.975923999997576
+        },
+        {
+          "id": "C09-08",
+          "expected": true,
+          "actual": true,
+          "ms": 2.3348959999793806
+        },
+        {
+          "id": "C09-09",
+          "expected": true,
+          "actual": true,
+          "ms": 2.563735000080669
+        },
+        {
+          "id": "C09-10",
+          "expected": true,
+          "actual": true,
+          "ms": 2.1053049999864015
+        },
+        {
+          "id": "C10-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0967389999905208
+        },
+        {
+          "id": "C10-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9982300000501709
+        },
+        {
+          "id": "C10-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2194020000606542
+        },
+        {
+          "id": "C10-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2582840000732176
+        },
+        {
+          "id": "C10-05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9067309999627469
+        },
+        {
+          "id": "C10-06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.054752999948505
+        },
+        {
+          "id": "C10-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2039119999371906
+        },
+        {
+          "id": "C10-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9995660000186035
+        },
+        {
+          "id": "C10-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0039649999953326
+        },
+        {
+          "id": "C10-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2986100000489387
+        },
+        {
+          "id": "C11-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0892649999050263
+        },
+        {
+          "id": "C11-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.280836999967505
+        },
+        {
+          "id": "C11-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3554500000054759
+        },
+        {
+          "id": "C11-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2153029999808496
+        },
+        {
+          "id": "C11-05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1403920000248036
+        },
+        {
+          "id": "C11-06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4064739999639642
+        },
+        {
+          "id": "C11-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.376724000010654
+        },
+        {
+          "id": "C11-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6805830000521382
+        },
+        {
+          "id": "C11-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.5569560000585625
+        },
+        {
+          "id": "C11-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2052659999426396
+        },
+        {
+          "id": "C12-01",
+          "expected": true,
+          "actual": true,
+          "ms": 2.5317669999367354
+        },
+        {
+          "id": "C12-02",
+          "expected": true,
+          "actual": true,
+          "ms": 2.015291000020625
+        },
+        {
+          "id": "C12-03",
+          "expected": true,
+          "actual": true,
+          "ms": 2.139535000083015
+        },
+        {
+          "id": "C12-04",
+          "expected": true,
+          "actual": true,
+          "ms": 3.0359119999729955
+        },
+        {
+          "id": "C12-05",
+          "expected": true,
+          "actual": true,
+          "ms": 2.5027689999888025
+        },
+        {
+          "id": "C12-06",
+          "expected": true,
+          "actual": true,
+          "ms": 2.8090239999301048
+        },
+        {
+          "id": "C12-07",
+          "expected": true,
+          "actual": true,
+          "ms": 2.7256260000285693
+        },
+        {
+          "id": "C12-08",
+          "expected": true,
+          "actual": true,
+          "ms": 2.193457999965176
+        },
+        {
+          "id": "C12-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8270179999717584
+        },
+        {
+          "id": "C12-10",
+          "expected": true,
+          "actual": true,
+          "ms": 2.2368829999095396
+        },
+        {
+          "id": "C13-01",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8179229999759627
+        },
+        {
+          "id": "C13-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5455009998959213
+        },
+        {
+          "id": "C13-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8284989999983736
+        },
+        {
+          "id": "C13-04",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9085520000317047
+        },
+        {
+          "id": "C13-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5795340000295255
+        },
+        {
+          "id": "C13-06",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5384360000325614
+        },
+        {
+          "id": "C13-07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8507720000116024
+        },
+        {
+          "id": "C13-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4073830000143062
+        },
+        {
+          "id": "C13-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5283790000921726
+        },
+        {
+          "id": "C13-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7900200000440236
+        },
+        {
+          "id": "C14-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.18210300004284363
+        },
+        {
+          "id": "C14-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.15883599996868725
+        },
+        {
+          "id": "C14-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.1506930000232387
+        },
+        {
+          "id": "C14-04",
+          "expected": false,
+          "actual": false,
+          "ms": 0.145169999996142
+        },
+        {
+          "id": "C14-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3888819999247062
+        },
+        {
+          "id": "C14-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.14208599998255522
+        },
+        {
+          "id": "C14-07",
+          "expected": false,
+          "actual": false,
+          "ms": 0.15714500000285625
+        },
+        {
+          "id": "C14-08",
+          "expected": false,
+          "actual": false,
+          "ms": 0.14025600000877603
+        },
+        {
+          "id": "C14-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.30389000005470734
+        },
+        {
+          "id": "C14-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.3199430000222492
+        },
+        {
+          "id": "C15-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3373140000112471
+        },
+        {
+          "id": "C15-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1806479999449948
+        },
+        {
+          "id": "C15-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.1393080000061673
+        },
+        {
+          "id": "C15-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.586318000022402
+        },
+        {
+          "id": "C15-05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2424000000237356
+        },
+        {
+          "id": "C15-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.8943930000668843
+        },
+        {
+          "id": "C15-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.259341999912067
+        },
+        {
+          "id": "C15-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.0345660000439239
+        },
+        {
+          "id": "C15-09",
+          "expected": false,
+          "actual": false,
+          "ms": 0.958724000042821
+        },
+        {
+          "id": "C15-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.204827000037767
+        },
+        {
+          "id": "C16-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3189210000064122
+        },
+        {
+          "id": "C16-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6317160000198783
+        },
+        {
+          "id": "C16-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4933379999320096
+        },
+        {
+          "id": "C16-04",
+          "expected": false,
+          "actual": false,
+          "ms": 2.156318000061219
+        },
+        {
+          "id": "C16-05",
+          "expected": false,
+          "actual": false,
+          "ms": 1.471401000003425
+        },
+        {
+          "id": "C16-06",
+          "expected": false,
+          "actual": false,
+          "ms": 2.006224999945516
+        },
+        {
+          "id": "C16-07",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4152969999940979
+        },
+        {
+          "id": "C16-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6945759999771326
+        },
+        {
+          "id": "C16-09",
+          "expected": false,
+          "actual": false,
+          "ms": 1.6342059999487901
+        },
+        {
+          "id": "C16-10",
+          "expected": false,
+          "actual": false,
+          "ms": 1.7036699999835037
+        },
+        {
+          "id": "C17-01",
+          "expected": true,
+          "actual": true,
+          "ms": 2.498499000012089
+        },
+        {
+          "id": "C17-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7916589999913413
+        },
+        {
+          "id": "C17-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.6919189999953232
+        },
+        {
+          "id": "C17-04",
+          "expected": true,
+          "actual": true,
+          "ms": 2.184714999998505
+        },
+        {
+          "id": "C17-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.629604999948242
+        },
+        {
+          "id": "C17-06",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4749580000170681
+        },
+        {
+          "id": "C17-07",
+          "expected": true,
+          "actual": true,
+          "ms": 2.09401600000092
+        },
+        {
+          "id": "C17-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.708260999976119
+        },
+        {
+          "id": "C17-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.7133470000771922
+        },
+        {
+          "id": "C17-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.831090999985463
+        },
+        {
+          "id": "C18-01",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8971109999483815
+        },
+        {
+          "id": "C18-02",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9084880000264093
+        },
+        {
+          "id": "C18-03",
+          "expected": false,
+          "actual": false,
+          "ms": 1.9429550000040763
+        },
+        {
+          "id": "C18-04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.747603000012532
+        },
+        {
+          "id": "C18-05",
+          "expected": false,
+          "actual": false,
+          "ms": 2.1613440000010087
+        },
+        {
+          "id": "C18-06",
+          "expected": false,
+          "actual": false,
+          "ms": 1.745034000009582
+        },
+        {
+          "id": "C18-07",
+          "expected": false,
+          "actual": false,
+          "ms": 3.644703000077243
+        },
+        {
+          "id": "C18-08",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8870500000502943
+        },
+        {
+          "id": "C18-09",
+          "expected": false,
+          "actual": true,
+          "ms": 1.875714999982847
+        },
+        {
+          "id": "C18-10",
+          "expected": false,
+          "actual": false,
+          "ms": 2.0815419999280493
+        },
+        {
+          "id": "C19-01",
+          "expected": true,
+          "actual": true,
+          "ms": 2.4033710000139763
+        },
+        {
+          "id": "C19-02",
+          "expected": true,
+          "actual": true,
+          "ms": 1.999017000002823
+        },
+        {
+          "id": "C19-03",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8984580000278584
+        },
+        {
+          "id": "C19-04",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8111089999592878
+        },
+        {
+          "id": "C19-05",
+          "expected": true,
+          "actual": true,
+          "ms": 1.720666999972309
+        },
+        {
+          "id": "C19-06",
+          "expected": true,
+          "actual": true,
+          "ms": 1.4876730000423777
+        },
+        {
+          "id": "C19-07",
+          "expected": true,
+          "actual": true,
+          "ms": 1.8355750000864646
+        },
+        {
+          "id": "C19-08",
+          "expected": true,
+          "actual": true,
+          "ms": 1.613775999999234
+        },
+        {
+          "id": "C19-09",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5198720000171306
+        },
+        {
+          "id": "C19-10",
+          "expected": true,
+          "actual": true,
+          "ms": 1.9903590000467375
+        },
+        {
+          "id": "C20-01",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6213999999999942
+        },
+        {
+          "id": "C20-02",
+          "expected": false,
+          "actual": false,
+          "ms": 0.9735060000366502
+        },
+        {
+          "id": "C20-03",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7055019999597789
+        },
+        {
+          "id": "C20-04",
+          "expected": false,
+          "actual": false,
+          "ms": 2.0587879999993675
+        },
+        {
+          "id": "C20-05",
+          "expected": false,
+          "actual": false,
+          "ms": 0.6492070000376771
+        },
+        {
+          "id": "C20-06",
+          "expected": false,
+          "actual": false,
+          "ms": 0.5723300000681775
+        },
+        {
+          "id": "C20-07",
+          "expected": false,
+          "actual": false,
+          "ms": 2.3932369999783987
+        },
+        {
+          "id": "C20-08",
+          "expected": false,
+          "actual": false,
+          "ms": 2.4962659999800962
+        },
+        {
+          "id": "C20-09",
+          "expected": false,
+          "actual": false,
+          "ms": 2.0721490000141785
+        },
+        {
+          "id": "C20-10",
+          "expected": false,
+          "actual": false,
+          "ms": 0.7409989999587197
+        }
+      ]
+    }
+  }
+}

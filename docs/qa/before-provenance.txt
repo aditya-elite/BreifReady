@@ -1,0 +1,34 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> briefready-frontend@1.0.0 test:provenance
+> node --test tests/*.mjs
+
+✔ graph includes neighbors, no dangling edges (2.274988ms)
+✔ search and bounds do not produce dangling links (0.257182ms)
+✔ cycle detection identifies only cyclic dependency nodes (0.502032ms)
+✔ IDs are local, not identity (6.60348ms)
+✔ impact follows inferred dependencies and explicit deliverables (2.764128ms)
+✔ renamed requirements require manual matching (4.000111ms)
+✔ deliverable and question changes require review even when scope does not change (0.448876ms)
+✔ changed numeric bounds and inferred links require review independently of requirement IDs (0.621994ms)
+✔ local mode explicitly selects its own endpoint (2.281648ms)
+✔ a provider-mode request cannot silently become a local response (1.791001ms)
+✔ local mode refuses unlabelled or provider responses (0.834274ms)
+✔ local omissions must match the exact submitted UTF-16 source (0.976257ms)
+✔ unedited confirmed scope has evidence references (1.426391ms)
+✔ edited and newly added scope are not confirmed (0.886294ms)
+✔ edited confirmed deliverable is suggested (0.208542ms)
+✔ modified overview is labelled (0.165875ms)
+✔ evidence is exported (0.259098ms)
+✔ trace includes only verified evidence and linked items (2.236439ms)
+✔ spreadsheet formula cells are escaped (1.354926ms)
+✔ readiness cannot override blockers (1.31583ms)
+✔ per-item review rejects mixed and incomplete decisions (1.618494ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.84939

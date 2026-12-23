@@ -1,0 +1,1 @@
+36 JS/JSX files parsed. Syntax only; not a Vite build.

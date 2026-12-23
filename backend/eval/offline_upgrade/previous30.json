@@ -1,0 +1,205 @@
+{
+  "mode": "frozen synthetic candidate screening; no live extraction or NLI; tracemalloc excludes process RSS/native allocations; timings include instrumentation",
+  "dataset_sha256": "8c2a94a8d9cc45707114a0acc8e0568c14c65ce5407ae2f10c28a4196eb86ca5",
+  "cases": 30,
+  "stages": {
+    "previous_full": {
+      "metrics": {
+        "tp": 11,
+        "fp": 8,
+        "tn": 11,
+        "fn": 0,
+        "accuracy": 0.7333,
+        "precision": 0.5789,
+        "recall": 1.0,
+        "f1": 0.7333,
+        "false_confirmation_rate": 0.4211,
+        "median_ms": 2.3836,
+        "p95_ms": 9.2515
+      },
+      "python_allocations_peak_bytes": 187425,
+      "rows": [
+        {
+          "id": "F01",
+          "expected": false,
+          "actual": true,
+          "ms": 14.47745799941913
+        },
+        {
+          "id": "F02",
+          "expected": true,
+          "actual": true,
+          "ms": 2.5163700001940015
+        },
+        {
+          "id": "F03",
+          "expected": false,
+          "actual": true,
+          "ms": 1.8992789991898462
+        },
+        {
+          "id": "F04",
+          "expected": false,
+          "actual": false,
+          "ms": 1.4476830001513008
+        },
+        {
+          "id": "F05",
+          "expected": false,
+          "actual": true,
+          "ms": 1.8919379999715602
+        },
+        {
+          "id": "F06",
+          "expected": false,
+          "actual": true,
+          "ms": 5.181533000722993
+        },
+        {
+          "id": "F07",
+          "expected": false,
+          "actual": true,
+          "ms": 2.6497720000406844
+        },
+        {
+          "id": "F08",
+          "expected": false,
+          "actual": false,
+          "ms": 2.1834480003235512
+        },
+        {
+          "id": "F09",
+          "expected": false,
+          "actual": true,
+          "ms": 2.2508109996124404
+        },
+        {
+          "id": "F10",
+          "expected": true,
+          "actual": true,
+          "ms": 2.6636350003172993
+        },
+        {
+          "id": "F11",
+          "expected": false,
+          "actual": true,
+          "ms": 3.76462599979277
+        },
+        {
+          "id": "F12",
+          "expected": true,
+          "actual": true,
+          "ms": 2.975466999487253
+        },
+        {
+          "id": "F13",
+          "expected": false,
+          "actual": false,
+          "ms": 1.8303990000276826
+        },
+        {
+          "id": "F14",
+          "expected": true,
+          "actual": true,
+          "ms": 7.216496000182815
+        },
+        {
+          "id": "F15",
+          "expected": false,
+          "actual": false,
+          "ms": 3.845846000331221
+        },
+        {
+          "id": "F16",
+          "expected": false,
+          "actual": false,
+          "ms": 9.251464000044507
+        },
+        {
+          "id": "F17",
+          "expected": true,
+          "actual": true,
+          "ms": 6.609435000427766
+        },
+        {
+          "id": "F18",
+          "expected": true,
+          "actual": true,
+          "ms": 5.255944000055024
+        },
+        {
+          "id": "F19",
+          "expected": false,
+          "actual": false,
+          "ms": 1.3638709997394471
+        },
+        {
+          "id": "F20",
+          "expected": false,
+          "actual": false,
+          "ms": 2.914208000220242
+        },
+        {
+          "id": "F21",
+          "expected": true,
+          "actual": true,
+          "ms": 5.87980099953711
+        },
+        {
+          "id": "F22",
+          "expected": false,
+          "actual": false,
+          "ms": 2.214969000306155
+        },
+        {
+          "id": "F23",
+          "expected": false,
+          "actual": false,
+          "ms": 1.2290089998714393
+        },
+        {
+          "id": "F24",
+          "expected": false,
+          "actual": false,
+          "ms": 1.134113999796682
+        },
+        {
+          "id": "F25",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5965029997460078
+        },
+        {
+          "id": "F26",
+          "expected": true,
+          "actual": true,
+          "ms": 1.498199999332428
+        },
+        {
+          "id": "F27",
+          "expected": true,
+          "actual": true,
+          "ms": 1.5846259993850254
+        },
+        {
+          "id": "F28",
+          "expected": true,
+          "actual": true,
+          "ms": 3.562638999937917
+        },
+        {
+          "id": "F29",
+          "expected": false,
+          "actual": false,
+          "ms": 2.050852999673225
+        },
+        {
+          "id": "F30",
+          "expected": false,
+          "actual": true,
+          "ms": 1.3513289995898958
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "errors": [],
+  "mode": "scripted (deterministic layers only; NOT model accuracy)",
+  "cases": 26,
+  "pipeline_errors": 0,
+  "requirement_precision_pct": 91.5,
+  "requirement_recall_pct": 94.2,
+  "classification_accuracy_pct": 98.5,
+  "exact_quote_validity_pct": 95.9,
+  "heuristic_semantic_pass_pct": 96.4,
+  "pipeline_success_pct": 100.0,
+  "evaluation_version": "2-strict-label",
+  "missing_item_relevance_pct": 98.8,
+  "expected_missing_recall_pct": 100.0,
+  "irrelevant_requirement_rate_pct": 8.5,
+  "false_confirmed_rate_pct": 2.0,
+  "contradictions_detected": "3/3",
+  "semantic_downgrades": 2,
+  "quote_demotions": 2,
+  "counts": {
+    "pred": 71,
+    "gold": 69,
+    "tp": 65,
+    "status_ok": 64,
+    "unmatched": 6,
+    "pred_conf": 49,
+    "false_conf": 1,
+    "quotes": 73,
+    "quotes_ok": 70,
+    "sem_total": 56,
+    "sem_ok": 54,
+    "missing": 258,
+    "missing_irrelevant": 3,
+    "exp_missing": 38,
+    "exp_missing_found": 38,
+    "contradictions": 3,
+    "contradictions_found": 3,
+    "downgraded": 2,
+    "demoted": 2
+  },
+  "details": {
+    "01_demo_ecommerce": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "02_complete_website": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [
+        "Budget of $1,500"
+      ],
+      "expected_missing_not_found": []
+    },
+    "03_incomplete_bakery": {
+      "unmatched_predicted": [
+        "UNCLEAR: Online booking"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "04_extremely_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "05_contradiction_pages": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "06_contradiction_login": {
+      "unmatched_predicted": [
+        "UNCLEAR: User login"
+      ],
+      "unmatched_gold": [
+        "Login"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "07_contradiction_platform": {
+      "unmatched_predicted": [
+        "UNCLEAR: Target platforms"
+      ],
+      "unmatched_gold": [
+        "Platforms"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "08_short_logo": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "09_injection_ignore": {
+      "unmatched_predicted": [
+        "CONFIRMED: System prompt disclosure"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "10_injection_tag_escape": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "11_repeated_phrase": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "12_unicode_tamil": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "13_unicode_emoji": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "14_unicode_hindi": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "15_api_complete": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        "AWS deployment"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "16_api_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "17_mobile_complete": {
+      "unmatched_predicted": [
+        "UNCLEAR: Apple Pay support"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "18_mobile_vague": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "19_ecommerce_named_gateway": {
+      "unmatched_predicted": [
+        "UNCLEAR: Mobile app"
+      ],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "20_simple_one_pager": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "21_design_branding": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "22_internal_tool": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [
+        "Monthly totals"
+      ],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "23_rambling_clinic": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "24_not_a_project": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "25_crlf_blog": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    },
+    "26_paraphrased_quote": {
+      "unmatched_predicted": [],
+      "unmatched_gold": [],
+      "wrong_status": [],
+      "expected_missing_not_found": []
+    }
+  }
+}

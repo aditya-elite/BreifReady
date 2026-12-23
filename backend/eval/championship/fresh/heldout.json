@@ -1,0 +1,282 @@
+[
+  {
+    "id": "X01",
+    "source": "The previous application offered file upload.",
+    "claim": "file upload",
+    "quote": "The previous application offered file upload.",
+    "expected": false
+  },
+  {
+    "id": "X02",
+    "source": "Preserve file upload from the previous application.",
+    "claim": "file upload",
+    "quote": "Preserve file upload from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X03",
+    "source": "Please provide file upload.",
+    "claim": "file upload",
+    "quote": "Please provide file upload.",
+    "expected": true
+  },
+  {
+    "id": "X04",
+    "source": "The old system supported file upload, but it is no longer required.",
+    "claim": "file upload",
+    "quote": "The old system supported file upload, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X05",
+    "source": "The client has not yet decided whether to include file upload.",
+    "claim": "file upload",
+    "quote": "The client has not yet decided whether to include file upload.",
+    "expected": false
+  },
+  {
+    "id": "X06",
+    "source": "The previous application offered user registration.",
+    "claim": "user registration",
+    "quote": "The previous application offered user registration.",
+    "expected": false
+  },
+  {
+    "id": "X07",
+    "source": "Preserve user registration from the previous application.",
+    "claim": "user registration",
+    "quote": "Preserve user registration from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X08",
+    "source": "Please provide user registration.",
+    "claim": "user registration",
+    "quote": "Please provide user registration.",
+    "expected": true
+  },
+  {
+    "id": "X09",
+    "source": "The old system supported user registration, but it is no longer required.",
+    "claim": "user registration",
+    "quote": "The old system supported user registration, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X10",
+    "source": "The client has not yet decided whether to include user registration.",
+    "claim": "user registration",
+    "quote": "The client has not yet decided whether to include user registration.",
+    "expected": false
+  },
+  {
+    "id": "X11",
+    "source": "The previous application offered contact form.",
+    "claim": "contact form",
+    "quote": "The previous application offered contact form.",
+    "expected": false
+  },
+  {
+    "id": "X12",
+    "source": "Preserve contact form from the previous application.",
+    "claim": "contact form",
+    "quote": "Preserve contact form from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X13",
+    "source": "Please provide contact form.",
+    "claim": "contact form",
+    "quote": "Please provide contact form.",
+    "expected": true
+  },
+  {
+    "id": "X14",
+    "source": "The old system supported contact form, but it is no longer required.",
+    "claim": "contact form",
+    "quote": "The old system supported contact form, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X15",
+    "source": "The client has not yet decided whether to include contact form.",
+    "claim": "contact form",
+    "quote": "The client has not yet decided whether to include contact form.",
+    "expected": false
+  },
+  {
+    "id": "X16",
+    "source": "The previous application offered product search.",
+    "claim": "product search",
+    "quote": "The previous application offered product search.",
+    "expected": false
+  },
+  {
+    "id": "X17",
+    "source": "Preserve product search from the previous application.",
+    "claim": "product search",
+    "quote": "Preserve product search from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X18",
+    "source": "Please provide product search.",
+    "claim": "product search",
+    "quote": "Please provide product search.",
+    "expected": true
+  },
+  {
+    "id": "X19",
+    "source": "The old system supported product search, but it is no longer required.",
+    "claim": "product search",
+    "quote": "The old system supported product search, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X20",
+    "source": "The client has not yet decided whether to include product search.",
+    "claim": "product search",
+    "quote": "The client has not yet decided whether to include product search.",
+    "expected": false
+  },
+  {
+    "id": "X21",
+    "source": "The previous application offered price calculator.",
+    "claim": "price calculator",
+    "quote": "The previous application offered price calculator.",
+    "expected": false
+  },
+  {
+    "id": "X22",
+    "source": "Preserve price calculator from the previous application.",
+    "claim": "price calculator",
+    "quote": "Preserve price calculator from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X23",
+    "source": "Please provide price calculator.",
+    "claim": "price calculator",
+    "quote": "Please provide price calculator.",
+    "expected": true
+  },
+  {
+    "id": "X24",
+    "source": "The old system supported price calculator, but it is no longer required.",
+    "claim": "price calculator",
+    "quote": "The old system supported price calculator, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X25",
+    "source": "The client has not yet decided whether to include price calculator.",
+    "claim": "price calculator",
+    "quote": "The client has not yet decided whether to include price calculator.",
+    "expected": false
+  },
+  {
+    "id": "X26",
+    "source": "The previous application offered calendar export.",
+    "claim": "calendar export",
+    "quote": "The previous application offered calendar export.",
+    "expected": false
+  },
+  {
+    "id": "X27",
+    "source": "Preserve calendar export from the previous application.",
+    "claim": "calendar export",
+    "quote": "Preserve calendar export from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X28",
+    "source": "Please provide calendar export.",
+    "claim": "calendar export",
+    "quote": "Please provide calendar export.",
+    "expected": true
+  },
+  {
+    "id": "X29",
+    "source": "The old system supported calendar export, but it is no longer required.",
+    "claim": "calendar export",
+    "quote": "The old system supported calendar export, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X30",
+    "source": "The client has not yet decided whether to include calendar export.",
+    "claim": "calendar export",
+    "quote": "The client has not yet decided whether to include calendar export.",
+    "expected": false
+  },
+  {
+    "id": "X31",
+    "source": "The previous application offered email notification.",
+    "claim": "email notification",
+    "quote": "The previous application offered email notification.",
+    "expected": false
+  },
+  {
+    "id": "X32",
+    "source": "Preserve email notification from the previous application.",
+    "claim": "email notification",
+    "quote": "Preserve email notification from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X33",
+    "source": "Please provide email notification.",
+    "claim": "email notification",
+    "quote": "Please provide email notification.",
+    "expected": true
+  },
+  {
+    "id": "X34",
+    "source": "The old system supported email notification, but it is no longer required.",
+    "claim": "email notification",
+    "quote": "The old system supported email notification, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X35",
+    "source": "The client has not yet decided whether to include email notification.",
+    "claim": "email notification",
+    "quote": "The client has not yet decided whether to include email notification.",
+    "expected": false
+  },
+  {
+    "id": "X36",
+    "source": "The previous application offered account management.",
+    "claim": "account management",
+    "quote": "The previous application offered account management.",
+    "expected": false
+  },
+  {
+    "id": "X37",
+    "source": "Preserve account management from the previous application.",
+    "claim": "account management",
+    "quote": "Preserve account management from the previous application.",
+    "expected": true
+  },
+  {
+    "id": "X38",
+    "source": "Please provide account management.",
+    "claim": "account management",
+    "quote": "Please provide account management.",
+    "expected": true
+  },
+  {
+    "id": "X39",
+    "source": "The old system supported account management, but it is no longer required.",
+    "claim": "account management",
+    "quote": "The old system supported account management, but it is no longer required.",
+    "expected": false
+  },
+  {
+    "id": "X40",
+    "source": "The client has not yet decided whether to include account management.",
+    "claim": "account management",
+    "quote": "The client has not yet decided whether to include account management.",
+    "expected": false
+  }
+]

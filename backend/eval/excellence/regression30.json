@@ -1,0 +1,267 @@
+{
+  "mode": "developer-written synthetic post-fix diagnostic; not independently labelled or live",
+  "total": 30,
+  "passed": 30,
+  "results": [
+    {
+      "id": "V1",
+      "source": "The portal must support Gujarati and Marathi.",
+      "claim": "The portal must support Gujarati and Bengali.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The quote exists, but it may not support this requirement, so it needs human review."
+    },
+    {
+      "id": "V2",
+      "source": "Customers can view orders and admins can delete orders.",
+      "claim": "Customers can delete orders.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The requested action is not supported for the stated actor."
+    },
+    {
+      "id": "V3",
+      "source": "Staff can approve refunds and managers can reject refunds.",
+      "claim": "Staff can reject refunds.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The requested action is not supported for the stated actor."
+    },
+    {
+      "id": "V4",
+      "source": "Storage is 1 GB.",
+      "claim": "Storage is 1000 MB.",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V5",
+      "source": "Upload size must be below 5 MiB.",
+      "claim": "Upload size must be below 5 MB.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Numerical constraint, comparator, metric, unit or currency does not match source evidence."
+    },
+    {
+      "id": "V6",
+      "source": "Upload size must be at most 10 MB.",
+      "claim": "Upload size must be at most 10000000 bytes.",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V7",
+      "source": "Budget is between \u20b910000 and \u20b920000.",
+      "claim": "Budget is \u20b920000.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Numerical constraint, comparator, metric, unit or currency does not match source evidence."
+    },
+    {
+      "id": "V8",
+      "source": "Budget is approximately INR 3000.",
+      "claim": "Budget is INR 3000.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Numerical constraint, comparator, metric, unit or currency does not match source evidence."
+    },
+    {
+      "id": "V9",
+      "source": "Only administrators can publish articles.",
+      "claim": "Administrators can publish articles.",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V10",
+      "source": "A legacy portal supports payments.",
+      "claim": "Payment functionality",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Existing-system facts do not establish new scope; confirm what must be retained."
+    },
+    {
+      "id": "V11",
+      "source": "The portal has a catalog and will add search if approved.",
+      "claim": "Search functionality",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Source contains a condition, option or later phase; do not treat as committed scope."
+    },
+    {
+      "id": "V12",
+      "source": "Create an account dashboard without analytics.",
+      "claim": "Account dashboard",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V13",
+      "source": "Create an account dashboard without analytics.",
+      "claim": "Analytics",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Source contains an exclusion or negation; confirm polarity before committing."
+    },
+    {
+      "id": "V14",
+      "source": "Reports are required in phase 10.",
+      "claim": "Reports",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "A later project phase is not confirmed initial scope; preserve the phase for review."
+    },
+    {
+      "id": "V15",
+      "source": "Reports are required in phase 1.",
+      "claim": "Reports",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V16",
+      "source": "Build a multilingual portal supporting Spanish and French.",
+      "claim": "Build a multilingual portal supporting Spanish and German.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The quote exists, but it may not support this requirement, so it needs human review."
+    },
+    {
+      "id": "V17",
+      "source": "Maximum latency is 0.5 seconds.",
+      "claim": "Maximum latency is 500 milliseconds.",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V18",
+      "source": "Website must support visitors and customers.",
+      "claim": "Website must support visitors and employees.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "A stakeholder restriction may have been dropped; preserve the actor and scope."
+    },
+    {
+      "id": "V19",
+      "source": "Provide a registration screen.",
+      "claim": "Registration screen",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V20",
+      "source": "The API must return JSON.",
+      "claim": "The API must return XML.",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "The quote exists, but it may not support this requirement, so it needs human review."
+    },
+    {
+      "id": "V21",
+      "source": "Build a portal with offline access.",
+      "claim": "Offline access",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V22",
+      "source": "We require a logo but not a mobile application.",
+      "claim": "Mobile application",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Source contains an exclusion or negation; confirm polarity before committing."
+    },
+    {
+      "id": "V23",
+      "source": "We require a logo but not a mobile application.",
+      "claim": "Logo",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "V24",
+      "source": "Use Stripe or PayPal pending confirmation.",
+      "claim": "Stripe",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "reason": "Source contains a condition, option or later phase; do not treat as committed scope."
+    },
+    {
+      "id": "V25",
+      "source": "Use a web portal for managers.",
+      "claim": "Web portal for managers",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "reason": "Stated explicitly in the request; the quote was found verbatim."
+    },
+    {
+      "id": "C1",
+      "source": "Android only for managers. iOS only for employees.",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "source": "Budget is USD 800. Budget is EUR 800.",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "source": "Budget is USD 800 for admins. Budget is EUR 800 for guests.",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "source": "Response time must be below 0.5 seconds. Response time must be at least 800 ms.",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "source": "Response time must be at least 100 ms. Response time must be below 1 second.",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ]
+}

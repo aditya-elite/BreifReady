@@ -1,0 +1,212 @@
+[
+  {
+    "id": "F01",
+    "source": "The current marketplace has reviews.",
+    "claim": "Reviews",
+    "quote": "The current marketplace has reviews.",
+    "expected": false
+  },
+  {
+    "id": "F02",
+    "source": "Provide a new review system for the marketplace.",
+    "claim": "Review system",
+    "quote": "Provide a new review system for the marketplace.",
+    "expected": true
+  },
+  {
+    "id": "F03",
+    "source": "Le paiement est facultatif.",
+    "claim": "Paiement",
+    "quote": "Le paiement est facultatif.",
+    "expected": false
+  },
+  {
+    "id": "F04",
+    "source": "El inicio de sesión no es necesario.",
+    "claim": "Inicio de sesión",
+    "quote": "El inicio de sesión no es necesario.",
+    "expected": false
+  },
+  {
+    "id": "F05",
+    "source": "செயலி தேவையில்லை.",
+    "claim": "செயலி",
+    "quote": "செயலி தேவையில்லை.",
+    "expected": false
+  },
+  {
+    "id": "F06",
+    "source": "அறிக்கை விருப்பமானது.",
+    "claim": "அறிக்கை",
+    "quote": "அறிக்கை விருப்பமானது.",
+    "expected": false
+  },
+  {
+    "id": "F07",
+    "source": "भुगतान वैकल्पिक है।",
+    "claim": "भुगतान",
+    "quote": "भुगतान वैकल्पिक है।",
+    "expected": false
+  },
+  {
+    "id": "F08",
+    "source": "लॉगिन आवश्यक नहीं है।",
+    "claim": "लॉगिन",
+    "quote": "लॉगिन आवश्यक नहीं है।",
+    "expected": false
+  },
+  {
+    "id": "F09",
+    "source": "A payment gateway can be either Stripe or PayPal.",
+    "claim": "Stripe payment gateway",
+    "quote": "A payment gateway can be either Stripe or PayPal.",
+    "expected": false
+  },
+  {
+    "id": "F10",
+    "source": "Add Stripe payment gateway.",
+    "claim": "Stripe payment gateway",
+    "quote": "Add Stripe payment gateway.",
+    "expected": true
+  },
+  {
+    "id": "F11",
+    "source": "Use WordPress or Shopify.",
+    "claim": "WordPress",
+    "quote": "Use WordPress or Shopify.",
+    "expected": false
+  },
+  {
+    "id": "F12",
+    "source": "The website must be built in WordPress.",
+    "claim": "WordPress website",
+    "quote": "The website must be built in WordPress.",
+    "expected": true
+  },
+  {
+    "id": "F13",
+    "source": "We need reports for employees only.",
+    "claim": "Reports",
+    "quote": "We need reports for employees only.",
+    "expected": false
+  },
+  {
+    "id": "F14",
+    "source": "Employees can export reports.",
+    "claim": "Employees can export reports",
+    "quote": "Employees can export reports.",
+    "expected": true
+  },
+  {
+    "id": "F15",
+    "source": "Employees can export reports; managers can view reports.",
+    "claim": "Managers can export reports",
+    "quote": "Employees can export reports; managers can view reports.",
+    "expected": false
+  },
+  {
+    "id": "F16",
+    "source": "API latency must not exceed 400 ms.",
+    "claim": "API latency must not exceed 4000 ms",
+    "quote": "API latency must not exceed 400 ms.",
+    "expected": false
+  },
+  {
+    "id": "F17",
+    "source": "API latency cannot exceed 400 ms.",
+    "claim": "API latency cannot exceed 400 ms",
+    "quote": "API latency cannot exceed 400 ms.",
+    "expected": true
+  },
+  {
+    "id": "F18",
+    "source": "File upload must be under 1 GB.",
+    "claim": "File upload must be under 1000 MB",
+    "quote": "File upload must be under 1 GB.",
+    "expected": true
+  },
+  {
+    "id": "F19",
+    "source": "File upload must be under 1 GiB.",
+    "claim": "File upload must be under 1000 MB",
+    "quote": "File upload must be under 1 GiB.",
+    "expected": false
+  },
+  {
+    "id": "F20",
+    "source": "Budget is GBP 400.",
+    "claim": "Budget is EUR 400",
+    "quote": "Budget is GBP 400.",
+    "expected": false
+  },
+  {
+    "id": "F21",
+    "source": "Add a website without advertisements.",
+    "claim": "Website",
+    "quote": "Add a website without advertisements.",
+    "expected": true
+  },
+  {
+    "id": "F22",
+    "source": "Add a website without advertisements.",
+    "claim": "Advertisements",
+    "quote": "Add a website without advertisements.",
+    "expected": false
+  },
+  {
+    "id": "F23",
+    "source": "Develop an app in phase three.",
+    "claim": "App",
+    "quote": "Develop an app in phase three.",
+    "expected": false
+  },
+  {
+    "id": "F24",
+    "source": "Add account recovery if approved.",
+    "claim": "Account recovery",
+    "quote": "Add account recovery if approved.",
+    "expected": false
+  },
+  {
+    "id": "F25",
+    "source": "Add account recovery.",
+    "claim": "Account recovery",
+    "quote": "Add account recovery.",
+    "expected": true
+  },
+  {
+    "id": "F26",
+    "source": "Use a responsive layout.",
+    "claim": "Responsive layout",
+    "quote": "Use a responsive layout.",
+    "expected": true
+  },
+  {
+    "id": "F27",
+    "source": "Provide a catalogue in phase one.",
+    "claim": "Catalogue",
+    "quote": "Provide a catalogue in phase one.",
+    "expected": true
+  },
+  {
+    "id": "F28",
+    "source": "Support Polish and English.",
+    "claim": "Support Polish and English",
+    "quote": "Support Polish and English.",
+    "expected": true
+  },
+  {
+    "id": "F29",
+    "source": "Support Polish and English.",
+    "claim": "Support Swedish and English",
+    "quote": "Support Polish and English.",
+    "expected": false
+  },
+  {
+    "id": "F30",
+    "source": "A chatbot was previously used.",
+    "claim": "Chatbot",
+    "quote": "A chatbot was previously used.",
+    "expected": false
+  }
+]

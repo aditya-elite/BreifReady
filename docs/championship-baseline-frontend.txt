@@ -1,0 +1,28 @@
+✔ graph includes neighbors, no dangling edges (3.788399ms)
+✔ search and bounds do not produce dangling links (0.389375ms)
+✔ cycle detection identifies only cyclic dependency nodes (0.524323ms)
+✔ IDs are local, not identity (1.79081ms)
+✔ impact follows inferred dependencies and explicit deliverables (2.293227ms)
+✔ renamed requirements require manual matching (0.282329ms)
+✔ deliverable and question changes require review even when scope does not change (0.921929ms)
+✔ changed numeric bounds and inferred links require review independently of requirement IDs (0.538071ms)
+✔ local mode explicitly selects its own endpoint (2.214462ms)
+✔ a provider-mode request cannot silently become a local response (1.233835ms)
+✔ local mode refuses unlabelled or provider responses (0.400261ms)
+✔ unedited confirmed scope has evidence references (1.602638ms)
+✔ edited and newly added scope are not confirmed (1.446149ms)
+✔ edited confirmed deliverable is suggested (0.252943ms)
+✔ modified overview is labelled (0.282396ms)
+✔ evidence is exported (0.298578ms)
+✔ trace includes only verified evidence and linked items (2.909226ms)
+✔ spreadsheet formula cells are escaped (0.964024ms)
+✔ readiness cannot override blockers (0.851052ms)
+✔ per-item review rejects mixed and incomplete decisions (0.679094ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 287.056109

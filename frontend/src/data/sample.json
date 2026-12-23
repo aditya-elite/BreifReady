@@ -1,0 +1,1410 @@
+{
+  "schema_version": "1.1",
+  "project_type": "ecommerce",
+  "analysis_mode": "scripted_sample",
+  "project_type_overridden": false,
+  "prompt_injection_detected": false,
+  "notice": null,
+  "local_omissions": null,
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "E-commerce website",
+      "description": null,
+      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "status": "CONFIRMED",
+      "evidence": [
+        {
+          "quote": "Build a modern e-commerce website",
+          "backend": {
+            "verified": true,
+            "unit": "utf16",
+            "start": 0,
+            "end": 33,
+            "matched_text": "Build a modern e-commerce website",
+            "multiple_matches": false,
+            "occurrences": [
+              {
+                "start": 0,
+                "end": 33,
+                "matched_text": "Build a modern e-commerce website"
+              }
+            ]
+          }
+        }
+      ],
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": null,
+      "source": null,
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "supported",
+      "verification_status": "verified",
+      "ambiguity_category": null,
+      "verification_checks": [
+        {
+          "check": "source_evidence",
+          "result": "passed",
+          "reason": "1 of 1 submitted quotations matched the source."
+        },
+        {
+          "check": "scope_constraints",
+          "result": "passed",
+          "reason": "No conflict detected by the bounded actor, phase, polarity and numeric rules."
+        },
+        {
+          "check": "lexical_support",
+          "result": "passed",
+          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "Login functionality",
+      "description": null,
+      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "status": "CONFIRMED",
+      "evidence": [
+        {
+          "quote": "login functionality",
+          "backend": {
+            "verified": true,
+            "unit": "utf16",
+            "start": 39,
+            "end": 58,
+            "matched_text": "login functionality",
+            "multiple_matches": false,
+            "occurrences": [
+              {
+                "start": 39,
+                "end": 58,
+                "matched_text": "login functionality"
+              }
+            ]
+          }
+        }
+      ],
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": null,
+      "source": null,
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "supported",
+      "verification_status": "verified",
+      "ambiguity_category": null,
+      "verification_checks": [
+        {
+          "check": "source_evidence",
+          "result": "passed",
+          "reason": "1 of 1 submitted quotations matched the source."
+        },
+        {
+          "check": "scope_constraints",
+          "result": "passed",
+          "reason": "No conflict detected by the bounded actor, phase, polarity and numeric rules."
+        },
+        {
+          "check": "lexical_support",
+          "result": "passed",
+          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "Admin dashboard",
+      "description": null,
+      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "status": "CONFIRMED",
+      "evidence": [
+        {
+          "quote": "admin dashboard",
+          "backend": {
+            "verified": true,
+            "unit": "utf16",
+            "start": 71,
+            "end": 86,
+            "matched_text": "admin dashboard",
+            "multiple_matches": false,
+            "occurrences": [
+              {
+                "start": 71,
+                "end": 86,
+                "matched_text": "admin dashboard"
+              }
+            ]
+          }
+        }
+      ],
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": null,
+      "source": null,
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "supported",
+      "verification_status": "verified",
+      "ambiguity_category": null,
+      "verification_checks": [
+        {
+          "check": "source_evidence",
+          "result": "passed",
+          "reason": "1 of 1 submitted quotations matched the source."
+        },
+        {
+          "check": "scope_constraints",
+          "result": "passed",
+          "reason": "No conflict detected by the bounded actor, phase, polarity and numeric rules."
+        },
+        {
+          "check": "lexical_support",
+          "result": "passed",
+          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "Payment integration",
+      "description": null,
+      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "status": "CONFIRMED",
+      "evidence": [
+        {
+          "quote": "payment integration",
+          "backend": {
+            "verified": true,
+            "unit": "utf16",
+            "start": 91,
+            "end": 110,
+            "matched_text": "payment integration",
+            "multiple_matches": false,
+            "occurrences": [
+              {
+                "start": 91,
+                "end": 110,
+                "matched_text": "payment integration"
+              }
+            ]
+          }
+        }
+      ],
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": null,
+      "source": null,
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "supported",
+      "verification_status": "verified",
+      "ambiguity_category": null,
+      "verification_checks": [
+        {
+          "check": "source_evidence",
+          "result": "passed",
+          "reason": "1 of 1 submitted quotations matched the source."
+        },
+        {
+          "check": "scope_constraints",
+          "result": "passed",
+          "reason": "No conflict detected by the bounded actor, phase, polarity and numeric rules."
+        },
+        {
+          "check": "lexical_support",
+          "result": "passed",
+          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "Visual design",
+      "description": null,
+      "reason": "“modern” is too vague to build from.",
+      "status": "UNCLEAR",
+      "evidence": [
+        {
+          "quote": "modern",
+          "backend": {
+            "verified": true,
+            "unit": "utf16",
+            "start": 8,
+            "end": 14,
+            "matched_text": "modern",
+            "multiple_matches": false,
+            "occurrences": [
+              {
+                "start": 8,
+                "end": 14,
+                "matched_text": "modern"
+              }
+            ]
+          }
+        }
+      ],
+      "vague_term": "modern",
+      "clarification_needed": "Preferred visual style (for example minimalist, premium or contemporary), reference stores and brand colours",
+      "why_relevant": null,
+      "source": null,
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "verified",
+      "ambiguity_category": "visual_design",
+      "verification_checks": [
+        {
+          "check": "source_evidence",
+          "result": "passed",
+          "reason": "1 of 1 submitted quotations matched the source."
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "title": "Delivery deadline",
+      "description": null,
+      "reason": "“ASAP” is too vague to build from.",
+      "status": "UNCLEAR",
+      "evidence": [
+        {
+          "quote": "Complete it ASAP",
+          "backend": {
+            "verified": true,
+            "unit": "utf16",
+            "start": 112,
+            "end": 128,
+            "matched_text": "Complete it ASAP",
+            "multiple_matches": false,
+            "occurrences": [
+              {
+                "start": 112,
+                "end": 128,
+                "matched_text": "Complete it ASAP"
+              }
+            ]
+          }
+        }
+      ],
+      "vague_term": "ASAP",
+      "clarification_needed": "Expected delivery date or project duration, and any fixed milestones",
+      "why_relevant": null,
+      "source": null,
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "verified",
+      "ambiguity_category": "timeline",
+      "verification_checks": [
+        {
+          "check": "source_evidence",
+          "result": "passed",
+          "reason": "1 of 1 submitted quotations matched the source."
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "title": "Product categories and catalogue size",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Catalogue size and structure drive data entry and design effort.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R8",
+      "title": "Product content (descriptions, images, prices)",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Product copy and photos usually take longer than the build itself, and someone must own them.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R9",
+      "title": "Payment methods and gateway",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Payment providers have different fees, regions and integration work.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R10",
+      "title": "Shipping, taxes and delivery",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Shipping zones, taxes and delivery rules affect checkout design.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R11",
+      "title": "Inventory and order management",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Stock tracking and order handling define the back-office workflow.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R12",
+      "title": "Refund and return policy",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Returns and refunds need both a policy and supporting screens.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R13",
+      "title": "Hosting and domain responsibility",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Someone must decide who pays for and sets up hosting and the domain.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R14",
+      "title": "Acceptance criteria (definition of done)",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Without agreed acceptance criteria, completion can be disputed.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R15",
+      "title": "Delivery milestones",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Milestones define when parts are delivered and reviewed, and when payments are due.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R16",
+      "title": "Budget",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Budget bounds what can be delivered.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R17",
+      "title": "Login and authentication method",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "Email/password, social login and SSO differ greatly in effort and security.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    },
+    {
+      "id": "R18",
+      "title": "What the admin can manage",
+      "description": null,
+      "reason": "A standard decision for this type of project that the request does not state.",
+      "status": "MISSING",
+      "evidence": null,
+      "vague_term": null,
+      "clarification_needed": null,
+      "why_relevant": "An “admin dashboard” can mean anything from a product list to full reporting.",
+      "source": "checklist",
+      "verification_warning": null,
+      "demoted": false,
+      "is_contradiction": false,
+      "semantic_support": "not_applicable",
+      "verification_status": "not_applicable",
+      "ambiguity_category": null,
+      "verification_checks": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "What is the expected delivery date or project duration, and are there fixed delivery milestones?",
+      "priority": "HIGH",
+      "topic": "the expected delivery date and any milestones",
+      "requirement_ids": [
+        "R6",
+        "R15"
+      ]
+    },
+    {
+      "id": "Q2",
+      "text": "How many products will be sold, and how are they organised (categories, variants)?",
+      "priority": "HIGH",
+      "topic": "the product categories and catalogue size",
+      "requirement_ids": [
+        "R7"
+      ]
+    },
+    {
+      "id": "Q3",
+      "text": "Which payment gateway and payment methods should be supported?",
+      "priority": "HIGH",
+      "topic": "the payment gateway and methods",
+      "requirement_ids": [
+        "R9"
+      ]
+    },
+    {
+      "id": "Q4",
+      "text": "Which visual style do you prefer for the online store (for example minimalist, premium or contemporary), and can you share reference stores or brand colours you like?",
+      "priority": "MEDIUM",
+      "topic": "the preferred visual style",
+      "requirement_ids": [
+        "R5"
+      ]
+    },
+    {
+      "id": "Q5",
+      "text": "Who will provide the product descriptions, images and prices?",
+      "priority": "MEDIUM",
+      "topic": "who will provide the product content",
+      "requirement_ids": [
+        "R8"
+      ]
+    },
+    {
+      "id": "Q6",
+      "text": "How should shipping, taxes and delivery be handled?",
+      "priority": "MEDIUM",
+      "topic": "shipping and tax handling",
+      "requirement_ids": [
+        "R10"
+      ]
+    },
+    {
+      "id": "Q7",
+      "text": "How should stock levels and incoming orders be tracked and fulfilled?",
+      "priority": "MEDIUM",
+      "topic": "inventory and order management",
+      "requirement_ids": [
+        "R11"
+      ]
+    },
+    {
+      "id": "Q8",
+      "text": "Who will provide and pay for hosting and the domain name?",
+      "priority": "MEDIUM",
+      "topic": "who is responsible for hosting and the domain",
+      "requirement_ids": [
+        "R13"
+      ]
+    },
+    {
+      "id": "Q9",
+      "text": "How will you decide the work is complete and accepted?",
+      "priority": "MEDIUM",
+      "topic": "how the work will be accepted",
+      "requirement_ids": [
+        "R14"
+      ]
+    },
+    {
+      "id": "Q10",
+      "text": "What is the budget or budget range for this project?",
+      "priority": "MEDIUM",
+      "topic": "the budget",
+      "requirement_ids": [
+        "R16"
+      ]
+    },
+    {
+      "id": "Q11",
+      "text": "How should users sign in (email and password, social login, SSO, other)?",
+      "priority": "MEDIUM",
+      "topic": "how users should sign in",
+      "requirement_ids": [
+        "R17"
+      ]
+    },
+    {
+      "id": "Q12",
+      "text": "What should the admin be able to manage (products, orders, customers, reports)?",
+      "priority": "MEDIUM",
+      "topic": "what the admin should be able to manage",
+      "requirement_ids": [
+        "R18"
+      ]
+    },
+    {
+      "id": "Q13",
+      "text": "What refund and return policy applies, and should it be handled in the system?",
+      "priority": "LOW",
+      "topic": "the refund and return policy",
+      "requirement_ids": [
+        "R12"
+      ]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "D1",
+      "item": "E-commerce website build",
+      "requirement_id": "R1",
+      "tag": "confirmed"
+    },
+    {
+      "id": "D2",
+      "item": "Admin dashboard",
+      "requirement_id": "R3",
+      "tag": "confirmed"
+    },
+    {
+      "id": "D3",
+      "item": "Payment integration",
+      "requirement_id": "R4",
+      "tag": "confirmed"
+    },
+    {
+      "id": "D4",
+      "item": "User login (sign-in) feature",
+      "requirement_id": "R2",
+      "tag": "suggested"
+    },
+    {
+      "id": "D5",
+      "item": "Hosting and domain setup",
+      "requirement_id": null,
+      "tag": "suggested"
+    },
+    {
+      "id": "D6",
+      "item": "Handover documentation",
+      "requirement_id": null,
+      "tag": "suggested"
+    }
+  ],
+  "brief": {
+    "project_overview": "E-commerce project. Confirmed from the client's request: E-commerce website, Login functionality, Admin dashboard, Payment integration.",
+    "confirmed_scope": [
+      "E-commerce website",
+      "Login functionality",
+      "Admin dashboard",
+      "Payment integration"
+    ],
+    "to_be_confirmed": [
+      "Visual design: \"modern\" — Preferred visual style (for example minimalist, premium or contemporary), reference stores and brand colours",
+      "Delivery deadline: \"ASAP\" — Expected delivery date or project duration, and any fixed milestones",
+      "Product categories and catalogue size: not stated",
+      "Product content (descriptions, images, prices): not stated",
+      "Payment methods and gateway: not stated",
+      "Shipping, taxes and delivery: not stated",
+      "Inventory and order management: not stated",
+      "Refund and return policy: not stated",
+      "Hosting and domain responsibility: not stated",
+      "Acceptance criteria (definition of done): not stated",
+      "Delivery milestones: not stated",
+      "Budget: not stated",
+      "Login and authentication method: not stated",
+      "What the admin can manage: not stated"
+    ],
+    "conflicts": [],
+    "disclaimer": "Draft for human review. Not a contract or a client-approved agreement."
+  },
+  "intelligence": {
+    "verification_mode": "deterministic_only",
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "disposition": "required",
+        "category": "functional_candidate",
+        "verification": "heuristic_supported",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "not_required_by_engine",
+        "condition_or_exception": null,
+        "acceptance_proposal": "Given the delivered functionality described in R1, when the reviewer exercises the stated behavior, then verify that the result matches the linked client wording for E-commerce website. Specific test cases require approval."
+      },
+      {
+        "requirement_id": "R2",
+        "disposition": "required",
+        "category": "functional_candidate",
+        "verification": "heuristic_supported",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "not_required_by_engine",
+        "condition_or_exception": null,
+        "acceptance_proposal": "Given the delivered functionality described in R2, when the reviewer exercises the stated behavior, then verify that the result matches the linked client wording for Login functionality. Specific test cases require approval."
+      },
+      {
+        "requirement_id": "R3",
+        "disposition": "required",
+        "category": "functional_candidate",
+        "verification": "heuristic_supported",
+        "actors": [
+          "administrator"
+        ],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "not_required_by_engine",
+        "condition_or_exception": null,
+        "acceptance_proposal": "Given the delivered functionality described in R3, when the reviewer exercises the stated behavior, then verify that the result matches the linked client wording for Admin dashboard. Specific test cases require approval."
+      },
+      {
+        "requirement_id": "R4",
+        "disposition": "required",
+        "category": "functional_candidate",
+        "verification": "heuristic_supported",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "not_required_by_engine",
+        "condition_or_exception": null,
+        "acceptance_proposal": "Given the delivered functionality described in R4, when the reviewer exercises the stated behavior, then verify that the result matches the linked client wording for Payment integration. Specific test cases require approval."
+      },
+      {
+        "requirement_id": "R5",
+        "disposition": "unclear",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R6",
+        "disposition": "unclear",
+        "category": "non_functional",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R7",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R8",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R9",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R10",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R11",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R12",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R13",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R14",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R15",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R16",
+        "disposition": "missing",
+        "category": "non_functional",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R17",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      },
+      {
+        "requirement_id": "R18",
+        "disposition": "missing",
+        "category": "functional_candidate",
+        "verification": "inconclusive",
+        "actors": [],
+        "phase": "unspecified",
+        "evidence_source": "submitted_request",
+        "clarification_status": "open",
+        "condition_or_exception": null,
+        "acceptance_proposal": null
+      }
+    ],
+    "constraints": [],
+    "nodes": [
+      {
+        "id": "R1",
+        "label": "E-commerce website",
+        "kind": "requirement"
+      },
+      {
+        "id": "R2",
+        "label": "Login functionality",
+        "kind": "requirement"
+      },
+      {
+        "id": "R3",
+        "label": "Admin dashboard",
+        "kind": "requirement"
+      },
+      {
+        "id": "R4",
+        "label": "Payment integration",
+        "kind": "requirement"
+      },
+      {
+        "id": "R5",
+        "label": "Visual design",
+        "kind": "requirement"
+      },
+      {
+        "id": "R6",
+        "label": "Delivery deadline",
+        "kind": "requirement"
+      },
+      {
+        "id": "R7",
+        "label": "Product categories and catalogue size",
+        "kind": "requirement"
+      },
+      {
+        "id": "R8",
+        "label": "Product content (descriptions, images, prices)",
+        "kind": "requirement"
+      },
+      {
+        "id": "R9",
+        "label": "Payment methods and gateway",
+        "kind": "requirement"
+      },
+      {
+        "id": "R10",
+        "label": "Shipping, taxes and delivery",
+        "kind": "requirement"
+      },
+      {
+        "id": "R11",
+        "label": "Inventory and order management",
+        "kind": "requirement"
+      },
+      {
+        "id": "R12",
+        "label": "Refund and return policy",
+        "kind": "requirement"
+      },
+      {
+        "id": "R13",
+        "label": "Hosting and domain responsibility",
+        "kind": "requirement"
+      },
+      {
+        "id": "R14",
+        "label": "Acceptance criteria (definition of done)",
+        "kind": "requirement"
+      },
+      {
+        "id": "R15",
+        "label": "Delivery milestones",
+        "kind": "requirement"
+      },
+      {
+        "id": "R16",
+        "label": "Budget",
+        "kind": "requirement"
+      },
+      {
+        "id": "R17",
+        "label": "Login and authentication method",
+        "kind": "requirement"
+      },
+      {
+        "id": "R18",
+        "label": "What the admin can manage",
+        "kind": "requirement"
+      },
+      {
+        "id": "Q1",
+        "label": "What is the expected delivery date or project duration, and are there fixed delivery milestones?",
+        "kind": "question"
+      },
+      {
+        "id": "Q2",
+        "label": "How many products will be sold, and how are they organised (categories, variants)?",
+        "kind": "question"
+      },
+      {
+        "id": "Q3",
+        "label": "Which payment gateway and payment methods should be supported?",
+        "kind": "question"
+      },
+      {
+        "id": "Q4",
+        "label": "Which visual style do you prefer for the online store (for example minimalist, premium or contemporary), and can you share reference stores or brand colours you like?",
+        "kind": "question"
+      },
+      {
+        "id": "Q5",
+        "label": "Who will provide the product descriptions, images and prices?",
+        "kind": "question"
+      },
+      {
+        "id": "Q6",
+        "label": "How should shipping, taxes and delivery be handled?",
+        "kind": "question"
+      },
+      {
+        "id": "Q7",
+        "label": "How should stock levels and incoming orders be tracked and fulfilled?",
+        "kind": "question"
+      },
+      {
+        "id": "Q8",
+        "label": "Who will provide and pay for hosting and the domain name?",
+        "kind": "question"
+      },
+      {
+        "id": "Q9",
+        "label": "How will you decide the work is complete and accepted?",
+        "kind": "question"
+      },
+      {
+        "id": "Q10",
+        "label": "What is the budget or budget range for this project?",
+        "kind": "question"
+      },
+      {
+        "id": "Q11",
+        "label": "How should users sign in (email and password, social login, SSO, other)?",
+        "kind": "question"
+      },
+      {
+        "id": "Q12",
+        "label": "What should the admin be able to manage (products, orders, customers, reports)?",
+        "kind": "question"
+      },
+      {
+        "id": "Q13",
+        "label": "What refund and return policy applies, and should it be handled in the system?",
+        "kind": "question"
+      },
+      {
+        "id": "D1",
+        "label": "E-commerce website build",
+        "kind": "deliverable"
+      },
+      {
+        "id": "D2",
+        "label": "Admin dashboard",
+        "kind": "deliverable"
+      },
+      {
+        "id": "D3",
+        "label": "Payment integration",
+        "kind": "deliverable"
+      },
+      {
+        "id": "D4",
+        "label": "User login (sign-in) feature",
+        "kind": "deliverable"
+      },
+      {
+        "id": "D5",
+        "label": "Hosting and domain setup",
+        "kind": "deliverable"
+      },
+      {
+        "id": "D6",
+        "label": "Handover documentation",
+        "kind": "deliverable"
+      }
+    ],
+    "edges": [
+      {
+        "source": "R3",
+        "target": "R2",
+        "relation": "depends_on",
+        "inferred": true,
+        "rationale": "Authenticated views may depend on access decisions."
+      },
+      {
+        "source": "R3",
+        "target": "R17",
+        "relation": "depends_on",
+        "inferred": true,
+        "rationale": "Authenticated views may depend on access decisions."
+      },
+      {
+        "source": "R4",
+        "target": "R16",
+        "relation": "depends_on",
+        "inferred": true,
+        "rationale": "Payment implementation may depend on currency or budget decisions."
+      },
+      {
+        "source": "R9",
+        "target": "R16",
+        "relation": "depends_on",
+        "inferred": true,
+        "rationale": "Payment implementation may depend on currency or budget decisions."
+      },
+      {
+        "source": "Q1",
+        "target": "R15",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q1",
+        "target": "R6",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q2",
+        "target": "R7",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q3",
+        "target": "R9",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q4",
+        "target": "R5",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q5",
+        "target": "R8",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q6",
+        "target": "R10",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q7",
+        "target": "R11",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q8",
+        "target": "R13",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q9",
+        "target": "R14",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q10",
+        "target": "R16",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q11",
+        "target": "R17",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q12",
+        "target": "R18",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "Q13",
+        "target": "R12",
+        "relation": "clarifies",
+        "inferred": false,
+        "rationale": "Explicit question link."
+      },
+      {
+        "source": "D1",
+        "target": "R1",
+        "relation": "implements",
+        "inferred": false,
+        "rationale": "Existing deliverable link; not an approval."
+      },
+      {
+        "source": "D2",
+        "target": "R3",
+        "relation": "implements",
+        "inferred": false,
+        "rationale": "Existing deliverable link; not an approval."
+      },
+      {
+        "source": "D3",
+        "target": "R4",
+        "relation": "implements",
+        "inferred": false,
+        "rationale": "Existing deliverable link; not an approval."
+      },
+      {
+        "source": "D4",
+        "target": "R2",
+        "relation": "implements",
+        "inferred": false,
+        "rationale": "Existing deliverable link; not an approval."
+      }
+    ],
+    "priorities": [
+      {
+        "question_id": "Q10",
+        "score": 4,
+        "affected_requirements": [
+          "R16",
+          "R4",
+          "R9"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 2. Ranking, not probability."
+      },
+      {
+        "question_id": "Q1",
+        "score": 3,
+        "affected_requirements": [
+          "R15",
+          "R6"
+        ],
+        "rationale": "Base priority 3; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q11",
+        "score": 3,
+        "affected_requirements": [
+          "R17",
+          "R3"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 1. Ranking, not probability."
+      },
+      {
+        "question_id": "Q2",
+        "score": 3,
+        "affected_requirements": [
+          "R7"
+        ],
+        "rationale": "Base priority 3; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q3",
+        "score": 3,
+        "affected_requirements": [
+          "R9"
+        ],
+        "rationale": "Base priority 3; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q12",
+        "score": 2,
+        "affected_requirements": [
+          "R18"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q4",
+        "score": 2,
+        "affected_requirements": [
+          "R5"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q5",
+        "score": 2,
+        "affected_requirements": [
+          "R8"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q6",
+        "score": 2,
+        "affected_requirements": [
+          "R10"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q7",
+        "score": 2,
+        "affected_requirements": [
+          "R11"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q8",
+        "score": 2,
+        "affected_requirements": [
+          "R13"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q9",
+        "score": 2,
+        "affected_requirements": [
+          "R14"
+        ],
+        "rationale": "Base priority 2; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      },
+      {
+        "question_id": "Q13",
+        "score": 1,
+        "affected_requirements": [
+          "R12"
+        ],
+        "rationale": "Base priority 1; conflict bonus 0; inferred downstream 0. Ranking, not probability."
+      }
+    ],
+    "blockers": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ]
+  }
+}
