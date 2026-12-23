@@ -11,7 +11,7 @@
       "id": "R1",
       "title": "E-commerce website",
       "description": null,
-      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "reason": "Semantic equivalence recognized (project_type).",
       "status": "CONFIRMED",
       "evidence": [
         {
@@ -57,7 +57,7 @@
         {
           "check": "lexical_support",
           "result": "passed",
-          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+          "reason": "[semantic_equivalence:project_type] Semantic equivalence recognized (project_type)."
         }
       ]
     },
@@ -65,7 +65,7 @@
       "id": "R2",
       "title": "Login functionality",
       "description": null,
-      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "reason": "Exact quotation verified and conservative lexical/entity checks passed.",
       "status": "CONFIRMED",
       "evidence": [
         {
@@ -111,7 +111,7 @@
         {
           "check": "lexical_support",
           "result": "passed",
-          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+          "reason": "[exact_quote_verified] Exact quotation verified and conservative lexical/entity checks passed."
         }
       ]
     },
@@ -119,7 +119,7 @@
       "id": "R3",
       "title": "Admin dashboard",
       "description": null,
-      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "reason": "Exact quotation verified and conservative lexical/entity checks passed.",
       "status": "CONFIRMED",
       "evidence": [
         {
@@ -165,7 +165,7 @@
         {
           "check": "lexical_support",
           "result": "passed",
-          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+          "reason": "[exact_quote_verified] Exact quotation verified and conservative lexical/entity checks passed."
         }
       ]
     },
@@ -173,7 +173,7 @@
       "id": "R4",
       "title": "Payment integration",
       "description": null,
-      "reason": "Stated explicitly in the request; the quote was found verbatim.",
+      "reason": "Exact quotation verified and conservative lexical/entity checks passed.",
       "status": "CONFIRMED",
       "evidence": [
         {
@@ -219,7 +219,7 @@
         {
           "check": "lexical_support",
           "result": "passed",
-          "reason": "Conservative lexical/entity heuristic; not proof of entailment."
+          "reason": "[exact_quote_verified] Exact quotation verified and conservative lexical/entity checks passed."
         }
       ]
     },

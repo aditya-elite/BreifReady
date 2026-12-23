@@ -5,44 +5,44 @@
   "pipeline_errors": 0,
   "requirement_precision_pct": 91.7,
   "requirement_recall_pct": 95.1,
-  "classification_accuracy_pct": 92.2,
+  "classification_accuracy_pct": 97.4,
   "exact_quote_validity_pct": 96.4,
-  "heuristic_semantic_pass_pct": 86.6,
+  "heuristic_semantic_pass_pct": 92.5,
   "pipeline_success_pct": 100.0,
   "evaluation_version": "2-strict-label",
   "project_type_accuracy_pct": null,
   "false_conflict_case_rate_pct": 0.0,
   "raw_extraction_false_confirmed_pct": 20.3,
   "pipeline_latency_ms": {
-    "median": 2.78,
-    "p95": 10.2
+    "median": 2.31,
+    "p95": 4.11
   },
   "missing_item_relevance_pct": 99.0,
   "expected_missing_recall_pct": 100.0,
   "irrelevant_requirement_rate_pct": 8.3,
   "false_confirmed_rate_pct": 0.0,
   "contradictions_detected": "7/7",
-  "semantic_downgrades": 10,
+  "semantic_downgrades": 6,
   "quote_demotions": 2,
   "counts": {
     "pred": 84,
     "gold": 81,
     "tp": 77,
-    "status_ok": 71,
+    "status_ok": 75,
     "unmatched": 7,
-    "pred_conf": 49,
+    "pred_conf": 53,
     "false_conf": 0,
     "quotes": 84,
     "quotes_ok": 81,
     "sem_total": 67,
-    "sem_ok": 58,
+    "sem_ok": 62,
     "missing": 299,
     "missing_irrelevant": 3,
     "exp_missing": 38,
     "exp_missing_found": 38,
     "contradictions": 7,
     "contradictions_found": 7,
-    "downgraded": 10,
+    "downgraded": 6,
     "demoted": 2,
     "project_type_correct": 30,
     "negative_conflict_cases": 24,
@@ -119,9 +119,7 @@
       "false_confirmed": [],
       "unmatched_predicted": [],
       "unmatched_gold": [],
-      "wrong_status": [
-        "Logo design"
-      ],
+      "wrong_status": [],
       "expected_missing_not_found": []
     },
     "09_injection_ignore": {
@@ -206,9 +204,7 @@
         "UNCLEAR: Mobile app"
       ],
       "unmatched_gold": [],
-      "wrong_status": [
-        "Client provides product photos and descriptions"
-      ],
+      "wrong_status": [],
       "expected_missing_not_found": []
     },
     "20_simple_one_pager": {
@@ -222,9 +218,7 @@
       "false_confirmed": [],
       "unmatched_predicted": [],
       "unmatched_gold": [],
-      "wrong_status": [
-        "Two-week deadline"
-      ],
+      "wrong_status": [],
       "expected_missing_not_found": []
     },
     "22_internal_tool": {
@@ -233,9 +227,7 @@
       "unmatched_gold": [
         "Monthly totals"
       ],
-      "wrong_status": [
-        "Weekly email summary"
-      ],
+      "wrong_status": [],
       "expected_missing_not_found": []
     },
     "23_rambling_clinic": {

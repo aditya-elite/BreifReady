@@ -3,29 +3,40 @@
 Three different questions are kept strictly apart:
   1. Structural validity  - Pydantic schemas.
   2. Quote existence      - verifier.py (exact, normalised text match).
-  3. Semantic support     - THIS module.
+  3. Semantic support     - THIS module (+ structured_evidence.py + deadlines.py).
 
 Finding a quote in the text does not prove that it means what the requirement claims. This module
-cannot prove meaning either. It is a cheap, deterministic, explainable HEURISTIC that catches the
-obvious failures of a model that "grounds" an invented claim on an unrelated real quote:
+cannot prove meaning either. It is a cheap, deterministic, explainable verifier that combines:
 
+  * Typed structured evidence matching (deadlines, durations, budgets, currencies, quantities,
+    performance targets, technology/brands, languages, explicit exclusions).
+  * Bounded context-preserving phrase mappings (authentication, platform compatibility,
+    deliverables, project types, hosting/deployment, weekly cadence).
   * Specifics guard: numbers, number words and well-known product/brand names mentioned by the
-    requirement (title/description) must appear in the evidence. "Stripe payments" backed by the
-    quote "payment integration" is rejected because the client never said Stripe.
-  * Topic overlap: all of the requirement's content words (after light stemming and a small
-    synonym table) must appear in the evidence.
+    requirement must appear in the evidence.
+  * Conservative topic coverage: every content concept in the requirement must be grounded.
 
-If either check fails the requirement is reported as WEAK and the pipeline moves it out of Confirmed
-for human review. It never promotes anything, and passing the check is not a guarantee of correctness.
+If any check fails the requirement is reported as WEAK and the pipeline moves it out of Confirmed
+for human review with an explicit explanation and targeted clarification question.
 """
 from __future__ import annotations
 
 import re
+from datetime import date
 
 from app.schemas.common import SemanticSupport
-from app.services.textnorm import normalise
-from app.services.scope_safety import scope_risk
 from app.services.constraints import extract_constraints
+from app.services.scope_safety import scope_risk
+from app.services.structured_evidence import (
+    CODE_EQUIVALENCE,
+    CODE_EXACT,
+    CODE_INSUFFICIENT,
+    CODE_UNSUPPORTED_DETAIL,
+    SemanticDecision,
+    evaluate_structured_evidence,
+    normalise_for_semantic_match,
+)
+from app.services.textnorm import normalise
 
 _WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
 
@@ -122,48 +133,161 @@ def _specific_present(token: str, evidence_tokens: set[str]) -> bool:
 
 
 # Language names must match literally, not as interchangeable synonyms.
-_LANGUAGES = frozenset("tamil hindi english telugu malayalam kannada bengali marathi gujarati punjabi urdu french german spanish italian portuguese arabic japanese chinese korean mandarin russian sinhala odia assamese nepali".split())
+_LANGUAGES = frozenset(
+    "tamil hindi english telugu malayalam kannada bengali marathi gujarati punjabi urdu "
+    "french german spanish italian portuguese arabic japanese chinese korean mandarin russian "
+    "sinhala odia assamese nepali".split()
+)
+
+
 def _semantic_text(text: str) -> str:
     # Numeric equivalence is already checked by scope_risk. Canonicalizing both
     # sides avoids rejecting 1000 ms solely because the quote said one second.
     for c in reversed(extract_constraints(text)):
         normalized = f" quantity_{c.metric}_{c.comparator}_{c.canonical_value.normalize()}_{c.canonical_unit} "
-        text=text[:c.start]+normalized+text[c.end:]
+        text = text[:c.start] + normalized + text[c.end:]
     return text
 
-def check_semantic_support(title: str, description: str | None, quotes: list[str], *, apply_scope: bool = True) -> SemanticSupport:
-    """Return SUPPORTED or WEAK for a requirement given its verified evidence quotes."""
-    if not quotes or (apply_scope and scope_risk(title, description, quotes)):
-        return SemanticSupport.WEAK
-    raw_claim=f"{title} {description or ''}"
-    raw_evidence=" ".join(quotes)
+
+def evaluate_semantic_support(
+    title: str,
+    description: str | None,
+    quotes: list[str],
+    original: str | None = None,
+    *,
+    apply_scope: bool = True,
+    reference_date: date | None = None,
+) -> SemanticDecision:
+    """Return a structured, explainable ``SemanticDecision`` for a verified requirement."""
+    if not quotes:
+        return SemanticDecision(
+            SemanticSupport.WEAK,
+            CODE_INSUFFICIENT,
+            None,
+            "No verified source quotation is available.",
+            "Provide or confirm the exact client statement for this requirement.",
+        )
+    if apply_scope:
+        risk = scope_risk(title, description, quotes, original)
+        if risk:
+            return SemanticDecision(
+                SemanticSupport.WEAK,
+                CODE_INSUFFICIENT,
+                None,
+                risk,
+                risk,
+            )
+
+    raw_claim = f"{title} {description or ''}"
+    raw_evidence = " ".join(quotes)
+
+    # 0. Typed structured evidence matchers (deadlines, durations, budgets, quantities,
+    #    performance, brands/tech, languages, explicit exclusions).
+    structured = evaluate_structured_evidence(
+        title, description, quotes, original, reference_date=reference_date
+    )
+    if structured is not None:
+        return structured
+
+    # Literal language guard (also checked inside structured matcher).
     if not (_LANGUAGES & set(_tokens(raw_claim))) <= set(_tokens(raw_evidence)):
-        return SemanticSupport.WEAK
-    claim_tokens = _tokens(_semantic_text(raw_claim))
-    evidence_tokens_list = _tokens(_semantic_text(raw_evidence))
+        missing = sorted((_LANGUAGES & set(_tokens(raw_claim))) - set(_tokens(raw_evidence)))
+        return SemanticDecision(
+            SemanticSupport.WEAK,
+            CODE_UNSUPPORTED_DETAIL,
+            "language",
+            f"Unsupported language(s): {', '.join(missing)}.",
+            f"Confirm whether {', '.join(missing)} language support is required.",
+        )
+
+    # Apply bounded context-preserving phrase mappings (auth, platform, deliverables, cadence, etc.).
+    mapped_claim, mapped_evidence, matched_cats = normalise_for_semantic_match(raw_claim, raw_evidence)
+    claim_tokens = _tokens(_semantic_text(mapped_claim))
+    evidence_tokens_list = _tokens(_semantic_text(mapped_evidence))
     evidence_tokens = set(evidence_tokens_list)
 
     # Separate explicit conjuncts that happen to share a synonym cluster.
     # "Reports and analytics" is not fulfilled by a report quote alone.
     if re.search(r"\band\b", normalise(raw_claim)):
-        terms = {}
-        for token in claim_tokens:
+        terms: dict[str, set[str]] = {}
+        for token in _tokens(_semantic_text(raw_claim)):
             if token not in _STOP:
                 terms.setdefault(_canon(token), set()).add(_stem(token))
-        literal_stems = {_stem(token) for token in evidence_tokens}
-        if any(len(group)>1 and not group <= literal_stems for group in terms.values()):
-            return SemanticSupport.WEAK
+        literal_stems = {_stem(token) for token in _tokens(_semantic_text(raw_evidence))}
+        if any(len(group) > 1 and not group <= literal_stems for group in terms.values()):
+            return SemanticDecision(
+                SemanticSupport.WEAK,
+                CODE_UNSUPPORTED_DETAIL,
+                None,
+                "Claim combines distinct terms joined by 'and' that are not all present verbatim in the quote.",
+                "Confirm each item listed in this requirement separately with the client.",
+            )
 
     # 1. Specifics guard.
     for specific in _specifics(claim_tokens):
         if not _specific_present(specific, evidence_tokens):
-            return SemanticSupport.WEAK
+            return SemanticDecision(
+                SemanticSupport.WEAK,
+                CODE_UNSUPPORTED_DETAIL,
+                None,
+                f"Specific value or brand '{specific}' does not appear in the source quote.",
+                f"Was '{specific}' explicitly requested by the client?",
+            )
 
-    # 2. Conservative topic coverage including the description; paraphrases may require review.
+    # 2. Conservative topic coverage including the description.
     title_tokens = [t for t in claim_tokens if t not in _STOP and not t.isdigit()]
     if not title_tokens:
-        return SemanticSupport.WEAK  # nothing to judge; the quote's existence was verified
+        return SemanticDecision(
+            SemanticSupport.WEAK,
+            CODE_INSUFFICIENT,
+            None,
+            "Insufficient semantic content in the requirement to verify against the quote.",
+            "Clarify the specific requirement with the client.",
+        )
     evidence_canon = {_canon(t) for t in evidence_tokens_list}
     topic = {_canon(t) for t in title_tokens}
-    hits = sum(1 for c in topic if c in evidence_canon)
-    return SemanticSupport.SUPPORTED if hits == len(topic) else SemanticSupport.WEAK
+    missing_topics = [t for t in title_tokens if _canon(t) not in evidence_canon]
+    if missing_topics:
+        uniq = list(dict.fromkeys(missing_topics))
+        return SemanticDecision(
+            SemanticSupport.WEAK,
+            CODE_INSUFFICIENT,
+            None,
+            f"Insufficient semantic support: claim terms not grounded in quote ({', '.join(uniq[:5])}).",
+            f"Confirm whether {', '.join(uniq[:3])} is explicitly required.",
+        )
+
+    if matched_cats:
+        cat = sorted(matched_cats)[0]
+        return SemanticDecision(
+            SemanticSupport.SUPPORTED,
+            CODE_EQUIVALENCE,
+            cat,
+            f"Semantic equivalence recognized ({', '.join(sorted(matched_cats))}).",
+        )
+    return SemanticDecision(
+        SemanticSupport.SUPPORTED,
+        CODE_EXACT,
+        None,
+        "Exact quotation verified and conservative lexical/entity checks passed.",
+    )
+
+
+def check_semantic_support(
+    title: str,
+    description: str | None,
+    quotes: list[str],
+    *,
+    apply_scope: bool = True,
+    original: str | None = None,
+    reference_date: date | None = None,
+) -> SemanticSupport:
+    """Return SUPPORTED or WEAK for a requirement given its verified evidence quotes."""
+    return evaluate_semantic_support(
+        title,
+        description,
+        quotes,
+        original=original,
+        apply_scope=apply_scope,
+        reference_date=reference_date,
+    ).support

@@ -67,7 +67,7 @@ def scope_risk(title: str, description: str | None, quotes: list[str], original:
     source_pairs=actor_actions(" ".join(quotes))
     if pairs and source_pairs and not pairs <= source_pairs:
         return "The requested action is not supported for the stated actor."
-    quantitative = constraint_risk(claim, " ".join(quotes))
+    quantitative = constraint_risk(claim, " ".join(quotes), original)
     if quantitative: return quantitative
     for quote in quotes:
         evidence = normalise(quote)
@@ -95,8 +95,11 @@ def scope_risk(title: str, description: str | None, quotes: list[str], original:
             return "An exclusion was asserted without negative source evidence."
         if any(OPTIONAL.search(c) for c in contexts) and not OPTIONAL.search(claim):
             return "Source contains a condition, option or later phase; do not treat as committed scope."
-        if OPTIONAL.search(claim) or NEG.search(re.sub(r"\b(?:must )?not exceed\b|\bno more than\b|\bno less than\b","",claim)):
-            return "This is conditional or excluded scope, not a confirmed positive deliverable."
+        if OPTIONAL.search(claim):
+            return "This is conditional or optional scope, not a confirmed positive deliverable."
+        if NEG.search(re.sub(r"\b(?:must )?not exceed\b|\bno more than\b|\bno less than\b","",claim)):
+            if not any(NEG.search(c) for c in contexts):
+                return "An exclusion was asserted without negative source evidence."
         if re.search(r"\d", evidence) and re.search(r"\d", claim):
             modifiers = {m.group(0) for c in contexts for m in BOUNDS.finditer(c) if re.search(r"\d", c[m.end():m.end()+12])}
             if modifiers and not modifiers.issubset({m.group(0) for m in BOUNDS.finditer(claim)}):

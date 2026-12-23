@@ -27,6 +27,7 @@ import unicodedata
 from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import date
 
 try:
     import regex
@@ -43,7 +44,8 @@ from app.schemas.common import (
 )
 from app.schemas.llm_output import LLMRequirement
 from app.schemas.response import BackendEvidence, Evidence, Occurrence, Requirement
-from app.services.semantics import check_semantic_support
+from app.services.semantics import evaluate_semantic_support
+from app.services.structured_evidence import CODE_CONTRADICTORY, CODE_TENTATIVE
 from app.services.scope_safety import scope_risk
 from app.services.tentative import tentative_only
 
@@ -247,6 +249,7 @@ def verify_requirement(
     item: LLMRequirement,
     *,
     known_checklist_keys: frozenset[str] = frozenset(),
+    reference_date: date | None = None,
 ) -> Requirement:
     """Build the verified response `Requirement` for one raw LLM requirement.
 
@@ -303,23 +306,59 @@ def verify_requirement(
             )
 
         # Layer 3: does the (existing) quote plausibly support THIS requirement?
+        eff_ref = reference_date if reference_date is not None else date.today()
         tentative = tentative_only(index.original, [e.quote for e in verified], item.title)
         risk = "Stated tentatively" if tentative else scope_risk(item.title, item.description, [e.quote for e in verified], index.original)
-        checks.append({"check":"scope_constraints","result":"failed" if risk else "passed","reason":risk or "No conflict detected by the bounded actor, phase, polarity and numeric rules."})
-        support = SemanticSupport.WEAK if risk else check_semantic_support(item.title, item.description, [e.quote for e in verified])
-        checks.append({"check":"lexical_support","result":"skipped" if risk else "passed" if support == SemanticSupport.SUPPORTED else "failed","reason":"Prior guard failed." if risk else "Conservative lexical/entity heuristic; not proof of entailment."})
+        checks.append({
+            "check": "scope_constraints",
+            "result": "failed" if risk else "passed",
+            "reason": (
+                f"[{CODE_TENTATIVE}] Requirement stated tentatively: {risk}"
+                if tentative
+                else f"[{CODE_CONTRADICTORY}] {risk}"
+                if risk and ("not supported" in risk.lower() or "different" in risk.lower() or "exclusion" in risk.lower() or "does not match" in risk.lower())
+                else risk or "No conflict detected by the bounded actor, phase, polarity and numeric rules."
+            ),
+        })
+        decision = None if risk else evaluate_semantic_support(
+            item.title,
+            item.description,
+            [e.quote for e in verified],
+            original=index.original,
+            apply_scope=False,
+            reference_date=eff_ref,
+        )
+        support = SemanticSupport.WEAK if risk else decision.support
+        checks.append({
+            "check": "lexical_support",
+            "result": "skipped" if risk else "passed" if support == SemanticSupport.SUPPORTED else "failed",
+            "reason": (
+                "Prior guard failed."
+                if risk
+                else f"[{decision.code}{f':{decision.category}' if decision.category else ''}] {decision.explanation}"
+            ),
+        })
         if support == SemanticSupport.WEAK:
             warning = SEMANTIC_WARNING
             if failed:
                 warning = _join_warnings(warning, UNVERIFIED_QUOTES_WARNING)
+            reason = risk or (decision.explanation if decision and decision.explanation else REASON_SEMANTIC)
+            clarification = (
+                f"Is {item.title} required for this release?"
+                if tentative
+                else risk
+                or (decision.clarification if decision and decision.clarification else None)
+                or item.clarification_needed
+                or _DEFAULT_SEMANTIC_CLARIFICATION
+            )
             return Requirement(
                 id=item.id,
                 title=item.title,
                 description=item.description,
-                reason=risk or REASON_SEMANTIC,
+                reason=reason,
                 status=Status.UNCLEAR,
                 evidence=evidence,
-                clarification_needed=(f"Is {item.title} required for this release?" if tentative else risk or item.clarification_needed or _DEFAULT_SEMANTIC_CLARIFICATION),
+                clarification_needed=clarification,
                 verification_warning=warning,
                 semantic_support=SemanticSupport.WEAK,
                 verification_checks=checks,
@@ -328,11 +367,14 @@ def verify_requirement(
         warning = None
         if failed:
             warning = f"{len(failed)} quote(s) could not be verified in the request and were removed"
+        confirmed_reason = item.reason or (
+            decision.explanation if decision and decision.explanation else REASON_CONFIRMED
+        )
         return Requirement(
             id=item.id,
             title=item.title,
             description=item.description,
-            reason=item.reason or REASON_CONFIRMED,
+            reason=confirmed_reason,
             status=Status.CONFIRMED,
             evidence=verified,
             verification_warning=warning,
@@ -367,7 +409,8 @@ def verify_requirements(
     items: Sequence[LLMRequirement],
     *,
     known_checklist_keys: frozenset[str] = frozenset(),
+    reference_date: date | None = None,
 ) -> list[Requirement]:
     """Verify every requirement against ``original``. Order and ids are preserved."""
     index = TextIndex(original)
-    return [verify_requirement(index, it, known_checklist_keys=known_checklist_keys) for it in items]
+    return [verify_requirement(index, it, known_checklist_keys=known_checklist_keys, reference_date=reference_date) for it in items]
