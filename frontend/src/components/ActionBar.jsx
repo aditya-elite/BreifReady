@@ -23,7 +23,7 @@ export function ActionBar({ editing, onToggleEdit, onCopyBrief, onCopyQuestions,
   };
 
   return (
-    <div role="toolbar" aria-label="Brief actions" className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+    <div role="toolbar" aria-label="Brief actions" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
       <Button
         variant={editing ? "primary" : "secondary"}
         onClick={onToggleEdit}
@@ -33,7 +33,7 @@ export function ActionBar({ editing, onToggleEdit, onCopyBrief, onCopyQuestions,
       </Button>
 
       <div className="relative" ref={wrapRef}>
-        <Button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open}>
+        <Button className="w-full" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open}>
           Copy brief <span aria-hidden="true">{"\u25BE"}</span>
         </Button>
         {open ? (
@@ -51,12 +51,12 @@ export function ActionBar({ editing, onToggleEdit, onCopyBrief, onCopyQuestions,
 
       <Button onClick={onCopyQuestions}>Copy questions</Button>
       {onPrint && <Button onClick={onPrint}>Print / Save PDF</Button>}
-      <Button variant="secondary" className="sm:ml-auto" onClick={onReset}>
+      <Button variant="secondary" className="col-span-2 sm:ml-auto" onClick={onReset}>
         Analyse another request
       </Button>
 
-      <div role="status" aria-live="polite" className="w-full text-sm font-medium text-emerald-800 sm:w-auto">
-        {toast ? <span className={toast.ok ? "text-emerald-800" : "text-rose-800"}>{toast.message}</span> : null}
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center">
+        {toast ? <span className={`rounded-lg px-4 py-2.5 text-sm font-medium text-white shadow-lg ${toast.ok ? "bg-slate-900" : "bg-rose-700"}`}>{toast.message}</span> : null}
       </div>
     </div>
   );

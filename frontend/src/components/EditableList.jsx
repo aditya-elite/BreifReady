@@ -33,7 +33,7 @@ export function EditableList({ label, items, editing, onChange, emptyText, addLa
     <div>
       <ul className="space-y-2" aria-label={label}>
         {items.map((it, i) => (
-          <li key={it.id} className="flex items-start gap-2">
+          <li key={it.id} className="flex flex-col items-end gap-1 sm:flex-row sm:items-start sm:gap-2">
             <input
               type="text"
               value={it.text}

@@ -2,7 +2,7 @@ import React, {useState,useEffect} from "react";
 import {TraceabilityMatrix} from "./TraceabilityMatrix.jsx";
 import {readinessReport,reviewItems,reviewGate} from "../lib/traceability.js";
 import {DependencyGraph} from "./DependencyGraph.jsx";
-const shell="rounded-xl border border-slate-200 bg-white p-4 sm:p-5";
+const shell="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5";
 const label=s=>s.replaceAll("_"," ");
 const evidence=r=>(r?.evidence||[]).filter(e=>e.backend?.verified).map(e=>e.backend.matched_text||e.quote).join(" | ");
 export function IntelligencePanel({response, comparison, reviewed, onReview, onReject, onFocusRequirement, revisionLog=[]}) {
@@ -21,7 +21,7 @@ export function IntelligencePanel({response, comparison, reviewed, onReview, onR
     {readiness.reasons.length>0&&<details className="mt-2 text-sm"><summary>Readiness reasons ({readiness.reasons.length})</summary><ul className="list-disc pl-5">{readiness.reasons.map(r=><li key={r}>{r}</li>)}</ul></details>}
     <p className="mt-1 text-sm text-slate-600">Verification mode: {label(info?.verification_mode||"not available")}. Inferred relationships and proposed tests require human review.</p>
     {comparison && !reviewed && <div role="status" className="mt-3 rounded border border-amber-400 bg-amber-50 p-3 text-sm">Candidate analysis changed. Review changes before exporting. <button type="button" className="ml-2 underline" onClick={()=>setTab("Change impact")}>Review changes</button></div>}
-    <div className="my-4 flex flex-wrap gap-2" aria-label="Intelligence sections">{tabs.map(t=><button key={t} type="button" aria-pressed={tab===t} className={"rounded-md border px-3 py-2 text-sm "+(tab===t?"bg-indigo-700 text-white":"bg-white text-slate-700")} onClick={()=>setTab(t)}>{t}</button>)}</div>
+    <div className="my-4 flex flex-wrap gap-2" aria-label="Intelligence sections">{tabs.map(t=><button key={t} type="button" aria-pressed={tab===t} className={"rounded-md border px-3 py-2 text-sm "+(tab===t?"border-indigo-600 bg-indigo-600 text-white":"border-slate-300 bg-white text-slate-700 hover:bg-slate-50")} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {tab==="Constraints" && <div className="space-y-2">{!info?.constraints.length && <p className="text-sm text-slate-500">No supported numeric constraints extracted.</p>}{info?.constraints.map(c=><div key={c.id} className="rounded border p-3 text-sm"><button className="font-semibold text-indigo-700 underline" type="button" onClick={()=>{onFocusRequirement(c.requirement_id);}}>{c.requirement_id} · {label(c.metric)}</button><p>{c.comparator} {c.canonical_value} {c.canonical_unit} · {label(c.phase)}</p><p className="text-slate-600">“{c.quote}” · source offsets {c.evidence_start}–{c.evidence_end}</p></div>)}</div>}
     {tab==="Scope details" && <div className="grid gap-2 sm:grid-cols-2">{info?.requirements.map(r=><div key={r.requirement_id} className="rounded border p-3 text-sm"><button className="font-semibold text-indigo-700 underline" onClick={()=>onFocusRequirement(r.requirement_id)}>{r.requirement_id} · {lookup[r.requirement_id]?.label}</button><p>{label(r.disposition)} · {label(r.verification)}</p><p className="text-slate-600">{r.actors.join(", ")||"Actor unspecified"} · {label(r.phase)}</p>{r.condition_or_exception && <p className="mt-1">“{r.condition_or_exception}”</p>}</div>)}</div>}
     {tab==="Traceability" && <TraceabilityMatrix response={response} onFocusRequirement={onFocusRequirement} reviewed={reviewed}/>}

@@ -8,24 +8,24 @@ const STEPS = [
 ];
 
 const PRINCIPLES = [
-  { icon: "\u2713", title: "Assumptions never become facts", body: "Only what the client explicitly said can appear in Confirmed scope." },
-  { icon: "\uD83D\uDD0D", title: "Evidence you can see", body: "Every confirmed item is highlighted in the original text, character for character." },
-  { icon: "\uD83D\uDD12", title: "Nothing is stored", body: "No accounts, no database. Requests are analysed once and never logged." },
+  { icon: "M5 13l4 4L19 7", title: "Assumptions never become facts", body: "Only what the client explicitly said can appear in Confirmed scope." },
+  { icon: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4", title: "Evidence you can see", body: "Every confirmed item is highlighted in the original text, character for character." },
+  { icon: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3", title: "Nothing is stored", body: "No accounts, no database. Requests are analysed once and never logged." },
 ];
 
 export function Landing({ onStart, onSample }) {
   return (
     <div>
-      <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-600 px-6 py-14 text-white shadow-lg sm:px-12 sm:py-20">
+      <section aria-labelledby="hero-title" className="hero relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-600 px-5 py-10 text-white shadow-lg sm:px-12 sm:py-16">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
         <div className="relative mx-auto max-w-3xl text-center">
           <p className="mb-4 inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-medium">
             Project clarification for freelancers &amp; small teams
           </p>
-          <h2 id="hero-title" className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h2 id="hero-title" className="text-3xl font-extrabold leading-tight tracking-tight [text-wrap:balance] sm:text-5xl">
             Know exactly what the client asked for &mdash; before you start.
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-indigo-100">
+          <p className="mx-auto mt-5 max-w-2xl text-base text-indigo-100 [text-wrap:balance] sm:text-lg">
             BriefReady turns a vague client request into a verified brief. What was said is confirmed.
             What wasn&rsquo;t is clearly marked, so you can ask instead of guess.
           </p>
@@ -75,8 +75,10 @@ export function Landing({ onStart, onSample }) {
         <h2 id="trust-title" className="text-center text-2xl font-bold text-slate-900">Built to be trusted</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
           {PRINCIPLES.map((p) => (
-            <li key={p.title} className="rounded-2xl bg-slate-100 p-5">
-              <span aria-hidden="true" className="text-xl">{p.icon}</span>
+            <li key={p.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d={p.icon} /></svg>
+              </span>
               <h3 className="mt-2 font-semibold text-slate-900">{p.title}</h3>
               <p className="mt-1 text-sm text-slate-600">{p.body}</p>
             </li>

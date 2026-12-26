@@ -17,3 +17,14 @@ main :is(select,textarea,input,button) { max-width: 100%; }
   main [role="group"] { flex-wrap: wrap; }
   main [role="toolbar"] [role="menu"] { width: min(11rem, 46vw); }
 }
+
+/* Keep jump targets clear of the sticky tab bar. */
+main :is(section[aria-labelledby], section[aria-label], details, li[data-requirement-id]) { scroll-margin-top: 4rem; }
+@media (max-width: 639px) { main :is(section[aria-labelledby], li[data-requirement-id]) { scroll-margin-top: 7rem; } }
+
+/* The source text stays beside the requirements when the window is large enough to hold it. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .sticky-source { position: sticky; top: 4rem; }
+}
+
+.hero :focus-visible { outline-color: #fff; }
