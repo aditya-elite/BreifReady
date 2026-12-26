@@ -19,6 +19,9 @@ import { RequirementGroups } from "./components/RequirementGroups.jsx";
 import { SAMPLE_RESPONSE, SAMPLE_TEXT } from "./data/sampleResponse.js";
 import { SAMPLE_BANNER } from "./lib/constants.js";
 import { copyText } from "./lib/clipboard.js";
+import { Button } from "./components/ui.jsx";
+import { ResultTabs, TabView, RESULT_TABS } from "./components/ResultTabs.jsx";
+import { scrollToElement } from "./lib/scroll.js";
 import { draftFromResponse, isDirty, toFormatDraft } from "./lib/draft.js";
 import { formatBriefMarkdown, formatBriefText, formatQuestions } from "./lib/format.js";
 
@@ -42,6 +45,7 @@ export default function App() {
   const goHome = () => {
     window.history.pushState(null, "", window.location.pathname + window.location.search);
     setOnApp(false);
+    window.scrollTo?.(0, 0);
   };
 
   const [text, setText] = useState("");
@@ -61,6 +65,9 @@ export default function App() {
   const [pinnedId, setPinnedId] = useState(null);
   const [hoverId, setHoverId] = useState(null);
   const [activeSpan, setActiveSpan] = useState(null);
+  const [tab, setTab] = useState("requirements");
+  const tabsTop = useRef(null);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
   const abortRef = useRef(null);
@@ -78,7 +85,7 @@ export default function App() {
   const showToast = useCallback((message, ok = true) => {
     clearTimeout(toastTimer.current);
     setToast({ message, ok });
-    toastTimer.current = setTimeout(() => setToast(null), TOAST_MS);
+    toastTimer.current = setTimeout(() => setToast(null), ok ? TOAST_MS : TOAST_MS * 2);
   }, []);
 
   const run = useCallback(async ({ text: payloadText, override = null, provenance = null, analysisMode = "provider" }) => {
@@ -100,6 +107,9 @@ export default function App() {
       const diff = compareAnalyses(resultRef.current?.response, response);
       setComparison(diff);
       setReviewed(!diff || !diff.requiresReview);
+      // A candidate that needs review opens where the review happens.
+      setTab(diff?.requiresReview ? "advanced" : "requirements");
+      setAdvancedOpen(Boolean(diff?.requiresReview));
       resultRef.current = { response, text: payloadText, isSample: false, sources: provenance || [{label: "Original client request", text: payloadText}] };
       setResult(resultRef.current);
       setRevisionLog(log=>[...log,{decision:diff?.requiresReview?"candidate":"baseline",snapshot:{...resultRef.current}}].slice(-12));
@@ -141,6 +151,8 @@ export default function App() {
     setLoading(false);
     setError(null);
     setText(SAMPLE_TEXT);
+    setTab("requirements");
+    setAdvancedOpen(false);
     resultRef.current = { response: SAMPLE_RESPONSE, text: SAMPLE_TEXT, isSample: true };
     setResult(resultRef.current);
     setPreviousAnalysis(null);
@@ -190,7 +202,13 @@ export default function App() {
   };
 
   const pin = (id) => setPinnedId((cur) => (cur === id ? null : id));
-  const focusRequirement = (id) => setPinnedId(id);
+  // Pin the requirement and bring its card into view; "Missing" items have no highlight to scroll to.
+  const focusRequirement = (id) => {
+    setTab("requirements");
+    setPinnedId(id);
+    // Deferred so a collapsed "Missing" card has been rendered first.
+    setTimeout(() => scrollToElement(document.querySelector(`[data-requirement-id="${id}"]`), "center"), 50);
+  };
 
   const copyBrief = async (format) => {
     if (!result || !draft) return;
@@ -238,24 +256,40 @@ export default function App() {
   };
   const focusedId = hoverId ?? pinnedId;
 
+  const selectTab = (id) => {
+    setTab(id);
+    if (id === "advanced") setAdvancedOpen(true);
+    // If the reader has scrolled past the tab bar, start the new tab from its top.
+    if (tabsTop.current?.getBoundingClientRect().top < 0) scrollToElement(tabsTop.current);
+  };
+  // Only the brief, questions and deliverables are editable, so go there when editing starts.
+  const toggleEdit = () => {
+    if (!editing && (tab === "requirements" || tab === "advanced")) selectTab("brief");
+    setEditing((e) => !e);
+  };
+  const nextTab = RESULT_TABS[RESULT_TABS.findIndex(([id]) => id === tab) + 1];
+
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       {result && draft && reviewed && !loading && <pre className="hidden print:block whitespace-pre-wrap break-words text-sm">{formatBriefText({...toFormatDraft(draft),analysisMode:result.isSample?"sample":result.response.analysis_mode||"provider",intelligence:result.response.intelligence},result.response.project_type)}</pre>}
-      <div className="print:hidden">
+      <div className="flex flex-1 flex-col print:hidden">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-baseline justify-between gap-2 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900">
               <button type="button" onClick={goHome} className="rounded hover:text-indigo-700" aria-label="BriefReady — back to home page">
                 BriefReady
               </button>
             </h1>
-            <p className="text-sm text-slate-600">Turn a client request into a brief you can trust &mdash; only what was actually said is confirmed.</p>
+            <p className="hidden text-sm text-slate-600 sm:block">Turn a client request into a brief you can trust &mdash; only what was actually said is confirmed.</p>
           </div>
+          <Button className="shrink-0" onClick={onApp ? goHome : goApp}>
+            {onApp ? "Home" : "Open analyser"}
+          </Button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-6 sm:px-6">
         {!onApp ? <Landing onStart={goApp} onSample={handleSample} /> : null}
         {onApp && result?.isSample ? (
           <div role="status" data-testid="sample-banner" className="rounded-xl border-2 border-amber-400 bg-amber-100 px-4 py-3 text-sm font-semibold text-amber-950">
@@ -282,7 +316,7 @@ export default function App() {
           <>
             <ActionBar
               editing={editing}
-              onToggleEdit={() => setEditing((e) => !e)}
+              onToggleEdit={toggleEdit}
               onCopyBrief={copyBrief}
               onCopyQuestions={copyQuestions}
               onReset={handleReset}
@@ -301,65 +335,95 @@ export default function App() {
               </details>
             )}
             <AnalysisSummary response={result.response} isSample={result.isSample} />
-            <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
-              <RequestHighlighter
-                text={result.text}
-                requirements={result.response.requirements}
-                focusedId={focusedId}
-                pinnedId={pinnedId}
-                onSelect={pin}
-                onHover={setHoverId}
-                activeSpan={activeSpan}
-              />
-              <RequirementGroups
-                response={result.response}
-                text={result.text}
-                focusedId={focusedId}
-                pinnedId={pinnedId}
-                onHover={setHoverId}
-                onPin={pin}
-                onEvidence={setActiveSpan}
-                onProjectTypeChange={handleProjectType}
-                canReanalyse={!result.isSample && reviewed}
-                busy={loading}
-              />
+            {!reviewed && tab !== "advanced" && (
+              <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-3 text-sm font-semibold text-amber-950">
+                <span>The new analysis needs your review before you can export it.</span>
+                <Button onClick={() => selectTab("advanced")}>Go to review</Button>
+              </div>
+            )}
+            <div ref={tabsTop} />
+            <ResultTabs active={tab} onSelect={selectTab} />
+            {editing && <p className="text-sm text-slate-700">Edit mode is on. You can change the Brief, Questions and Deliverables tabs.</p>}
+
+            <TabView id="requirements" active={tab}>
+              <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
+                <div className="sticky-source">
+                  <RequestHighlighter
+                    text={result.text}
+                    requirements={result.response.requirements}
+                    focusedId={focusedId}
+                    pinnedId={pinnedId}
+                    onSelect={pin}
+                    onHover={setHoverId}
+                    activeSpan={activeSpan}
+                  />
+                </div>
+                <RequirementGroups
+                  response={result.response}
+                  text={result.text}
+                  focusedId={focusedId}
+                  pinnedId={pinnedId}
+                  onHover={setHoverId}
+                  onPin={pin}
+                  onEvidence={setActiveSpan}
+                  onProjectTypeChange={handleProjectType}
+                  canReanalyse={!result.isSample && reviewed}
+                  busy={loading}
+                />
+              </div>
+            </TabView>
+
+            <TabView id="brief" active={tab}>
               <BriefEditor
                 draft={draft}
                 onChange={setDraft}
                 editing={editing}
                 projectType={result.response.project_type}
               />
-              <div className="lg:col-span-2">
-                <QuestionList
-                  questions={draft.questions}
-                  onChange={(questions) => setDraft({ ...draft, questions })}
-                  editing={editing}
-                  onFocusRequirement={focusRequirement}
-                  onCopy={copyQuestions}
-                />
-              </div>
-              <div className="lg:col-span-2">
-                <MessageGenerator key={result.text} questions={draft.questions} onToast={showToast} />
-              </div>
+            </TabView>
+
+            <TabView id="questions" active={tab}>
+              <QuestionList
+                questions={draft.questions}
+                onChange={(questions) => setDraft({ ...draft, questions })}
+                editing={editing}
+                onFocusRequirement={focusRequirement}
+                onCopy={copyQuestions}
+              />
+              <MessageGenerator key={result.text} questions={draft.questions} onToast={showToast} />
+            </TabView>
+
+            <TabView id="deliverables" active={tab}>
               <Checklist
                 deliverables={draft.deliverables}
                 onChange={(deliverables) => setDraft({ ...draft, deliverables })}
                 editing={editing}
                 onFocusRequirement={focusRequirement}
               />
-            </div>
-            <details key={result.text} className="rounded-xl border bg-white p-4" data-testid="advanced">
-              <summary className="cursor-pointer font-semibold text-indigo-800">Advanced analysis{!reviewed ? " · Review changes before export" : ""}</summary>
-              <div className="mt-4 space-y-4">
-            <IntelligencePanel response={result.response} comparison={comparison} reviewed={reviewed} onReview={(decisions)=>{if(!reviewGate(comparison,decisions).canAccept)return;setReviewed(true);setRevisionLog(log=>[...log,{decision:"acknowledged_for_draft",decisions,comparison,snapshot:resultRef.current}].slice(-12));}} revisionLog={revisionLog} onReject={previousAnalysis && !reviewed ? rejectCandidate : null} onFocusRequirement={focusRequirement} />
-            <ClarificationPanel key={result.text} response={result.response} history={sourceHistory} busy={loading} sample={result.isSample} onSubmit={handleClarify} />
+            </TabView>
+
+            <TabView id="advanced" active={tab}>
+              <details key={result.text} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="advanced" open={advancedOpen} onToggle={(e) => setAdvancedOpen(e.currentTarget.open)}>
+                <summary className="cursor-pointer font-semibold text-indigo-800">Advanced analysis{!reviewed ? " · Review changes before export" : ""}</summary>
+                <div className="mt-4 space-y-4">
+              <IntelligencePanel response={result.response} comparison={comparison} reviewed={reviewed} onReview={(decisions)=>{if(!reviewGate(comparison,decisions).canAccept)return;setReviewed(true);setRevisionLog(log=>[...log,{decision:"acknowledged_for_draft",decisions,comparison,snapshot:resultRef.current}].slice(-12));}} revisionLog={revisionLog} onReject={previousAnalysis && !reviewed ? rejectCandidate : null} onFocusRequirement={focusRequirement} />
+              <ClarificationPanel key={result.text} response={result.response} history={sourceHistory} busy={loading} sample={result.isSample} onSubmit={handleClarify} />
+                </div>
+              </details>
+            </TabView>
+
+            {nextTab && nextTab[0] !== "advanced" && (
+              <div className="flex justify-end">
+                <Button variant="primary" onClick={() => selectTab(nextTab[0])}>
+                  Next: {nextTab[1]} <span aria-hidden="true">&rarr;</span>
+                </Button>
               </div>
-            </details>
+            )}
           </>
         )}
       </main>
 
-      <footer className="mx-auto max-w-7xl px-4 pb-10 text-xs text-slate-500 sm:px-6">
+      <footer className="mx-auto w-full max-w-7xl border-t border-slate-200 px-4 py-6 text-xs text-slate-600 sm:px-6">
         Revision history is kept in this browser session only. AI mode sends text to the configured provider; local rules mode does not. Always review before sharing.
       </footer>
       </div>

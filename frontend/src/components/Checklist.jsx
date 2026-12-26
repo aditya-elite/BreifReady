@@ -32,7 +32,7 @@ function Row({ item, editing, onChange, onRemove, onFocusRequirement, autoFocus 
         <button
           type="button"
           onClick={() => onFocusRequirement(item.requirementId)}
-          className="rounded text-xs text-indigo-700 underline"
+          className="min-h-6 min-w-8 rounded bg-slate-100 px-1.5 text-xs font-medium text-indigo-700 underline hover:bg-indigo-100"
           aria-label={`Show requirement ${item.requirementId}`}
         >
           {item.requirementId}
@@ -76,7 +76,7 @@ export function Checklist({ deliverables, onChange, editing, onFocusRequirement 
 
   return (
     <Panel id="panel-deliverables" title="Deliverables" subtitle="Tick items off as you plan the work.">
-      <div className="space-y-5">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <section aria-labelledby="deliv-confirmed" className="rounded-lg border border-emerald-200 p-3">
           <h3 id="deliv-confirmed" className="mb-2 flex items-center gap-2 text-sm font-semibold text-emerald-900">
             <Badge tone="emerald" icon={"\u2713"}>Confirmed</Badge>

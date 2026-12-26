@@ -33,7 +33,7 @@ export function QuestionList({ questions, onChange, editing, onFocusRequirement,
       }
     >
       {sorted.length === 0 ? <p className="text-sm text-slate-500">No questions.</p> : null}
-      <ol className="space-y-3">
+      <ol className={`grid gap-3 ${editing ? "" : "lg:grid-cols-2"}`}>
         {sorted.map((q, i) => {
           const p = PRIORITY[q.priority];
           return (
@@ -49,14 +49,14 @@ export function QuestionList({ questions, onChange, editing, onFocusRequirement,
                     type="button"
                     onClick={() => onFocusRequirement(rid)}
                     aria-label={`Show requirement ${rid}`}
-                    className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-indigo-700 underline"
+                    className="min-h-6 min-w-8 rounded bg-slate-100 px-1.5 text-xs font-medium text-indigo-700 underline hover:bg-indigo-100"
                   >
                     {rid}
                   </button>
                 ))}
                 {editing ? (
-                  <>
-                    <label className="ml-auto text-xs text-slate-700">
+                  <div className="ml-auto flex items-center gap-2">
+                    <label className="text-xs text-slate-700">
                       <span className="sr-only">Priority for question {i + 1}</span>
                       <select
                         value={q.priority}
@@ -72,7 +72,7 @@ export function QuestionList({ questions, onChange, editing, onFocusRequirement,
                     <Button variant="danger" onClick={() => remove(q.id)} aria-label={`Remove question ${i + 1}`}>
                       Remove
                     </Button>
-                  </>
+                  </div>
                 ) : null}
               </div>
               {editing ? (

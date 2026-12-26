@@ -13,8 +13,8 @@ export function BriefEditor({ draft, onChange, editing, projectType }) {
       subtitle="Verified scope is separated from human proposals. Edits never become evidence."
       actions={<Badge tone="indigo">{projectTypeLabel(projectType)}</Badge>}
     >
-      <div className="space-y-5">
-        <section aria-labelledby="brief-overview">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <section aria-labelledby="brief-overview" className="lg:-order-2 lg:col-span-2">
           <h3 id="brief-overview" className="mb-1 text-sm font-semibold uppercase tracking-wide text-slate-800">
             Project overview
           </h3>
@@ -46,14 +46,14 @@ export function BriefEditor({ draft, onChange, editing, projectType }) {
         </section>
 
         {draft.scope.some(i => !verifiedScope(i)) && (
-          <section className="rounded-lg border border-amber-300 bg-amber-50 p-3">
+          <section className="rounded-lg border border-amber-300 bg-amber-50 p-3 lg:order-last lg:col-span-2">
             <h3 className="text-sm font-bold text-amber-900">Human proposals — not verified or committed</h3>
             <ul className="list-disc pl-5 text-sm">{draft.scope.filter(i => !verifiedScope(i)).map(i => <li key={i.id}>{i.text}</li>)}</ul>
           </section>
         )}
-        {draft.overview !== draft.originalOverview && <p className="text-sm text-amber-800">Overview has been manually edited and requires review.</p>}
+        {draft.overview !== draft.originalOverview && <p className="text-sm text-amber-800 lg:order-last lg:col-span-2">Overview has been manually edited and requires review.</p>}
         {(draft.conflicts ?? []).length > 0 ? (
-          <section aria-labelledby="brief-conflicts" className="rounded-lg border-2 border-rose-500 bg-rose-50 p-3">
+          <section aria-labelledby="brief-conflicts" className="lg:-order-1 lg:col-span-2 rounded-lg border-2 border-rose-500 bg-rose-50 p-3">
             <h3 id="brief-conflicts" className="mb-1 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-rose-900">
               <span aria-hidden="true">{"\u21C4"}</span> Conflicts in the request
             </h3>
