@@ -123,6 +123,7 @@ export function decide(ws, proposalId, decision, { targetKey, wording, meaningCo
   if (!existing) {
     const item = { key: nextKey(next.requirements), rid: null, title: title || proposal.instruction, description: null, status: "CONFIRMED", quotes: [proposal.instruction], removed: false, changed: true, inLatest: true };
     requirements = [...next.requirements, { ...item, versions: [{ at: now(), title: item.title, status: item.status, quotes: item.quotes, source }] }];
+    next.proposals = next.proposals.map((p) => (p.id === proposalId ? { ...p, resulting: { title: item.title } } : p));
     return log({ ...next, requirements }, "change_approved", `${item.key} added`);
   }
   const removed = proposal.type === "removal";
@@ -136,6 +137,7 @@ export function decide(ws, proposalId, decision, { targetKey, wording, meaningCo
   };
   updated.versions = [...existing.versions, { at: now(), title: updated.title, status: removed ? "REMOVED" : updated.status, quotes: [proposal.instruction], source }];
   requirements = next.requirements.map((r) => (r.key === key ? updated : r));
+  next.proposals = next.proposals.map((p) => (p.id === proposalId ? { ...p, resulting: { title: updated.title } } : p));
   // Downstream records must be re-checked against the new wording.
   const stale = (x) => (x.requirementKey === key ? { ...x, stale: true, review: "pending" } : x);
   return log({ ...next, requirements, criteria: next.criteria.map(stale), tests: next.tests.map(stale) }, "change_approved", `${key} ${removed ? "removed" : "updated"}`);
@@ -151,7 +153,7 @@ export function canUndo(ws, proposal) {
 export function undoDecision(ws, proposalId) {
   const proposal = ws.proposals.find((p) => p.id === proposalId);
   if (!canUndo(ws, proposal)) return ws;
-  const reopened = ws.proposals.map((p) => (p.id === proposalId ? { ...p, decision: "pending", decidedAt: undefined, undo: undefined, appliedKey: undefined } : p));
+  const reopened = ws.proposals.map((p) => (p.id === proposalId ? { ...p, decision: "pending", decidedAt: undefined, undo: undefined, appliedKey: undefined, resulting: undefined } : p));
   if (proposal.decision !== "approved") return log({ ...ws, proposals: reopened }, "decision_undone", proposal.instruction);
 
   const { previous, criteria, tests } = proposal.undo;

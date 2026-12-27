@@ -79,7 +79,7 @@ def _digits(text: str) -> set[str]:
 async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[dict], settings: Settings) -> list[dict]:
     result = await _call(
         llm, AIChanges,
-        "You compare a client's new message (English, Tamil, Hindi, Tanglish or Hinglish) with the current requirements and "
+        "You compare a client's new message (English, Hindi, Tamil, Hinglish or Tanglish) with the current requirements and "
         "list proposed changes. quote must be copied character for character from the message. english_meaning is a faithful "
         "English rendering. target_key is a key from the requirements or null. Set uncertain=true for hedged, conditional or "
         "ambiguous statements.",

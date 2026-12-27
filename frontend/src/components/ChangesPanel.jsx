@@ -4,6 +4,7 @@ import { ModeSelect } from "./ModeSelect.jsx";
 import { reconcileMessage } from "../api/workspace.js";
 import { activeRequirements, addMessage, canUndo, clarificationQuestion, decide, impactOf, needsTarget, undoDecision } from "../lib/workspace.js";
 import { MAX_CHARS } from "../lib/constants.js";
+import { downloadImpactReport } from "../lib/impactReport.js";
 
 const TYPE_TONE = { addition: "sky", modification: "indigo", removal: "rose", contradiction: "rose", clarification: "slate", unclassified: "amber" };
 const DECIDED = { approved: ["emerald", "Approved"], rejected: ["slate", "Rejected"], clarify: ["amber", "Waiting for client"] };
@@ -17,6 +18,11 @@ function Proposal({ workspace, response, proposal, onDecide, onUndo, onCopy }) {
   const impact = impactOf(workspace, response, { ...proposal, type }, targetKey || null);
   const blocked = (proposal.confidence === "uncertain" && !meaningConfirmed) || (needsTarget(type) && !targetKey) || type === "unclassified";
   const state = DECIDED[proposal.decision];
+  // Show the requirement the reviewer picked, not only the one first detected.
+  const picked = workspace.requirements.find((r) => r.key === targetKey);
+  const previous = proposal.decision === "approved" ? proposal.undo?.previous
+    : targetKey === (proposal.target_key || "") ? (proposal.previous ? { key: proposal.target_key, title: proposal.previous, quotes: proposal.previous_evidence } : null)
+    : picked;
 
   return (
     <li className="rounded-lg border border-slate-200 p-3 sm:p-4" data-testid="proposal">
@@ -30,9 +36,9 @@ function Proposal({ workspace, response, proposal, onDecide, onUndo, onCopy }) {
       </div>
       <div className="mt-3 grid gap-3 md:grid-cols-2">
         <div className="rounded-lg bg-slate-50 p-3 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Previous {proposal.target_key ? `(${proposal.target_key})` : ""}</p>
-          <p className="mt-1 font-medium">{proposal.previous || "Nothing recorded"}</p>
-          {proposal.previous_evidence.map((q) => <p key={q} className="mt-1 text-slate-600">“{q}”</p>)}
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Previous {previous?.key ? `(${previous.key})` : ""}</p>
+          <p className="mt-1 font-medium">{previous?.title || "Nothing recorded"}</p>
+          {(previous?.quotes || []).map((q) => <p key={q} className="mt-1 text-slate-600">“{q}”</p>)}
         </div>
         <div className="rounded-lg bg-indigo-50 p-3 text-sm">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">New instruction (original words)</p>
@@ -141,8 +147,8 @@ export function ChangesPanel({ workspace, response, onChange, onCopy, blocked })
           <form onSubmit={submit} className="space-y-3">
             <label className="block text-sm">
               <span className="font-medium">New client message</span>
-              <textarea className={inputClass + " mt-1"} rows={3} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Example: Payment venam. Budget 60,000 aakkunga." />
-              <span className="text-xs text-slate-500">English, Tamil, Hindi, Tanglish or Hinglish. {over && <span className="text-rose-700">Too long (maximum {MAX_CHARS} characters).</span>}</span>
+              <textarea className={inputClass + " mt-1"} rows={3} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Example: Payment nahi chahiye. Budget 60,000 kar do." />
+              <span className="text-xs text-slate-500">English, Hindi, Tamil, Hinglish or Tanglish. {over && <span className="text-rose-700">Too long (maximum {MAX_CHARS} characters).</span>}</span>
             </label>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <ModeSelect value={mode} onChange={setMode} />
@@ -155,6 +161,12 @@ export function ChangesPanel({ workspace, response, onChange, onCopy, blocked })
       </Panel>
 
       <Panel id="panel-proposals" title="Proposed changes" subtitle={proposals.length ? `${waiting} waiting for your decision` : "None yet."}>
+        {proposals.length > 0 && (
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <Button onClick={() => downloadImpactReport(workspace, response)}>Download impact report</Button>
+            <span className="text-xs text-slate-500">HTML file with evidence, decisions and impact. Open it and print to save a PDF.</span>
+          </div>
+        )}
         {proposals.length > 0 && <p className="mb-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">The detected type of change is a first guess and is often wrong. Read the client's words and correct it before you approve.</p>}
         <ul className="space-y-3">
           {proposals.map((p) => (

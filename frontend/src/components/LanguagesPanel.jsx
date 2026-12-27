@@ -81,10 +81,10 @@ export function LanguagesPanel({ workspace, sourceText, onChange }) {
 
   return (
     <>
-      <Panel id="panel-languages" title="Language check" subtitle="Reads English, Tamil, Hindi, Tanglish and Hinglish. Your client's words are kept exactly; readings stay unconfirmed until you confirm them.">
+      <Panel id="panel-languages" title="Language check" subtitle="Reads English, Hindi, Tamil, Hinglish and Tanglish. Your client's words are kept exactly; readings stay unconfirmed until you confirm them.">
         <label className="block text-sm">
           <span className="font-medium">Text to check</span>
-          <textarea className={inputClass + " mt-1"} rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="உதாரணம்: பேமெண்ட் வேண்டாம்" />
+          <textarea className={inputClass + " mt-1"} rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="उदाहरण: पेमेंट नहीं चाहिए" />
         </label>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button variant="primary" disabled={busy || text.trim().length < 2 || text.length > MAX_CHARS} onClick={() => read(text, "Pasted message")}>{busy ? <><Spinner /> Reading…</> : "Check this text"}</Button>

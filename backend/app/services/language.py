@@ -1,4 +1,4 @@
-"""Deterministic language, intent and value reading for English, Tamil, Hindi, Tanglish and Hinglish.
+"""Deterministic language, intent and value reading for English, Hindi, Tamil, Hinglish and Tanglish.
 
 This is a bounded cue-word reader, not a translator. The original wording is never altered, every
 result carries exact UTF-16 offsets into it, and every result needs human confirmation.
