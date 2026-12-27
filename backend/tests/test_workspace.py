@@ -1,0 +1,110 @@
+"""Change reconciliation, multilingual reading and test generation."""
+import pytest
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from app.llm.base import LLMClient
+from app.llm.factory import get_llm_provider
+from app.main import create_app
+from app.schemas.workspace import RegisterItem, TestableItem
+from app.services.language import detect_language, interpret, read_values
+from app.services.reconcile import reconcile
+from app.services.testgen import generate
+
+BASE = [
+    RegisterItem(key="REQ-1", title="Login functionality", status="CONFIRMED", quotes=["login functionality"]),
+    RegisterItem(key="REQ-2", title="Payment integration", status="CONFIRMED", quotes=["payment integration"]),
+    RegisterItem(key="REQ-3", title="Budget", status="CONFIRMED", quotes=["Budget is ₹50,000"]),
+    RegisterItem(key="REQ-4", title="Delivery deadline", status="MISSING"),
+]
+
+
+@pytest.mark.parametrize("text,language", [
+    ("Please add a search box", "english"),
+    ("பேமெண்ட் வேண்டாம்", "tamil"),
+    ("भुगतान नहीं चाहिए", "hindi"),
+    ("Payment option venam, login mattum pannunga", "tanglish"),
+    ("Payment option nahi chahiye", "hinglish"),
+])
+def test_language_detection(text, language):
+    assert detect_language(text) == language
+
+
+@pytest.mark.parametrize("text", ["Remove the payment integration", "பேமெண்ட் வேண்டாம்", "भुगतान नहीं चाहिए", "payment venda", "payment hata do"])
+def test_removal_matches_the_same_requirement_in_every_language(text):
+    (p,) = reconcile(BASE, text)
+    assert (p["type"], p["target_key"], p["instruction"]) == ("removal", "REQ-2", text)
+
+
+def test_addition_modification_contradiction_and_clarification():
+    assert reconcile(BASE, "Also add a chat option")[0]["type"] == "addition"
+    changed = reconcile(BASE, "Change the budget to ₹70,000")[0]
+    assert (changed["type"], changed["target_key"]) == ("modification", "REQ-3")
+    assert reconcile(BASE, "Budget is ₹30,000")[0]["type"] == "contradiction"
+    assert reconcile(BASE, "Deadline is 30 June")[0]["type"] == "clarification"
+
+
+def test_hedged_and_conditional_statements_stay_uncertain():
+    for text in ["Maybe remove the payment", "shayad payment hata do", "முடிந்தால் பேமெண்ட் வேண்டாம்", "If the budget allows, add chat"]:
+        assert reconcile(BASE, text)[0]["confidence"] == "uncertain", text
+
+
+def test_offsets_are_utf16_and_original_is_preserved():
+    text = "😀 பேமெண்ட் வேண்டாம். Login is fine"
+    raw = text.encode("utf-16-le")
+    for s in interpret(text):
+        assert raw[s["start"] * 2:s["end"] * 2].decode("utf-16-le") == s["original"]
+
+
+def test_values_are_read_without_being_invented():
+    assert read_values("50 ஆயிரம் ரூபாய்")[0]["value"] == "50000"
+    assert read_values("2 lakh budget")[0]["value"] == "200000"
+    assert read_values("agle hafte")[0] == {"kind": "relative_date", "raw": "agle hafte", "value": "agle hafte"}
+
+
+def test_generation_links_and_labels_suggestions():
+    out = generate([TestableItem(key="REQ-1", title="Login functionality", evidence=["login functionality"]),
+                    TestableItem(key="REQ-9", title="Modern look", evidence=["modern website"])])
+    ids = {c["id"] for c in out["criteria"]}
+    assert all(t["criterion_id"] in ids for t in out["tests"])
+    assert {t["origin"] for t in out["tests"] if t["type"] == "negative"} == {"suggested"}
+    assert any(g["kind"] == "ambiguous" and g["requirement_key"] == "REQ-9" for g in out["gaps"])
+
+
+class Fake(LLMClient):
+    async def analyze(self, system_prompt, user_prompt, json_schema, timeout_s):
+        if "items" in json_schema["properties"]:
+            return {"items": [
+                {"quote": "maybe remove payment", "type": "removal", "target_key": "REQ-2", "english_meaning": "Remove payment by 5 May", "uncertain": False, "reason": "r"},
+                {"quote": "invented words", "type": "addition", "target_key": None, "english_meaning": "x", "uncertain": False, "reason": "r"},
+            ]}
+        return {"tests": [{"requirement_key": "REQ-1", "type": "negative", "scenario": "s", "steps": ["a"], "expected": "e"},
+                          {"requirement_key": "NOPE", "type": "negative", "scenario": "s", "steps": [], "expected": "e"}]}
+
+
+def client(limit=100):
+    app = create_app(Settings(rate_limit_per_minute=limit))
+    app.dependency_overrides[get_llm_provider] = lambda: lambda: Fake()
+    return TestClient(app)
+
+
+def test_ai_output_is_verified_and_cannot_remove_uncertainty():
+    body = {"text": "maybe remove payment", "mode": "ai", "requirements": [b.model_dump() for b in BASE]}
+    (p,) = client().post("/changes/reconcile", json=body).json()["proposals"]
+    assert p["confidence"] == "uncertain" and "number" in p["normalized"] and p["source"] == "ai"
+
+
+def test_ai_tests_are_labelled_suggestions_and_unknown_keys_dropped():
+    out = client().post("/tests/generate", json={"mode": "ai", "requirements": [{"key": "REQ-1", "title": "Login"}]}).json()
+    assert [t["origin"] for t in out["tests"] if "AI" in t["id"]] == ["ai_suggestion"]
+
+
+def test_endpoints_validate_input_and_limit_only_ai_like_analyze():
+    c = client(limit=1)
+    for _ in range(3):
+        assert c.post("/language/interpret", json={"text": "add chat"}).status_code == 200
+    assert c.post("/language/interpret", json={"text": "  "}).status_code == 422
+    assert c.post("/changes/reconcile", json={"text": "add chat", "requirements": [], "extra": 1}).status_code == 422
+    ai = {"text": "add chat", "mode": "ai", "requirements": []}
+    assert c.post("/changes/reconcile", json=ai).status_code == 200
+    assert c.post("/changes/reconcile", json=ai).status_code == 429

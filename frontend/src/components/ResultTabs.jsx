@@ -5,6 +5,9 @@ export const RESULT_TABS = [
   ["brief", "Brief"],
   ["questions", "Questions"],
   ["deliverables", "Deliverables"],
+  ["changes", "Changes"],
+  ["tests", "Tests"],
+  ["languages", "Languages"],
   ["advanced", "Advanced"],
 ];
 
@@ -22,7 +25,7 @@ export function ResultTabs({ active, onSelect }) {
   };
 
   return (
-    <div role="tablist" aria-label="Results" onKeyDown={onKeyDown} className="sticky top-0 z-10 -mx-4 grid grid-cols-3 gap-1 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:flex sm:px-6">
+    <div role="tablist" aria-label="Results" onKeyDown={onKeyDown} className="sticky top-0 z-10 -mx-4 flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
       {RESULT_TABS.map(([id, label]) => {
         const selected = id === active;
         return (
@@ -35,7 +38,7 @@ export function ResultTabs({ active, onSelect }) {
             aria-controls={`view-${id}`}
             tabIndex={selected ? 0 : -1}
             onClick={() => onSelect(id)}
-            className={`rounded-lg px-1 py-2 text-xs font-semibold [overflow-wrap:normal] sm:px-3 sm:text-sm ${selected ? "bg-indigo-600 text-white shadow-sm" : "text-slate-700 hover:bg-indigo-100 hover:text-indigo-800"}`}
+            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold [overflow-wrap:normal] sm:text-sm ${selected ? "bg-indigo-600 text-white shadow-sm" : "text-slate-700 hover:bg-indigo-100 hover:text-indigo-800"}`}
           >
             {label}
           </button>

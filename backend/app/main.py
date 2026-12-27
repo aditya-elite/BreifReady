@@ -14,6 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.responses import JSONResponse
 
 from app.api.routes import router
+from app.api.workspace_routes import router as workspace_router
 from app.config import Settings, get_settings
 from app.errors import DEFAULT_MESSAGES, ApiError
 from app.middleware import AccessLogMiddleware, BodySizeLimitMiddleware, SecurityHeadersMiddleware
@@ -71,6 +72,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         settings.rate_limit_per_minute, settings.rate_limit_per_day
     )
 
+    app.state.workspace_limiter = SlidingWindowRateLimiter(60, 1000)
+
     # Order matters: the LAST added middleware is the OUTERMOST. CORS must wrap everything so
     # that 413/422/429/5xx responses also carry CORS headers the browser can read.
     app.add_middleware(AccessLogMiddleware)
@@ -110,6 +113,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _error_response(ErrorCode.INTERNAL_ERROR, DEFAULT_MESSAGES[ErrorCode.INTERNAL_ERROR], 500)
 
     app.include_router(router)
+    app.include_router(workspace_router)
     return app
 
 

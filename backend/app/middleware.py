@@ -107,7 +107,7 @@ class AccessLogMiddleware:
             access_logger.info(
                 "method=%s path=%s status=%d input_length=%s latency_ms=%.1f",
                 scope["method"],
-                scope["path"] if scope["path"] in {"/health", "/analyze", "/analyze/local"} else "<unmatched>",
+                scope["path"] if scope["path"] in {"/health", "/analyze", "/analyze/local", "/language/interpret", "/changes/reconcile", "/tests/generate"} else "<unmatched>",
                 status,
                 "-" if input_length is None else input_length,
                 latency_ms,

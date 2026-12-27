@@ -1,0 +1,275 @@
+"""Deterministic language, intent and value reading for English, Tamil, Hindi, Tanglish and Hinglish.
+
+This is a bounded cue-word reader, not a translator. The original wording is never altered, every
+result carries exact UTF-16 offsets into it, and every result needs human confirmation.
+"""
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+
+from app.services.verifier import to_utf16
+
+_TAMIL = re.compile(r"[\u0B80-\u0BFF]")
+_DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+_TANGLISH = re.compile(
+    r"\b(?:venum|venam|venda|vendam|vendaam|pannunga|panunga|pannanum|pannalam|pannidunga|irukkanum|irukanum|irukkalam|"
+    r"irundha|iruntha|illa|illai|kudunga|sollunga|solren|mudinja|mudincha|podunga|aakkunga|maathunga|mathunga|mathidunga|"
+    r"maathidunga|badhila|bathila|pathila|romba|konjam|namma|unga|enga|antha|andha|indha|intha|adhu|athu|ithu|kooda|mattum|"
+    r"varaikum|varaikkum|nga|aana|seri|sari|kandippa|thevai|thevaiyilla|serthu|saethu|eduthudunga|irukku|iruku|aagum|venuma|nalaiku|adutha|vaaram|maasam|naal|la)\b",
+    re.I,
+)
+_HINGLISH = re.compile(
+    r"\b(?:chahiye|chaiye|nahi|nahin|karo|karna|karni|kardo|kar|dijiye|dena|hai|hain|ho|tha|bhi|aur|lekin|magar|agar|shayad|"
+    r"wala|wali|hoga|hogi|karenge|sakte|sakta|sakti|abhi|ab|mein|ke|ki|ka|ko|se|yeh|woh|kya|kyun|accha|theek|thik|"
+    r"banao|banana|hatao|hata|badlo|badal|jagah|zarurat|jarurat|rakho|rakhna|hafte|mahine|din|tak|pehle|baad|matlab|haan)\b",
+    re.I,
+)
+
+
+def detect_language(text: str) -> str:
+    tamil, hindi = bool(_TAMIL.search(text)), bool(_DEVANAGARI.search(text))
+    if tamil and hindi:
+        return "mixed"
+    if tamil:
+        return "tamil"
+    if hindi:
+        return "hindi"
+    ta = len(_TANGLISH.findall(text))
+    hi = len(_HINGLISH.findall(text))
+    if ta and hi:
+        return "tanglish" if ta > hi else "hinglish" if hi > ta else "mixed"
+    if ta:
+        return "tanglish"
+    if hi:
+        return "hinglish"
+    return "english" if re.search(r"[A-Za-z]", text) else "unknown"
+
+
+def _rx(*parts: str) -> re.Pattern[str]:
+    return re.compile("|".join(parts), re.I)
+
+
+# Latin alternatives are word-bounded; Indic-script alternatives are substrings (suffixes attach to stems).
+def _w(words: str) -> str:
+    return rf"(?<![A-Za-z])(?:{words})(?![A-Za-z])"
+
+
+CONCEPTS: dict[str, tuple[str, re.Pattern[str]]] = {
+    "login": ("login", _rx(_w(r"log[\s-]?in|sign[\s-]?in|authentication|otp|password|accounts?"), "अकाउंट|खाता|கணக்கு|லாகின்|லாக்இன்|உள்நுழை|लॉगिन|लॉग इन")),
+    "registration": ("registration", _rx(_w(r"registration|register|sign[\s-]?up"), "பதிவு செய்|रजिस्ट्रेशन|पंजीकरण")),
+    "payment": ("payment", _rx(_w(r"payments?|pay|upi|razorpay|stripe|paypal|checkout|gateway|cod|gpay|g-?pay|phonepe|paytm|net ?banking|cash"), "பணம் கட்|जीपे|பேமெண்ட்|பேமென்ட்|பணம் செலுத்|கட்டணம்|भुगतान|पेमेंट")),
+    "dashboard": ("admin dashboard", _rx(_w(r"dashboard|admin(?: panel)?"), "டாஷ்போர்டு|டேஷ்போர்டு|அட்மின்|डैशबोर्ड|एडमिन")),
+    "catalogue": ("product catalogue", _rx(_w(r"catalog(?:ue)?|products?|inventory"), "பொருட்கள்|கேட்டலாக்|தயாரிப்பு|உற்பத்தி பொருள்|कैटलॉग|उत्पाद|प्रोडक्ट")),
+    "cart": ("shopping cart", _rx(_w(r"cart|basket"), "கார்ட்|कार्ट")),
+    "search": ("search", _rx(_w(r"search|filters?"), "தேடல்|தேடு|சர்ச்|खोज|सर्च")),
+    "contact": ("contact form", _rx(_w(r"contact(?: form| us| page)?|enquiry form|inquiry form"), "தொடர்பு|काॅन्टैक्ट|कॉन्टैक्ट|संपर्क")),
+    "report": ("reports", _rx(_w(r"reports?|analytics"), "ரிப்போர்ட்|அறிக்கை|रिपोर्ट")),
+    "chat": ("chat", _rx(_w(r"chat(?:bot)?|whatsapp"), "சாட்|அரட்டை|வாட்ஸ்அப்|चैट|व्हाट्सएप")),
+    "notification": ("notifications", _rx(_w(r"notifications?|alerts?|sms|email alerts?"), "அறிவிப்பு|நோட்டிஃபிகேஷன்|सूचना|नोटिफिकेशन")),
+    "languages": ("language support", _rx(_w(r"languages?|multilingual|bilingual|tamil|hindi|english"), "மொழி|भाषा")),
+    "booking": ("booking", _rx(_w(r"bookings?|appointments?|reservations?"), "புக்கிங்|முன்பதிவு|बुकिंग")),
+    "pages": ("pages", _rx(_w(r"pages?|pakkam|panne"), "பக்கம்|பக்கங்|பேஜ்|पेज|पन्ने")),
+    "budget": ("budget", _rx(_w(r"budget|cost|price|quote|amount|kharcha|selavu"), "பட்ஜெட்|செலவு|விலை|बजट|खर्च|कीमत")),
+    "deadline": ("delivery deadline", _rx(_w(r"deadline|delivery|deliver|launch|go[\s-]?live|due date|last date|finish|complete it|timeline"), "காலக்கெடு|டெட்லைன்|டெலிவரி|முடிக்க|डेडलाइन|समय सीमा|डिलीवरी|लॉन्च|तारीख|தேதி")),
+    "design": ("design", _rx(_w(r"design|theme|colou?rs?|logo|ui|look"), "டிசைன்|வடிவமைப்பு|நிறம்|कलर|डिज़ाइन|डिजाइन|रंग")),
+    "hosting": ("hosting", _rx(_w(r"hosting|domain|server"), "ஹோஸ்டிங்|டொமைன்|होस्टिंग|डोमेन")),
+    "reviews": ("customer reviews", _rx(_w(r"reviews?|ratings?|testimonials?"), "ரிவ்யூ|விமர்சன|रिव्यू|समीक्षा")),
+    "wishlist": ("wishlist", _rx(_w(r"wish[\s-]?list"), "விஷ்லிஸ்ட்|विशलिस्ट")),
+    "blog": ("blog", _rx(_w(r"blog"), "ப்ளாக்|பிளாக்|ब्लॉग")),
+    "gallery": ("gallery", _rx(_w(r"gallery|photos?"), "கேலரி|गैलरी|फोटो")),
+    "map": ("map", _rx(_w(r"(?:google )?maps?"), "மேப்|வரைபடம்|नक्शा|मैप")),
+    "tracking": ("order tracking", _rx(_w(r"track(?:ing)?"), "டிராக்|ट्रैक")),
+    "mobile": ("mobile app", _rx(_w(r"mobile app|android|ios"), "மொபைல்|मोबाइल")),
+}
+
+_REMOVE = _rx(
+    _w(r"remove|drop|no need|not needed|not required|don'?t need|do not need|don'?t want|cancel|exclude|skip|no longer|scrap|take out|leave out|without|nikal ?do|nikaal ?do|thook\w*"),
+    _w(r"venam|venda|vendam|vendaam|thevai ?illa\w*|thevaiyilla|eduthudunga|eduthidunga"),
+    _w(r"nahi chahiye|nahin chahiye|nahi chaiye|hata(?:o| do| dijiye| dena| dein| de)?|mat (?:rakho|rakhna|banao|karo|karna|dalo)|za?rurat nahi|jarurat nahi|rehne do|chh?od (?:do|dijiye)"),
+    "வேண்டாம்|வேண்டா(?!வ)|தேவையில்லை|தேவை இல்லை|நீக்க|நீக்கு|எடுத்துவிடு|எடுத்துடுங்க|ரத்து|தூக்கி",
+    "नहीं चाहिए|हटा|ज़रूरत नहीं|जरूरत नहीं|मत (?:रख|बना|कर|डाल)|रद्द|रहने द|छोड़ द|निकाल",
+)
+_MODIFY = _rx(
+    _w(r"change[ds]?|instead|replace[ds]?|rather|make (?:it|that)|increase[ds]?|decrease[ds]?|reduce[ds]?|extend(?:ed)?|postpone[ds]?|prepone[ds]?|move[ds]? (?:it )?to|switch(?: to)?|revised?|update[ds]?|not .{1,30} but|make room for"),
+    _w(r"illa,? *(?:rs\.? *)?\d[\d,]*k?"),
+    _w(r"maathu|maathunga|mathunga|maathidunga|mathidunga|maathanum|mathanum|badhila|bathila|pathila|athigama\w*|kammi\w*"),
+    _w(r"badal\w*|badlo|ki jagah|ke badle|bada(?:o| do| dijiye)|badha\w*|ghata\w*|kam kar\w*"),
+    "மாற்ற|மாத்த|மாத்தி|மாற்றி|பதிலாக|பதிலா|அதிகரி|அதிகமா|குறை|உயர்த்த|தள்ளி",
+    "बदल|की जगह|के बजाय|के बदले|बढ़ा|घटा|कम कर",
+)
+_ADD = _rx(
+    _w(r"also|add(?:ed|itionally)?|as well|plus|include|new|too|in addition"),
+    _w(r"kooda|serthu|saethu|serthunga|sethukonga"),
+    _w(r"bhi|jod\w*|add kar\w*"),
+    "சேர்|கூடவே|கூட |மேலும்|லயும் |லேயும் |யும் வேண்டும்|உம் வேண்டும்",
+    " भी|जोड़|साथ ही",
+)
+_HEDGE = _rx(
+    _w(r"maybe|may be|perhaps|might|could|not sure|if possible|i think|probably|possibly|let me (?:check|confirm)|will (?:confirm|let you know)|thinking|consider(?:ing)?|around|approximately|roughly|or so|tentative|we'?ll see|not decided|yet to decide|hopefully|(?:feels?|looks?) (?:a (?:bit|little) )?off|something be done"),
+    _w(r"irukkalam|irukalam|pannalam|mudinja\w*|mudincha\w*|paakalam|pakalam|paarkalam|theriyala|nenaikiren|nenaikaren|solren|sollren|yosikiren|yosichitu|paapom|papom|mudivu|nall?a+ iru[k]+um|pola"),
+    _w(r"shayad|ho sake\w*|ho sakta|dekhte hain|dekhenge|dekhte|pata nahi|soch\w*|lagbhag|sakte hain|sakta hai|bata(?:unga|enge|ta hoon)|karib|accha rahega|hold pe|puchna|puchh?na|kuch karna|possible ho|dekh lo"),
+    "ஒருவேளை|முடிந்தால்|முடிஞ்சா|பார்க்கலாம்|பாக்கலாம்|இருக்கலாம்|தெரியல|தெரியவில்லை|நினைக்கிறேன்|சொல்கிறேன்|சொல்றேன்|சுமார்|பண்ணலாம்|செய்யலாம்|யோசி|தோணுது|நல்லா இருக்கும்|மோன்னு|மோனு|முடிவு|பண்ணல",
+    "शायद|हो सके|हो सकता|देखते हैं|देखेंगे|पता नहीं|सोच|लगभग|करीब|सकते हैं|बताऊंगा|बताएंगे|बताऊँगा|जाएँ|अच्छा रहेगा|पूछना|कुछ करना",
+)
+_CONDITION = _rx(
+    _w(r"if|unless|only if|provided|subject to|depending|depends"),
+    _w(r"irundha|iruntha|irundhaa|aana mattum|pochuna|aachuna"),
+    _w(r"agar|yadi"),
+    "என்றால்|இருந்தால்|பட்சத்தில்|வந்தால்|ஆனால் மட்டும்",
+    "अगर|यदि|बशर्ते",
+)
+# "X not needed, use Y instead" replaces something; it does not only remove it.
+_REPLACE = _rx(
+    _w(r"instead|replace[ds]?|in place of|badhila|bathila|pathila|ki jagah|ke badle"),
+    "பதிலாக|பதிலா", "की जगह|के बजाय|के बदले",
+)
+_CONFIRM = _rx(
+    _w(r"yes|confirm(?:ed|ing)?|as discussed|to clarify|i mean|same as|as before|correct|exactly|that is|i\.e\."),
+    _w(r"aamam|aama|haan|matlab|yaani|adhaavadhu"),
+    "ஆமாம்|ஆமா|அதாவது|சரிதான்",
+    "हाँ|हां|मतलब|यानी|सही है",
+)
+
+_MAGNITUDE = {
+    "k": 1000, "thousand": 1000, "ஆயிரம்": 1000, "ayiram": 1000, "aayiram": 1000, "हज़ार": 1000, "हजार": 1000,
+    "hazaar": 1000, "hazar": 1000, "hajar": 1000, "lakh": 100000, "lakhs": 100000, "lac": 100000,
+    "லட்சம்": 100000, "latcham": 100000, "लाख": 100000, "crore": 10000000, "கோடி": 10000000, "करोड़": 10000000,
+}
+_NUMBER = r"(?<![\w.])\d[\d,]*(?:\.\d+)?"
+_MAG = "|".join(sorted(map(re.escape, _MAGNITUDE), key=len, reverse=True))
+_MONEY = re.compile(
+    rf"(?:(?:₹|\$|rs\.?|inr|usd)\s*{_NUMBER}(?:\s*(?:{_MAG})(?![A-Za-z]))?)"
+    rf"|(?:{_NUMBER}\s*(?:(?:{_MAG})(?![A-Za-z])\s*(?:rupees?|rs\b|inr|ரூபாய்|रुपये|रुपए|rupaye|rubai)?|(?:rupees?|rs\b|inr|ரூபாய்|रुपये|रुपए|rupaye|rubai)))",
+    re.I,
+)
+_PERIODS = {
+    "day": r"days?|naal\w*|din|நாள்|நாட்கள்|दिन", "week": r"weeks?|vaaram|vaarathu\w*|hafte?|hafta|வாரம்|வாரங்|வார|हफ्त|हफ़्त|सप्ताह",
+    "month": r"months?|maasam|masam|mahin[ea]|மாதம்|மாதங்|महीन",
+}
+_DURATION = re.compile(rf"(?P<n>{_NUMBER})\s*[-]?\s*(?:(?P<day>{_PERIODS['day']})|(?P<week>{_PERIODS['week']})|(?P<month>{_PERIODS['month']}))", re.I)
+_MONTHS = (
+    r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|"
+    r"ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்|"
+    r"जनवरी|फरवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|अक्तूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर"
+)
+_DATE = re.compile(
+    rf"(?<!\w)\d{{1,2}}(?:st|nd|rd|th)?[\s-]+(?:{_MONTHS})(?![A-Za-z])(?:[\s,]+\d{{4}})?"
+    rf"|(?<![\w])(?:{_MONTHS})[\s-]+\d{{1,2}}(?:st|nd|rd|th)?(?!\d)(?:[\s,]+\d{{4}})?"
+    r"|(?<!\d)\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?(?!\d)|(?<!\w)\d{1,2}(?:st|nd|rd|th)(?!\w)",
+    re.I,
+)
+_RELATIVE = _rx(
+    _w(r"asap|soon|today|tomorrow|next (?:week|month|monday|friday)|this (?:week|month)|end of (?:the )?(?:week|month)|monday|tuesday|wednesday|thursday|friday|saturday|sunday|diwali|pongal"),
+    _w(r"nalaiku|adutha (?:vaaram|maasam)|seekiram\w*"),
+    _w(r"agle (?:hafte|mahine)|jaldi|kal|parso"),
+    "நாளை|அடுத்த வாரம்|அடுத்த மாதம்|சீக்கிரம்|விரைவில்|பொங்கல்|தீபாவளி",
+    "अगले हफ्ते|अगले महीने|जल्दी|जल्द|कल |दिवाली",
+)
+_PAGE_COUNT = re.compile(rf"(?P<n>{_NUMBER})\s*[-]?\s*(?:pages?|pakkam|பக்கம்|பக்கங்\w*|பேஜ்|पेज|पन्ने)", re.I)
+
+
+def _amount(raw: str) -> str:
+    number = Decimal(re.search(r"\d[\d,]*(?:\.\d+)?", raw).group().replace(",", ""))
+    mag = re.search(rf"(?:{_MAG})(?![A-Za-z])", raw, re.I)
+    if mag:
+        number *= _MAGNITUDE[mag.group().lower()]
+    return format(number.normalize(), "f")
+
+
+def read_values(text: str) -> list[dict]:
+    """Budgets, durations, page counts and dates exactly as written. Relative dates are never resolved."""
+    found: list[dict] = []
+    taken: list[tuple[int, int]] = []
+
+    def add(kind, m, value):
+        if any(m.start() < e and s < m.end() for s, e in taken):
+            return
+        taken.append(m.span())
+        found.append({"kind": kind, "raw": m.group().strip(), "value": value})
+
+    for m in _DATE.finditer(text):
+        add("date", m, re.sub(r"\s+", " ", m.group().strip().lower()))
+    for m in _MONEY.finditer(text):
+        add("money", m, _amount(m.group()))
+    for m in _PAGE_COUNT.finditer(text):
+        add("pages", m, m.group("n").replace(",", ""))
+    for m in _DURATION.finditer(text):
+        unit = "day" if m.group("day") else "week" if m.group("week") else "month"
+        add("duration", m, f"{m.group('n')} {unit}")
+    for m in _RELATIVE.finditer(text):
+        add("relative_date", m, m.group().strip().lower())
+    return found
+
+
+def concepts_in(text: str) -> list[str]:
+    return [key for key, (_, rx) in CONCEPTS.items() if rx.search(text)]
+
+
+_CLAUSE_BREAK = re.compile(r"[.!?।]+(?=\s|$)|[;\n\r]+|(?<![A-Za-z])(?:but|however|lekin|magar)(?![A-Za-z])|(?:,\s*)?(?:ஆனால்(?! மட்டும்)|लेकिन|मगर)", re.I)
+
+
+def split_clauses(text: str) -> list[tuple[int, int, bool]]:
+    """(start, end, is_question) code-point spans of non-empty clauses."""
+    spans, cursor = [], 0
+    for brk in [*_CLAUSE_BREAK.finditer(text), None]:
+        stop = brk.start() if brk else len(text)
+        piece = text[cursor:stop]
+        start = cursor + len(piece) - len(piece.lstrip(" \t,"))
+        end = cursor + len(piece.rstrip(" \t,"))
+        if end > start and re.search(r"\w", text[start:end]):
+            spans.append((start, end, bool(brk and "?" in brk.group())))
+        cursor = brk.end() if brk else len(text)
+    return spans
+
+
+def read_clause(text: str, start: int, end: int, question: bool = False) -> dict:
+    """Interpret one clause. `original` is the exact slice of the submitted text."""
+    original = text[start:end]
+    language = detect_language(original)
+    concepts = concepts_in(original)
+    values = read_values(original)
+    for value in values:
+        implied = {"money": "budget", "duration": "deadline", "date": "deadline", "relative_date": "deadline", "pages": "pages"}[value["kind"]]
+        if implied not in concepts:
+            concepts.append(implied)
+    cues = {name: rx.search(original) for name, rx in (("remove", _REMOVE), ("modify", _MODIFY), ("add", _ADD), ("confirm", _CONFIRM), ("hedge", _HEDGE), ("condition", _CONDITION))}
+    intent = next((n for n in ("remove", "modify", "add", "confirm") if cues[n]), "statement")
+    if _REPLACE.search(original):
+        intent = "modify"
+    ambiguities = []
+    if cues["hedge"]:
+        ambiguities.append(f"Tentative wording: “{cues['hedge'].group().strip()}”.")
+    if cues["condition"]:
+        ambiguities.append(f"Depends on a condition: “{cues['condition'].group().strip()}”.")
+    if question:
+        ambiguities.append("Phrased as a question, not an instruction.")
+    if any(v["kind"] == "relative_date" for v in values):
+        ambiguities.append("The date is relative; confirm the exact calendar date.")
+    if not concepts:
+        ambiguities.append("Could not tell which feature or topic this refers to.")
+    verb = {"remove": "Remove", "modify": "Change", "add": "Add", "confirm": "Confirm", "statement": "Mentions"}[intent]
+    topic = ", ".join(CONCEPTS[c][0] for c in concepts) or "unrecognised topic"
+    normalized = f"{verb}: {topic}"
+    if values:
+        normalized += " (" + ", ".join(v["raw"] for v in values) + ")"
+    if cues["hedge"]:
+        normalized += " — tentative"
+    if cues["condition"]:
+        normalized += " — conditional"
+    s16, e16 = to_utf16(text, start, end)
+    return {
+        "original": original, "start": s16, "end": e16, "language": language, "intent": intent,
+        "concepts": concepts, "values": values, "hedged": bool(cues["hedge"]), "conditional": bool(cues["condition"]),
+        "question": question, "normalized": normalized, "ambiguities": ambiguities,
+        "possible_interpretations": (
+            [f"A firm instruction to {verb.lower()} {topic}.", f"Only a suggestion about {topic}; nothing changes yet."]
+            if ambiguities and concepts else []
+        ),
+        "needs_clarification": bool(ambiguities),
+        "source": "rules",
+    }
+
+
+def interpret(text: str) -> list[dict]:
+    return [read_clause(text, s, e, q) for s, e, q in split_clauses(text)]

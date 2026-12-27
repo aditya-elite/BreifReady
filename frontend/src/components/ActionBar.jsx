@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "./ui.jsx";
 
-export function ActionBar({ editing, onToggleEdit, onCopyBrief, onCopyQuestions, onReset, onPrint, toast }) {
+export function ActionBar({ editing, onToggleEdit, onCopyBrief, onCopyQuestions, onReset, onPrint, onSave, onExportProject, toast }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
 
@@ -51,6 +51,8 @@ export function ActionBar({ editing, onToggleEdit, onCopyBrief, onCopyQuestions,
 
       <Button onClick={onCopyQuestions}>Copy questions</Button>
       {onPrint && <Button onClick={onPrint}>Print / Save PDF</Button>}
+      {onSave && <Button onClick={onSave}>Save project</Button>}
+      {onExportProject && <Button onClick={onExportProject}>Export project</Button>}
       <Button variant="secondary" className="col-span-2 sm:ml-auto" onClick={onReset}>
         Analyse another request
       </Button>

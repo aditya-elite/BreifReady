@@ -1,0 +1,1210 @@
+[
+ {
+  "id": "english-01",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Login with email and password"
+   },
+   {
+    "id": "R2",
+    "title": "Admin dashboard with sales summary"
+   }
+  ],
+  "message": "Can you also let users sign in with their Google account? Keep the email one as it is.",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-02",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Total budget is Rs 80,000"
+   },
+   {
+    "id": "R2",
+    "title": "Delivery by 15 January 2027"
+   },
+   {
+    "id": "R3",
+    "title": "5 website pages"
+   }
+  ],
+  "message": "We've had to tighten things, the budget is now 65k instead of 80.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-03",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Live chat widget on all pages"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form with name, email and message"
+   }
+  ],
+  "message": "pls drop the live chat, nobody on our side has time to reply to it",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-04",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Website in English only"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue with 50 products"
+   }
+  ],
+  "message": "Most of our walk-in customers only read Kannada, they'll need to read everything on the site in Kannada.",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-05",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Monthly sales report downloadable as PDF"
+   },
+   {
+    "id": "R2",
+    "title": "Admin login"
+   }
+  ],
+  "message": "Just to be clear, the monthly report should have the company logo on top of the PDF.",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-06",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online payment through UPI and cards"
+   },
+   {
+    "id": "R2",
+    "title": "Order confirmation email"
+   }
+  ],
+  "message": "Maybe we could do cash on delivery too? Not sure yet, let me ask my partner.",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "english-07",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Delivery by 31 January 2027"
+   },
+   {
+    "id": "R2",
+    "title": "Home, About and Contact pages"
+   }
+  ],
+  "message": "Our stall at the expo opens on 20th Jan and the site has to be live that day.",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-08",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Search products by name"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue with categories"
+   },
+   {
+    "id": "R3",
+    "title": "Wishlist"
+   }
+  ],
+  "message": "If it doesn't cost extra, the search could also work with product codes.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "english-09",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Hosting for one year included"
+   },
+   {
+    "id": "R2",
+    "title": "Total budget Rs 45,000"
+   }
+  ],
+  "message": "yes, the one year hosting is what we agreed, starting from the go-live date right?",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-10",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Email notification on new order"
+   },
+   {
+    "id": "R2",
+    "title": "SMS notification to customer on dispatch"
+   }
+  ],
+  "message": "I think we can probably do without the SMS thing... let me confirm on Monday.",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "english-11",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Product catalogue with up to 100 items"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "We've added new stock, so make room for 250 items in the catalogue.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "english-12",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Blue and white colour theme"
+   },
+   {
+    "id": "R2",
+    "title": "Homepage banner slider"
+   }
+  ],
+  "message": "the colours feel a bit off to me, can something be done?",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tamil-01",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Login with mobile number OTP"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue"
+   }
+  ],
+  "message": "OTP வேண்டாம், அதுக்கு பதிலா email password வெச்சு login பண்ற மாதிரி மாத்துங்க.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-02",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Total budget is Rs 50,000"
+   },
+   {
+    "id": "R2",
+    "title": "Delivery by 10 February 2027"
+   }
+  ],
+  "message": "பட்ஜெட்டை 60,000 ஆக உயர்த்தலாம், கூடுதல் வேலைக்காக.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-03",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Website in English"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "தமிழ் மொழியிலயும் website இருக்கணும், English அப்படியே இருக்கட்டும்.",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-04",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Chat support on website"
+   },
+   {
+    "id": "R2",
+    "title": "Admin dashboard"
+   }
+  ],
+  "message": "chat வசதி இனி தேவையில்லை, எடுத்துடுங்க.",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-05",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Cash on delivery only, no online payment"
+   },
+   {
+    "id": "R2",
+    "title": "Order tracking page"
+   }
+  ],
+  "message": "வாடிக்கையாளர்கள் GPay-ல பணம் கட்டிட்டு தான் ஆர்டர் உறுதி ஆகணும்.",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-06",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Contact form with name, email and phone"
+   },
+   {
+    "id": "R2",
+    "title": "Google map on contact page"
+   }
+  ],
+  "message": "Contact form-ல phone number கட்டாயமா நிரப்பணும்னு வைங்க, நாம பேசினது அதே form தான்.",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-07",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Admin dashboard with order list"
+   },
+   {
+    "id": "R2",
+    "title": "Daily sales report by email"
+   }
+  ],
+  "message": "ஒருவேளை dashboard-ல stock விவரமும் காட்ட முடிஞ்சா நல்லா இருக்கும்.",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tamil-08",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Delivery by 1 March 2027"
+   },
+   {
+    "id": "R2",
+    "title": "6 website pages"
+   }
+  ],
+  "message": "பொங்கலுக்கு முன்னாடியே site ready ஆகணும், ஜனவரி 12-க்குள்ள முடிச்சு குடுங்க.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-09",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "SMS notifications for orders"
+   },
+   {
+    "id": "R2",
+    "title": "Email notifications for orders"
+   }
+  ],
+  "message": "SMS வேணுமா வேண்டாமான்னு இன்னும் முடிவு பண்ணல, செலவு அதிகம்னா விட்டுடலாம்.",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tamil-10",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "5 website pages: Home, About, Services, Gallery, Contact"
+   },
+   {
+    "id": "R2",
+    "title": "Photo gallery with 30 images"
+   }
+  ],
+  "message": "gallery-ல 30 photos-னு சொன்னோம்ல, அதுல பாதி கடை படங்கள், பாதி product படங்கள் இருக்கும்.",
+  "expected": {
+   "type": "clarification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-11",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Monthly report in Excel"
+   },
+   {
+    "id": "R2",
+    "title": "Admin login for 2 users"
+   }
+  ],
+  "message": "எங்க ஆபீஸ்ல மொத்தம் அஞ்சு பேர் admin-ஆ login பண்ணி வேலை பார்ப்பாங்க.",
+  "expected": {
+   "type": "contradiction",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tamil-12",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Dark colour design theme"
+   },
+   {
+    "id": "R2",
+    "title": "Product search"
+   }
+  ],
+  "message": "design கொஞ்சம் வேற மாதிரி இருந்தா நல்லா இருக்குமோனு தோணுது.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hindi-01",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online payment via UPI"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue with 40 products"
+   }
+  ],
+  "message": "पेमेंट में क्रेडिट और डेबिट कार्ड का ऑप्शन भी जोड़ दीजिए।",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-02",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Delivery by 20 January 2027"
+   },
+   {
+    "id": "R2",
+    "title": "Total budget Rs 70,000"
+   }
+  ],
+  "message": "डिलीवरी की तारीख 20 की जगह अब 5 फरवरी रख लीजिए।",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-03",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Customer reviews on product pages"
+   },
+   {
+    "id": "R2",
+    "title": "Search by product name"
+   }
+  ],
+  "message": "प्रोडक्ट पर रिव्यू वाला हिस्सा हटा दीजिए, हमें नहीं चाहिए।",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-04",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "No login required for customers"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "हर ग्राहक को अपने अकाउंट से पुराने ऑर्डर देखने होंगे।",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-05",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Admin dashboard with sales chart"
+   },
+   {
+    "id": "R2",
+    "title": "Staff login"
+   }
+  ],
+  "message": "डैशबोर्ड वाला सेल्स चार्ट महीने के हिसाब से दिखना चाहिए।",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-06",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Website in Hindi and English"
+   },
+   {
+    "id": "R2",
+    "title": "5 pages"
+   }
+  ],
+  "message": "हो सके तो आगे चलकर मराठी भी डाल सकते हैं, अभी पक्का नहीं है।",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hindi-07",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Total budget Rs 40,000"
+   },
+   {
+    "id": "R2",
+    "title": "Hosting and domain included"
+   }
+  ],
+  "message": "हमारा बजट 30 हज़ार से ऊपर बिल्कुल नहीं जा सकता।",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-08",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Email notification to admin on new enquiry"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "इन्क्वायरी आने पर ईमेल की जगह WhatsApp पर सूचना भेजिए।",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-09",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Live chat on website"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue"
+   }
+  ],
+  "message": "अगर चैट से साइट धीमी होती है तो उसे निकाल देना।",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hindi-10",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Product catalogue with 100 products"
+   },
+   {
+    "id": "R2",
+    "title": "Category filter"
+   }
+  ],
+  "message": "शायद प्रोडक्ट 150 के आसपास हो जाएँ, गोदाम से लिस्ट आने पर बताऊँगा।",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hindi-11",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Contact form with name and message"
+   },
+   {
+    "id": "R2",
+    "title": "About page"
+   }
+  ],
+  "message": "हाँ, कॉन्टैक्ट फॉर्म में नाम और मैसेज बस, यही ठीक है।",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hindi-12",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Weekly sales report"
+   },
+   {
+    "id": "R2",
+    "title": "Admin dashboard"
+   }
+  ],
+  "message": "रिपोर्ट के बारे में थोड़ा सोचना पड़ेगा, हफ्ते वाली काम की लगती नहीं।",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tanglish-01",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Login with email and password"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue"
+   }
+  ],
+  "message": "login page la forgot password option um add pannunga bro",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-02",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Total budget Rs 35,000"
+   },
+   {
+    "id": "R2",
+    "title": "Delivery by 25 January 2027"
+   }
+  ],
+  "message": "Budget 35k illa, 42k varaikum okay, adhukku etha maari plan pannunga",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-03",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "WhatsApp chat button"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "contact form venam nga, whatsapp button mattum podhum",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-04",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Single admin user only"
+   },
+   {
+    "id": "R2",
+    "title": "Sales dashboard"
+   }
+  ],
+  "message": "Rendu branch manager-um avanga own login la dashboard paakanum",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-05",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Product search by name"
+   },
+   {
+    "id": "R2",
+    "title": "Category pages"
+   }
+  ],
+  "message": "search la spelling konjam thappa type pannalum product varanum, naama sonna name search dhaan",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-06",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online payment via Razorpay"
+   },
+   {
+    "id": "R2",
+    "title": "Order email"
+   }
+  ],
+  "message": "Razorpay ku badhila PhonePe gateway use pannalama nu yosikiren, sollren",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tanglish-07",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Delivery by 28 February 2027"
+   },
+   {
+    "id": "R2",
+    "title": "8 pages"
+   }
+  ],
+  "message": "next month 15th ku kandippa live aaganum sir, shop opening iruku",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-08",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Website in Tamil and English"
+   },
+   {
+    "id": "R2",
+    "title": "Gallery page"
+   }
+  ],
+  "message": "Gallery page ah thookidunga, photos ethum ready illa",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-09",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "5 pages only"
+   },
+   {
+    "id": "R2",
+    "title": "Total budget Rs 25,000"
+   }
+  ],
+  "message": "Services ku thani thani page venum, oru 6 services iruku, so total ah 10 page kita varum",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-10",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Order notification by SMS"
+   },
+   {
+    "id": "R2",
+    "title": "Admin dashboard"
+   }
+  ],
+  "message": "customer ku offer varumbodhu notification pona nalla irukum, budget paathutu mudivu pannalam",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tanglish-11",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Monthly PDF report"
+   },
+   {
+    "id": "R2",
+    "title": "Admin login"
+   }
+  ],
+  "message": "report nu sonnadhu sales report dhaan, stock report illa, ok va",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tanglish-12",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Hosting on shared server for 1 year"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "site slow aana vera hosting ku maathikalaam pola, paapom",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hinglish-01",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Login with mobile OTP"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue"
+   }
+  ],
+  "message": "bhai ek wishlist ka feature bhi daal do, customers save kar sake",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hinglish-02",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Total budget Rs 90,000"
+   },
+   {
+    "id": "R2",
+    "title": "Delivery by 30 January 2027"
+   }
+  ],
+  "message": "budget 90 se ghata ke 75 hazaar kar rahe hain, usi mein adjust karo",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hinglish-03",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Blog section"
+   },
+   {
+    "id": "R2",
+    "title": "5 static pages"
+   }
+  ],
+  "message": "blog wala section rehne do yaar, nikal do usko",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hinglish-04",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Prices hidden, enquiry only"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue"
+   }
+  ],
+  "message": "customer ko cart mein daal ke seedha price dekh ke pay karna hai",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hinglish-05",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Admin dashboard with order list"
+   },
+   {
+    "id": "R2",
+    "title": "Admin login"
+   }
+  ],
+  "message": "dashboard ke order list mein date wise filter rahega na? wahi list jo decide hui thi",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hinglish-06",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Contact form with email"
+   },
+   {
+    "id": "R2",
+    "title": "Google map"
+   }
+  ],
+  "message": "contact form ka data humare sales wale email pe jaana chahiye, sales@ wale pe",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hinglish-07",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Payment via UPI only"
+   },
+   {
+    "id": "R2",
+    "title": "Order tracking"
+   }
+  ],
+  "message": "UPI ke saath net banking bhi ho jaye toh accha rahega, dekh lo agar possible ho",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hinglish-08",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Delivery by 15 March 2027"
+   },
+   {
+    "id": "R2",
+    "title": "Product search"
+   }
+  ],
+  "message": "agar payment time pe ho gaya toh delivery 1 March tak chahiye humein",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hinglish-09",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "English only website"
+   },
+   {
+    "id": "R2",
+    "title": "10 pages"
+   }
+  ],
+  "message": "site English ki jagah poori Hindi mein kar do",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hinglish-10",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Maximum 3 pages"
+   },
+   {
+    "id": "R2",
+    "title": "Total budget Rs 15,000"
+   }
+  ],
+  "message": "about, services, gallery, pricing aur contact sab alag page pe chahiye, home toh hoga hi",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hinglish-11",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Push notifications for offers"
+   },
+   {
+    "id": "R2",
+    "title": "Customer login"
+   }
+  ],
+  "message": "notification wala abhi hold pe rakhte hain shayad, boss se puchna padega",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hinglish-12",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Daily sales report on email"
+   },
+   {
+    "id": "R2",
+    "title": "Admin dashboard"
+   }
+  ],
+  "message": "wo report ka kuch karna padega, thoda confusing hai",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ }
+]

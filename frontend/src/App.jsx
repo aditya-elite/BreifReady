@@ -23,6 +23,15 @@ import { Button } from "./components/ui.jsx";
 import { ResultTabs, TabView, RESULT_TABS } from "./components/ResultTabs.jsx";
 import { scrollToElement } from "./lib/scroll.js";
 import { draftFromResponse, isDirty, toFormatDraft } from "./lib/draft.js";
+import { ChangesPanel } from "./components/ChangesPanel.jsx";
+import { TestsPanel } from "./components/TestsPanel.jsx";
+import { LanguagesPanel } from "./components/LanguagesPanel.jsx";
+import { SavedProjects } from "./components/SavedProjects.jsx";
+import { appendix, createWorkspace, syncWorkspace } from "./lib/workspace.js";
+import { makeProject, saveProject } from "./lib/projects.js";
+import { approvedIntelligence, approvedView } from "./lib/effective.js";
+import { languageWarnings, needsLanguageCheck } from "./lib/languageCheck.js";
+import { interpretText } from "./api/workspace.js";
 import { formatBriefMarkdown, formatBriefText, formatQuestions } from "./lib/format.js";
 
 const TOAST_MS = 2200;
@@ -67,6 +76,11 @@ export default function App() {
   const [activeSpan, setActiveSpan] = useState(null);
   const [tab, setTab] = useState("requirements");
   const tabsTop = useRef(null);
+  // Register, changes and tests for the current project. Saved to this browser only on request.
+  const [workspace, setWorkspace] = useState(null);
+  const [savedAt, setSavedAt] = useState(null); // workspace.updatedAt at the last save
+  const [keepSaved, setKeepSaved] = useState(false);
+  const [visited, setVisited] = useState({});
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
@@ -88,6 +102,73 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(null), ok ? TOAST_MS : TOAST_MS * 2);
   }, []);
 
+  useEffect(() => {
+    if (result && reviewed) setWorkspace((ws) => (ws ? syncWorkspace(ws, result.response) : createWorkspace(result.response)));
+  }, [result, reviewed]);
+
+  // Non-English requests get an extra rules-only check for tentative wording.
+  const [readings, setReadings] = useState([]);
+  useEffect(() => {
+    setReadings([]);
+    if (!result || result.isSample || !needsLanguageCheck(result.text)) return undefined;
+    let current = true;
+    interpretText(result.text).then((s) => current && setReadings(s)).catch(() => {});
+    return () => { current = false; };
+  }, [result]);
+
+  // Once a project has been saved, keep the saved copy current.
+  useEffect(() => {
+    // Never store a result still awaiting review: reopening it would skip the review gate.
+    if (!keepSaved || !workspace || !result || !draft || !reviewed || loading) return;
+    if (saveProject(makeProject(result, workspace, draft, sourceHistory, { revisionLog, comparison }))) setSavedAt(workspace.updatedAt);
+    else showToast("Could not save in this browser. Export the project instead.", false);
+  }, [keepSaved, workspace, result, draft, sourceHistory, showToast, reviewed, loading, revisionLog, comparison]);
+
+  const startProject = () => {
+    setWorkspace(null);
+    setSavedAt(null);
+    setKeepSaved(false);
+    setVisited({});
+  };
+  const hasUnsavedWork = () => Boolean(workspace?.audit.some((a) => a.action !== "analysis_synced") || workspace?.statements.length) && savedAt !== workspace.updatedAt;
+
+  const openProject = (project) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setLoading(false);
+    setError(null);
+    resultRef.current = project.result;
+    setResult(project.result);
+    setText(project.result.text);
+    setWorkspace(project.workspace);
+    setDraft(project.draft || draftFromResponse(project.result.response));
+    setSourceHistory(project.sources || [{ label: "Original client request", text: project.result.text }]);
+    setPreviousAnalysis(null);
+    setComparison(project.comparison || null);
+    setReviewed(true);
+    setRevisionLog(Array.isArray(project.revisionLog) ? project.revisionLog : []);
+    setEditing(false);
+    setPinnedId(null);
+    setActiveSpan(null);
+    setTab("requirements");
+    setVisited({});
+    setKeepSaved(true);
+  };
+
+  const handleSave = () => {
+    if (!saveProject(makeProject(result, workspace, draft, sourceHistory, { revisionLog, comparison }))) return showToast("Could not save in this browser. Export the project instead.", false);
+    setKeepSaved(true);
+    setSavedAt(workspace.updatedAt);
+    return showToast("Project saved in this browser");
+  };
+
+  const exportProject = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(makeProject(result, workspace, draft, sourceHistory, { revisionLog, comparison }), null, 2)], { type: "application/json" }));
+    const link = Object.assign(document.createElement("a"), { href: url, download: "briefready-project.json" });
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const run = useCallback(async ({ text: payloadText, override = null, provenance = null, analysisMode = "provider" }) => {
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -103,6 +184,7 @@ export default function App() {
         signal: controller.signal,
       });
       if (controller.signal.aborted) return;
+      if (!resultRef.current) { setWorkspace(null); setSavedAt(null); setKeepSaved(false); setVisited({}); }
       setPreviousAnalysis(resultRef.current);
       const diff = compareAnalyses(resultRef.current?.response, response);
       setComparison(diff);
@@ -151,6 +233,7 @@ export default function App() {
     setLoading(false);
     setError(null);
     setText(SAMPLE_TEXT);
+    startProject();
     setTab("requirements");
     setAdvancedOpen(false);
     resultRef.current = { response: SAMPLE_RESPONSE, text: SAMPLE_TEXT, isSample: true };
@@ -183,6 +266,8 @@ export default function App() {
 
   const handleReset = () => {
     if (!confirmDiscard()) return;
+    if (hasUnsavedWork() && !window.confirm("Changes and tests for this project are not saved. Discard them?")) return;
+    startProject();
     abortRef.current?.abort();
     abortRef.current = null;
     setLoading(false);
@@ -210,19 +295,28 @@ export default function App() {
     setTimeout(() => scrollToElement(document.querySelector(`[data-requirement-id="${id}"]`), "center"), 50);
   };
 
+  // What people read, copy and print: the draft with approved changes applied.
+  const view = approvedView(draft, workspace);
+  const shown = editing ? draft : view.draft;
+  const exportIntelligence = result ? approvedIntelligence(result.response.intelligence, view.affected) : null;
+  const warnings = result ? languageWarnings(result.response.requirements, readings) : {};
+  const notes = {};
+  for (const source of [view.marks, warnings]) for (const [id, note] of Object.entries(source)) notes[id] = [...(notes[id] || []), note];
+
   const copyBrief = async (format) => {
     if (!result || !draft) return;
     if (!reviewed || loading) return showToast("Finish analysis and review candidate changes before exporting the brief.", false);
     const fn = format === "markdown" ? formatBriefMarkdown : formatBriefText;
-    const prepared = {...toFormatDraft(draft), analysisMode:result.isSample?"sample":result.response.analysis_mode||"provider", intelligence: result.response.intelligence || null, localOmissions: result.response.local_omissions ?? null, changeReview: comparison ? { acknowledged: reviewed, ...comparison } : null};
-    const out = format === "json" ? JSON.stringify({draft: prepared, projectType: result.response.project_type, sample: result.isSample, sources: sourceHistory, revisionHistory: revisionLog, traceability: traceRows(result.response), readiness: readinessReport(result.response,reviewed)}, null, 2) : fn(prepared, result.response.project_type);
+    const prepared = {...toFormatDraft(view.draft), analysisMode:result.isSample?"sample":result.response.analysis_mode||"provider", intelligence: exportIntelligence || null, localOmissions: result.response.local_omissions ?? null, changeReview: comparison ? { acknowledged: reviewed, ...comparison } : null};
+    const extra = appendix(workspace);
+    const out = format === "json" ? JSON.stringify({workspace, draft: prepared, projectType: result.response.project_type, sample: result.isSample, sources: sourceHistory, revisionHistory: revisionLog, traceability: traceRows(result.response), readiness: readinessReport(result.response,reviewed)}, null, 2) : fn(prepared, result.response.project_type) + (extra ? "\n" + extra : "");
     const ok = await copyText(out);
     showToast(ok ? "Copied!" : "Copy failed \u2014 select the text and copy it manually", ok);
   };
 
   const copyQuestions = async () => {
     if (!draft) return;
-    const out = formatQuestions(draft.questions.map((q) => ({ text: q.text, priority: q.priority })));
+    const out = formatQuestions(view.draft.questions.map((q) => ({ text: q.text, priority: q.priority })));
     if (!out) return showToast("No questions to copy", false);
     const ok = await copyText(out);
     return showToast(ok ? "Copied!" : "Copy failed \u2014 select the text and copy it manually", ok);
@@ -258,6 +352,7 @@ export default function App() {
 
   const selectTab = (id) => {
     setTab(id);
+    setVisited((v) => ({ ...v, [id]: true }));
     if (id === "advanced") setAdvancedOpen(true);
     // If the reader has scrolled past the tab bar, start the new tab from its top.
     if (tabsTop.current?.getBoundingClientRect().top < 0) scrollToElement(tabsTop.current);
@@ -271,7 +366,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {result && draft && reviewed && !loading && <pre className="hidden print:block whitespace-pre-wrap break-words text-sm">{formatBriefText({...toFormatDraft(draft),analysisMode:result.isSample?"sample":result.response.analysis_mode||"provider",intelligence:result.response.intelligence},result.response.project_type)}</pre>}
+      {result && draft && reviewed && !loading && <pre className="hidden print:block whitespace-pre-wrap break-words text-sm">{formatBriefText({...toFormatDraft(view.draft),analysisMode:result.isSample?"sample":result.response.analysis_mode||"provider",intelligence:exportIntelligence},result.response.project_type)}{appendix(workspace)}</pre>}
       <div className="flex flex-1 flex-col print:hidden">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -311,6 +406,7 @@ export default function App() {
               onCancel={handleCancel}
               loading={loading}
             />
+            {!loading && <div className="mt-5"><SavedProjects onOpen={openProject} /></div>}
           </div>
         ) : (
           <>
@@ -322,6 +418,8 @@ export default function App() {
               onReset={handleReset}
               onPrint={()=>{if(!reviewed || loading) return showToast("Finish review before printing.",false);window.print();}}
               toast={toast}
+              onSave={workspace && reviewed && !loading ? handleSave : null}
+              onExportProject={workspace && reviewed && !loading ? exportProject : null}
             />
             {loading && <div role="status" className="flex items-center justify-between gap-3 rounded-lg border bg-white p-3"><span>Reanalysing client sources…</span><button type="button" className="rounded border px-3 py-1.5" onClick={handleCancel}>Cancel analysis</button></div>}
             {result.response.analysis_mode==="local_rules"&&<div role="status" data-testid="local-rules-banner" className="rounded-xl border-2 border-indigo-300 bg-indigo-50 p-3 text-sm font-semibold">Local rules analysis — no AI provider or model used. Limited recognition; inspect the full source and unresolved items.</div>}
@@ -340,6 +438,17 @@ export default function App() {
                 <span>The new analysis needs your review before you can export it.</span>
                 <Button onClick={() => selectTab("advanced")}>Go to review</Button>
               </div>
+            )}
+            {view.applied > 0 && (
+              <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-950">
+                {view.applied} approved change(s) applied to the brief, questions, deliverables and exports.
+                {editing ? " Edit mode shows your original draft." : ""} The counts above describe the original analysis.
+              </p>
+            )}
+            {Object.keys(warnings).length > 0 && (
+              <p role="status" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+                Language check: {Object.keys(warnings).length} confirmed requirement(s) may rest on tentative wording. See the notes on the Requirements tab.
+              </p>
             )}
             <div ref={tabsTop} />
             <ResultTabs active={tab} onSelect={selectTab} />
@@ -369,13 +478,14 @@ export default function App() {
                   onProjectTypeChange={handleProjectType}
                   canReanalyse={!result.isSample && reviewed}
                   busy={loading}
+                  notes={notes}
                 />
               </div>
             </TabView>
 
             <TabView id="brief" active={tab}>
               <BriefEditor
-                draft={draft}
+                draft={shown}
                 onChange={setDraft}
                 editing={editing}
                 projectType={result.response.project_type}
@@ -384,22 +494,35 @@ export default function App() {
 
             <TabView id="questions" active={tab}>
               <QuestionList
-                questions={draft.questions}
+                questions={shown.questions}
                 onChange={(questions) => setDraft({ ...draft, questions })}
                 editing={editing}
                 onFocusRequirement={focusRequirement}
                 onCopy={copyQuestions}
               />
-              <MessageGenerator key={result.text} questions={draft.questions} onToast={showToast} />
+              <MessageGenerator key={result.text} questions={shown.questions} onToast={showToast} />
             </TabView>
 
             <TabView id="deliverables" active={tab}>
               <Checklist
-                deliverables={draft.deliverables}
-                onChange={(deliverables) => setDraft({ ...draft, deliverables })}
+                deliverables={shown.deliverables}
+                // Outside edit mode only ticks can change, so never write the filtered list back.
+                onChange={(next) => setDraft({ ...draft, deliverables: editing ? next : draft.deliverables.map((d) => ({ ...d, checked: next.find((x) => x.id === d.id)?.checked ?? d.checked })) })}
                 editing={editing}
                 onFocusRequirement={focusRequirement}
               />
+            </TabView>
+
+            {/* Mounted on first visit, then kept so typed text survives tab switches. */}
+            <TabView id="changes" active={tab}>
+              {visited.changes && workspace && <ChangesPanel key={workspace.id} workspace={workspace} response={result.response} onChange={setWorkspace} blocked={!reviewed || loading}
+                onCopy={async (value) => { const ok = await copyText(value); showToast(ok ? "Copied!" : "Copy failed \u2014 select the text and copy it manually", ok); }} />}
+            </TabView>
+            <TabView id="tests" active={tab}>
+              {visited.tests && workspace && <TestsPanel key={workspace.id} workspace={workspace} onChange={setWorkspace} blocked={!reviewed || loading} />}
+            </TabView>
+            <TabView id="languages" active={tab}>
+              {visited.languages && workspace && <LanguagesPanel key={workspace.id} workspace={workspace} sourceText={result.text} onChange={setWorkspace} />}
             </TabView>
 
             <TabView id="advanced" active={tab}>
@@ -412,7 +535,7 @@ export default function App() {
               </details>
             </TabView>
 
-            {nextTab && nextTab[0] !== "advanced" && (
+            {nextTab && ["brief", "questions", "deliverables", "changes", "tests"].includes(nextTab[0]) && (
               <div className="flex justify-end">
                 <Button variant="primary" onClick={() => selectTab(nextTab[0])}>
                   Next: {nextTab[1]} <span aria-hidden="true">&rarr;</span>
@@ -424,7 +547,7 @@ export default function App() {
       </main>
 
       <footer className="mx-auto w-full max-w-7xl border-t border-slate-200 px-4 py-6 text-xs text-slate-600 sm:px-6">
-        Revision history is kept in this browser session only. AI mode sends text to the configured provider; local rules mode does not. Always review before sharing.
+        Revision history stays in this browser session unless you save the project. AI mode sends text to the configured provider; local rules mode does not. Saved projects stay in this browser. Always review before sharing.
       </footer>
       </div>
     </div>

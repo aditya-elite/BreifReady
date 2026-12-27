@@ -86,7 +86,7 @@ function EvidenceQuote({ text, evidence, onEvidence }) {
   );
 }
 
-function RequirementCard({ requirement, text, focusedId, pinnedId, onHover, onPin, onEvidence }) {
+function RequirementCard({ notes, requirement, text, focusedId, pinnedId, onHover, onPin, onEvidence }) {
   const vstatus = VERIFICATION[requirement.verification_status];
   const group = GROUPS.find((g) => g.status === requirement.status);
   const focused = focusedId === requirement.id;
@@ -140,6 +140,8 @@ function RequirementCard({ requirement, text, focusedId, pinnedId, onHover, onPi
           ) : null}
         </div>
       </div>
+
+      {notes?.map((n) => <p key={n} className="mt-2 rounded bg-indigo-50 px-2 py-1 text-sm font-medium text-indigo-900">{n}</p>)}
 
       {requirement.reason ? (
         <p className="mt-1 text-sm text-slate-700" data-testid="requirement-reason">
@@ -198,6 +200,7 @@ export function RequirementGroups({
   onProjectTypeChange,
   canReanalyse,
   busy,
+  notes = {},
 }) {
   const selectId = "project-type-select";
   const [expanded,setExpanded] = React.useState(false);
@@ -282,6 +285,7 @@ export function RequirementGroups({
                   {visible.map((r) => (
                     <RequirementCard
                       key={r.id}
+                      notes={notes[r.id]}
                       requirement={r}
                       text={text}
                       focusedId={focusedId}

@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "eng-01",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online appointment booking form"
+   },
+   {
+    "id": "R2",
+    "title": "Doctor profile page"
+   }
+  ],
+  "message": "hey, quick one - can we also put up a page with our lab test prices? patients keep calling to ask",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "eng-02",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Homepage photo slider"
+   },
+   {
+    "id": "R2",
+    "title": "Class timetable page"
+   }
+  ],
+  "message": "scrap the slider thing on the front page, it's not worth it. one nice still photo is fine",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "eng-03",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online table reservation"
+   },
+   {
+    "id": "R2",
+    "title": "PDF menu download"
+   }
+  ],
+  "message": "We won't be needing the table booking anymore. We've gone walk-ins only since last week.",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "eng-04",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Admissions enquiry form"
+   },
+   {
+    "id": "R2",
+    "title": "News and events section"
+   }
+  ],
+  "message": "so parents will be paying the full fees through the site right? that's what i've been telling everyone",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "eng-05",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Membership plans shown with monthly prices"
+   },
+   {
+    "id": "R2",
+    "title": "Trainer profiles"
+   }
+  ],
+  "message": "Morning!! just to be clear on the plans, there are three: basic, plus and family. Same as we discussed, monthly rates.",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "eng-06",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Cash on delivery only at checkout"
+   },
+   {
+    "id": "R2",
+    "title": "Product catalogue with categories"
+   }
+  ],
+  "message": "customers can pay by card when they order, yeah? my flyer says card payments",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "eng-07",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Website in English only"
+   },
+   {
+    "id": "R2",
+    "title": "Contact page with map"
+   }
+  ],
+  "message": "been thinking... maybe we should have a Spanish version too? not sure if it's worth the money tbh",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "eng-08",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Gallery of past wedding shoots"
+   },
+   {
+    "id": "R2",
+    "title": "Enquiry form with event date field"
+   }
+  ],
+  "message": "the gallery might have to go, depends if my couples give permission. will let u know",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "eng-09",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Room booking with advance payment"
+   },
+   {
+    "id": "R2",
+    "title": "Guest reviews section"
+   }
+  ],
+  "message": "Guests don't pay anything until they arrive, so please make sure the booking page reflects that.",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "eng-10",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Blog for recipes"
+   },
+   {
+    "id": "R2",
+    "title": "Newsletter signup"
+   }
+  ],
+  "message": "could you do something about the signup? it feels a bit off",
+  "expected": {
+   "type": "modification",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "eng-11",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Pet grooming service list"
+   },
+   {
+    "id": "R2",
+    "title": "Phone and WhatsApp contact button"
+   }
+  ],
+  "message": "The WhatsApp button should go to the shop number ending 4471, not my personal one. Phone stays as is.",
+  "expected": {
+   "type": "clarification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "eng-12",
+  "language": "english",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Volunteer registration form"
+   },
+   {
+    "id": "R2",
+    "title": "Donation button linking to bank details"
+   }
+  ],
+  "message": "If the trustees approve it on Friday we'd like an events calendar as well, otherwise leave it",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tam-01",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online appointment booking form"
+   },
+   {
+    "id": "R2",
+    "title": "Clinic timings shown on homepage"
+   }
+  ],
+  "message": "சார், ஞாயிற்றுக்கிழமை கிளினிக் லீவு. டைமிங்ல அதையும் போட்டுடுங்க.",
+  "expected": {
+   "type": "clarification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tam-02",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Saree catalogue with prices"
+   },
+   {
+    "id": "R2",
+    "title": "WhatsApp enquiry button"
+   }
+  ],
+  "message": "புடவைக்கு விலை எதுவும் காட்ட வேண்டாம். விலை கேக்கறவங்க வாட்ஸ்அப்ல கேட்டுக்கட்டும்.",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tam-03",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "School bus route page"
+   },
+   {
+    "id": "R2",
+    "title": "Admission enquiry form"
+   }
+  ],
+  "message": "அப்பா அம்மாக்கள் ஃபீஸ் ஆன்லைன்ல கட்டற மாதிரி ஒரு வசதி வேணும்ங்க.",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tam-04",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Home delivery order form"
+   },
+   {
+    "id": "R2",
+    "title": "Menu page"
+   }
+  ],
+  "message": "டெலிவரி ஆர்டர் ஃபார்ம் எடுத்துடுங்க. இனிமே நாங்க டெலிவரி பண்ணப் போறதில்ல.",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tam-05",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Gym timings 6am to 9pm"
+   },
+   {
+    "id": "R2",
+    "title": "Fee structure page"
+   }
+  ],
+  "message": "நம்ம ஜிம் 24 மணி நேரமும் திறந்திருக்கும்னு தானே சைட்ல வரும்?",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tam-06",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Photo gallery of the marriage hall"
+   },
+   {
+    "id": "R2",
+    "title": "Availability calendar for hall booking"
+   }
+  ],
+  "message": "கேலண்டர் வேணுமா வேண்டாமானு இன்னும் யோசிச்சிட்டு இருக்கோம். அண்ணன் கிட்ட கேட்டு சொல்றேன்.",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tam-07",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Website in Tamil only"
+   },
+   {
+    "id": "R2",
+    "title": "Product list of organic items"
+   }
+  ],
+  "message": "இங்கிலீஷ்லயும் இருந்தா நல்லா இருக்குமோனு தோணுது... நீங்க என்ன நினைக்கிறீங்க?",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tam-08",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Doctor profile page"
+   },
+   {
+    "id": "R2",
+    "title": "Patient feedback form"
+   }
+  ],
+  "message": "டாக்டர் பக்கத்துல அவங்க படிப்பு MBBS, DGO னு போடணும், அனுபவம் 12 வருஷம்.",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tam-09",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online payment for orders"
+   },
+   {
+    "id": "R2",
+    "title": "Customer login"
+   }
+  ],
+  "message": "பணம் எல்லாம் நேர்ல தான் வாங்குவோம், சைட்ல எந்த பேமெண்ட்டும் இருக்கக் கூடாது.",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tam-10",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Course list for the tuition centre"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "ரிசல்ட் வந்ததுக்கு அப்புறம் தேவைப்பட்டா டாப்பர்ஸ் போட்டோ பக்கம் ஒண்ணு சேர்க்கலாம்.",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tam-11",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Bakery cake gallery"
+   },
+   {
+    "id": "R2",
+    "title": "Cake order form with pickup date"
+   }
+  ],
+  "message": "கேக் ஆர்டர் ஃபார்ம் கொஞ்சம் வேற மாதிரி இருக்கணும்ங்க.",
+  "expected": {
+   "type": "modification",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tam-12",
+  "language": "tamil",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Temple festival announcement page"
+   },
+   {
+    "id": "R2",
+    "title": "Donation information page"
+   }
+  ],
+  "message": "அப்புறம் அன்னதானம் பதிவு செய்ய தனியா ஒரு ஃபார்ம் வைங்க.",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hin-01",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online appointment booking"
+   },
+   {
+    "id": "R2",
+    "title": "Services list for the dental clinic"
+   }
+  ],
+  "message": "एक बात और, हमारे यहाँ के मरीज़ों की पहले और बाद वाली फ़ोटो का एक पेज भी बना दीजिए।",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hin-02",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Table reservation form"
+   },
+   {
+    "id": "R2",
+    "title": "Menu with prices"
+   }
+  ],
+  "message": "मेन्यू में से दाम हटा दीजिए, रेट रोज़ बदल रहे हैं। बस डिश के नाम रहने दें।",
+  "expected": {
+   "type": "modification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hin-03",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Parent login portal"
+   },
+   {
+    "id": "R2",
+    "title": "School notice board"
+   }
+  ],
+  "message": "पेरेंट लॉगिन रहने दीजिए, अभी उसकी ज़रूरत नहीं है, हटा दीजिए।",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hin-04",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Store pickup only"
+   },
+   {
+    "id": "R2",
+    "title": "Grocery product catalogue"
+   }
+  ],
+  "message": "ग्राहक को घर पर सामान कितने दिन में पहुँचेगा, वो साइट पर लिखा होगा न?",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hin-05",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Membership enquiry form"
+   },
+   {
+    "id": "R2",
+    "title": "Trainer profiles"
+   }
+  ],
+  "message": "ट्रेनर वाले पेज का पता नहीं... दो ट्रेनर छोड़ने वाले हैं, शायद हटाना पड़े।",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hin-06",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Contact page with map"
+   },
+   {
+    "id": "R2",
+    "title": "Photo gallery of the banquet hall"
+   }
+  ],
+  "message": "मैप में हमारा नया गेट वाला रास्ता ही दिखाइए, पता वही पुराना है।",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hin-07",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Appointment slots of 30 minutes"
+   },
+   {
+    "id": "R2",
+    "title": "SMS confirmation to patients"
+   }
+  ],
+  "message": "हमारा हर अपॉइंटमेंट पंद्रह मिनट का होता है, उसी हिसाब से स्लॉट दिखने चाहिए।",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hin-08",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Admission form download"
+   },
+   {
+    "id": "R2",
+    "title": "Faculty page"
+   }
+  ],
+  "message": "सोच रहे हैं कि फ़ॉर्म डाउनलोड की जगह सीधे ऑनलाइन भरवाएँ, पर प्रिंसिपल से पूछना बाकी है।",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hin-09",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Jewellery catalogue"
+   },
+   {
+    "id": "R2",
+    "title": "Store address and timings"
+   }
+  ],
+  "message": "क्या साइट पर आज का सोने का भाव भी दिखा सकते हैं? अगर ज़्यादा खर्चा न हो तो।",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hin-10",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Room listing for the guest house"
+   },
+   {
+    "id": "R2",
+    "title": "Enquiry form"
+   }
+  ],
+  "message": "कमरे कुल आठ हैं, चार AC और चार बिना AC वाले। लिस्ट में ऐसे ही रखिए।",
+  "expected": {
+   "type": "clarification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hin-11",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Course fee table"
+   },
+   {
+    "id": "R2",
+    "title": "Student testimonials"
+   }
+  ],
+  "message": "भैया फीस वाला हिस्सा थोड़ा ठीक कर दीजिए, कुछ जम नहीं रहा।",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hin-12",
+  "language": "hindi",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online sweet ordering"
+   },
+   {
+    "id": "R2",
+    "title": "Festival offers banner"
+   }
+  ],
+  "message": "त्योहार के ऑफ़र वाला बैनर निकाल दीजिए, इस साल कोई ऑफ़र नहीं देंगे।",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tang-01",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Salon service price list"
+   },
+   {
+    "id": "R2",
+    "title": "Online slot booking"
+   }
+  ],
+  "message": "bro bridal package ku thani page onnu add pannunga, photos naan anupren",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tang-02",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Homepage with blue theme"
+   },
+   {
+    "id": "R2",
+    "title": "Contact form"
+   }
+  ],
+  "message": "anna blue venam, green ku maathidunga. namma board um green dhaan",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tang-03",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Customer reviews section"
+   },
+   {
+    "id": "R2",
+    "title": "Workshop service list for bike repair"
+   }
+  ],
+  "message": "reviews section thookidunga sir, fake comments varum nu bayama iruku. confirm ah venam",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tang-04",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Appointment booking form"
+   },
+   {
+    "id": "R2",
+    "title": "Clinic closed on Sundays shown on site"
+   }
+  ],
+  "message": "sunday booking um varum la? patients sunday dhaan free ah irupanga",
+  "expected": {
+   "type": "contradiction",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tang-05",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Menu page"
+   },
+   {
+    "id": "R2",
+    "title": "Table reservation"
+   }
+  ],
+  "message": "table booking la advance 200 rs vaangalama nu yosikaren... partner kitta pesitu solren",
+  "expected": {
+   "type": "modification",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tang-06",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Fee details page"
+   },
+   {
+    "id": "R2",
+    "title": "Admission enquiry form"
+   }
+  ],
+  "message": "enquiry form la parent phone number kandippa irukanum, mandatory field ah vainga",
+  "expected": {
+   "type": "clarification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tang-07",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Cash on delivery checkout"
+   },
+   {
+    "id": "R2",
+    "title": "Product photo gallery"
+   }
+  ],
+  "message": "COD lam kidayathu, full payment online la vandha dhaan order edupom",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tang-08",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Gym photo gallery"
+   },
+   {
+    "id": "R2",
+    "title": "BMI calculator"
+   }
+  ],
+  "message": "andha BMI calculator venuma nu doubt ah iruku, yaarum use panna maatanga pola. enna pannalam?",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tang-09",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Travel package listing"
+   },
+   {
+    "id": "R2",
+    "title": "Enquiry form"
+   }
+  ],
+  "message": "next month visa service start aana adhukum oru page venum, innum sure illa",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tang-10",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Doctor profile"
+   },
+   {
+    "id": "R2",
+    "title": "Clinic location map"
+   }
+  ],
+  "message": "map la bus stand pakkathula irukura main branch mattum kaatunga, adhaan namma sonnadhu",
+  "expected": {
+   "type": "clarification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "tang-11",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Online order for flower bouquets"
+   },
+   {
+    "id": "R2",
+    "title": "Delivery area list"
+   }
+  ],
+  "message": "delivery area list konjam periya level la pannanum pola iruku, paakalam",
+  "expected": {
+   "type": "modification",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "tang-12",
+  "language": "tanglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Tuition batch timings"
+   },
+   {
+    "id": "R2",
+    "title": "Student registration form"
+   }
+  ],
+  "message": "apram oru online test portal um serthudunga, weekly test vaikanum",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-01",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Restaurant menu page"
+   },
+   {
+    "id": "R2",
+    "title": "Online table booking"
+   }
+  ],
+  "message": "bhai ek catering enquiry ka page bhi daal do, party orders bahut aa rahe hain",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-02",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Doctor appointment form"
+   },
+   {
+    "id": "R2",
+    "title": "Patient testimonials"
+   }
+  ],
+  "message": "testimonials wala section hata do yaar, patients ne permission nahi di",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-03",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "School website in English"
+   },
+   {
+    "id": "R2",
+    "title": "Photo gallery of annual day"
+   }
+  ],
+  "message": "sir website Hindi mein bhi chahiye, dono language ka toggle laga dijiye",
+  "expected": {
+   "type": "modification",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-04",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Gym membership plans with prices"
+   },
+   {
+    "id": "R2",
+    "title": "Class schedule"
+   }
+  ],
+  "message": "yoga class Tuesday Thursday ko 7 baje wali hi hai, schedule mein wahi rakhna",
+  "expected": {
+   "type": "clarification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-05",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Product catalogue without online payment"
+   },
+   {
+    "id": "R2",
+    "title": "WhatsApp order button"
+   }
+  ],
+  "message": "payment gateway ka paisa customer ke account se seedha mere bank mein aayega na?",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hing-06",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Hotel room booking with online payment"
+   },
+   {
+    "id": "R2",
+    "title": "Airport pickup request form"
+   }
+  ],
+  "message": "airport pickup ka option rakhein ya nahi, driver ka confirm nahi hai abhi",
+  "expected": {
+   "type": "removal",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hing-07",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Single branch contact page"
+   },
+   {
+    "id": "R2",
+    "title": "Services list"
+   }
+  ],
+  "message": "hamara ek hi branch nahi hai, teeno branch ke address dikhne chahiye jaise hamesha bola tha",
+  "expected": {
+   "type": "contradiction",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-08",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Boutique collection gallery"
+   },
+   {
+    "id": "R2",
+    "title": "Enquiry form"
+   }
+  ],
+  "message": "agar budget mein aaye toh virtual try-on jaisa kuch kar sakte ho kya?",
+  "expected": {
+   "type": "addition",
+   "target": null,
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hing-09",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Coaching course list"
+   },
+   {
+    "id": "R2",
+    "title": "Demo class signup form"
+   }
+  ],
+  "message": "demo form mein shayad OTP verification lagana pade... dekhte hain, abhi pakka nahi",
+  "expected": {
+   "type": "modification",
+   "target": "R2",
+   "uncertain": true
+  }
+ },
+ {
+  "id": "hing-10",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Car wash packages page"
+   },
+   {
+    "id": "R2",
+    "title": "Booking form"
+   }
+  ],
+  "message": "booking form mein gaadi number bhi lena hai, woh toh form ka hi part hai na, bas confirm kar raha hu",
+  "expected": {
+   "type": "clarification",
+   "target": "R2",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-11",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Pharmacy prescription upload"
+   },
+   {
+    "id": "R2",
+    "title": "Store timings display"
+   }
+  ],
+  "message": "prescription upload wala feature cancel karo, legal jhanjhat nahi chahiye",
+  "expected": {
+   "type": "removal",
+   "target": "R1",
+   "uncertain": false
+  }
+ },
+ {
+  "id": "hing-12",
+  "language": "hinglish",
+  "baseline": [
+   {
+    "id": "R1",
+    "title": "Event photography portfolio"
+   },
+   {
+    "id": "R2",
+    "title": "Package price list"
+   }
+  ],
+  "message": "price list ko thoda alag tarike se dikhana hai, kaise ye aap socho ya main bataunga",
+  "expected": {
+   "type": "modification",
+   "target": "R2",
+   "uncertain": true
+  }
+ }
+]

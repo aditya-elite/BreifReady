@@ -1,0 +1,150 @@
+"""Compare a new client message with the current requirement register and PROPOSE changes.
+
+Nothing here changes a requirement: the caller shows each proposal to a person, who decides.
+"""
+from __future__ import annotations
+
+import re
+
+from app.services.language import CONCEPTS, concepts_in, interpret, read_values, _REMOVE
+
+_STOP = set("a an the and or to of for with in on is are be we i you it this that need needs want required please add change make website site app project new also".split())
+
+
+# A requirement that limits scope ("English only", "no login", "maximum 3 pages").
+_LIMIT = re.compile(r"\b(?:only|no|single|maximum|max|at most|not more than|hidden|without)\b", re.I)
+_NO_TOPIC = "Could not tell which feature or topic this refers to."
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in _STOP}
+
+
+def _profile(item) -> dict:
+    title_concepts = concepts_in(item.title)
+    text = " ".join([item.title, *item.quotes])
+    return {
+        "item": item,
+        "concepts": set(title_concepts or concepts_in(text)),
+        "words": _words(item.title),
+        "values": read_values(" ".join(item.quotes) or item.title),
+        "excluded": bool(_REMOVE.search(text)),
+        "limit": bool(_LIMIT.search(item.title)),
+    }
+
+
+def _targets(clause: dict, profiles: list[dict]) -> list[dict]:
+    """Best-matching register items: shared topic first, then shared title words."""
+    words = _words(clause["original"])
+    scored = []
+    for p in profiles:
+        score = 3 * len(p["concepts"] & set(clause["concepts"])) + len(p["words"] & words)
+        if score:
+            scored.append((score, p))
+    if not scored:
+        return []
+    best = max(s for s, _ in scored)
+    return [p for s, p in scored if s == best]
+
+
+def _value_change(new: list[dict], old: list[dict]) -> str | None:
+    """'same', 'different', or None when there is nothing comparable."""
+    group = lambda v: "when" if v["kind"] in ("date", "relative_date", "duration") else v["kind"]
+    verdict = None
+    for v in new:
+        previous = [o for o in old if group(o) == group(v)]
+        if not previous:
+            continue
+        if any(o["value"] == v["value"] for o in previous):
+            verdict = verdict or "same"
+        else:
+            return "different"
+    return verdict
+
+
+def _classify(clause: dict, target: dict | None) -> tuple[str, str]:
+    intent = clause["intent"]
+    if target is None:
+        if intent == "add":
+            return "addition", "Adds something that is not in the current requirements."
+        if intent == "remove":
+            return "removal", "Asks to remove something, but it does not match a current requirement."
+        if intent == "modify":
+            return "modification", "Asks for a change, but it does not match a current requirement."
+        if clause["concepts"]:
+            return "addition", "Mentions a topic that is not in the current requirements."
+        return "unclassified", "No recognised topic or change wording."
+    item = target["item"]
+    change = _value_change(clause["values"], target["values"])
+    title = item.title
+    if intent == "remove":
+        return "removal", f"Removal wording refers to “{title}”."
+    if target["excluded"] and intent != "confirm":
+        return "contradiction", f"“{title}” was excluded earlier, but this message asks about it again."
+    if target["limit"] and intent not in ("confirm", "modify") and change != "same":
+        return "contradiction", f"“{title}” sets a limit that this message appears to go beyond."
+    if change == "different":
+        if intent == "modify":
+            return "modification", f"Change wording and a different value for “{title}”."
+        return "contradiction", f"A different value is given for “{title}” without saying it replaces the earlier one."
+    if intent == "modify":
+        return "modification", f"Change wording refers to “{title}”."
+    if change == "same":
+        return "clarification", f"Repeats the value already recorded for “{title}”."
+    if item.status != "CONFIRMED":
+        return "clarification", f"Adds information to the open item “{title}”."
+    if intent == "add":
+        return "addition", f"Adds to the existing requirement “{title}”."
+    return "clarification", f"Gives more detail about “{title}” without changing it."
+
+
+def reconcile(baseline: list, message: str) -> list[dict]:
+    profiles = [_profile(item) for item in baseline]
+    proposals = []
+    for clause in interpret(message):
+        matches = _targets(clause, profiles)
+        # A new topic mentioned alongside "also/add" is an addition, even if other words overlap.
+        known = set().union(*(p["concepts"] for p in profiles)) if profiles else set()
+        fresh = [c for c in clause["concepts"] if c not in known and c not in ("languages",)]
+        if clause["intent"] == "add" and fresh:
+            matches = []
+        target = matches[0] if matches else None
+        kind, reason = _classify(clause, target)
+        ambiguities = list(clause["ambiguities"])
+        # A unique match on the requirement's own words settles the topic.
+        if len(matches) == 1:
+            ambiguities = [a for a in ambiguities if a != _NO_TOPIC]
+        # "Yes, as agreed, right?" restates a record rather than asking for something new.
+        if kind == "clarification" and clause["intent"] == "confirm":
+            ambiguities = [a for a in ambiguities if not a.startswith("Phrased as a question")]
+        if len(matches) > 1:
+            ambiguities.append("Could refer to more than one requirement: " + "; ".join(p["item"].title for p in matches[:3]) + ".")
+        if target is None and kind in ("removal", "modification"):
+            ambiguities.append("No matching requirement was found; choose the one intended.")
+        proposals.append({
+            "type": kind,
+            "target_key": target["item"].key if target else None,
+            "previous": target["item"].title if target else None,
+            "previous_evidence": list(target["item"].quotes) if target else [],
+            "instruction": clause["original"],
+            "start": clause["start"], "end": clause["end"],
+            "language": clause["language"],
+            "normalized": clause["normalized"],
+            "values": clause["values"],
+            "reason": reason,
+            "confidence": "uncertain" if ambiguities or kind == "unclassified" else "clear",
+            "ambiguities": ambiguities,
+            "topics": [CONCEPTS[c][0] for c in clause["concepts"]],
+            "source": "rules",
+        })
+    # Opposite instructions about the same item inside one message are a conflict, not a choice.
+    for a in proposals:
+        for b in proposals:
+            if a is not b and a["target_key"] and a["target_key"] == b["target_key"] and a["type"] == "removal" and b["type"] != "removal":
+                for p in (a, b):
+                    p["type"] = "contradiction"
+                    p["confidence"] = "uncertain"
+                    note = "This message both removes and keeps the same requirement."
+                    if note not in p["ambiguities"]:
+                        p["ambiguities"].append(note)
+    return proposals
