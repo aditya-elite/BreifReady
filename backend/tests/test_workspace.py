@@ -1,4 +1,8 @@
 """Change reconciliation, multilingual reading and test generation."""
+import unicodedata
+
+import unicodedata
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -156,3 +160,57 @@ def test_a_missing_checklist_item_does_not_compete_with_a_stated_one():
     ]
     proposal = reconcile(base, "Budget 50,000 ah change pannunga")[0]
     assert (proposal["target_key"], proposal["confidence"]) == ("R1", "clear")
+
+
+# --- choices and values that cannot both be true -----------------------------
+
+_STACK = [
+    RegisterItem(key="R1", title="Build the site in React", status="CONFIRMED", quotes=["Build the site in React"]),
+    RegisterItem(key="R2", title="Budget is INR 60,000", status="CONFIRMED", quotes=["Budget is INR 60,000"]),
+]
+
+
+@pytest.mark.parametrize("message,flagged", [
+    ("Please build it in Angular.", True),
+    ("Change from React to Angular.", False),
+    ("We want it in React.", False),
+    ("Make it Android only. Also make it iOS only.", True),
+    ("Change the budget to 50,000. Change the budget to 70,000.", True),
+    ("Change the budget to 50,000.", False),
+])
+def test_exclusive_choices_and_values(message, flagged):
+    assert any(p["type"] == "contradiction" for p in reconcile(_STACK, message)) is flagged
+
+
+# --- amounts, ranges, counts and look-alike spellings ------------------------
+
+
+@pytest.mark.parametrize("text,kind,value", [
+    ("Budget 50,000", "money", "50000"),
+    ("budget 1.5 lakh", "money", "150000"),
+    ("budget two lakh", "money", "200000"),
+    ("பட்ஜெட் ஒரு லட்சம்", "money", "100000"),
+    ("budget 40-50k", "money_range", "40000-50000"),
+    ("बजट 40 से 50 हजार", "money_range", "40000-50000"),
+    ("we have two admins", "count_admins", "2"),
+    ("about 200 products", "count_products", "200"),
+])
+def test_values(text, kind, value):
+    assert (kind, value) in [(v["kind"], v["value"]) for v in read_values(text)]
+
+
+@pytest.mark.parametrize("text", ["Call me on 9876543210", "Version 2.5 of the site", "open 10-6 daily"])
+def test_numbers_that_are_not_amounts(text):
+    assert not [v for v in read_values(text) if v["kind"].startswith("money")]
+
+
+def test_a_different_count_is_a_conflict_unless_it_is_a_change():
+    base = [RegisterItem(key="R1", title="One admin login", status="CONFIRMED", quotes=["only 1 admin"])]
+    assert reconcile(base, "We have 5 admins who will log in")[0]["type"] == "contradiction"
+    assert reconcile(base, "Change it to 5 admins")[0]["type"] == "modification"
+
+
+def test_decomposed_unicode_is_read_and_quoted_unchanged():
+    message = unicodedata.normalize("NFD", "பேமெண்ட் வேண்டாம்")
+    proposal = reconcile([RegisterItem(key="R1", title="Online payment", status="CONFIRMED", quotes=["online payment"])], message)[0]
+    assert proposal["type"] == "removal" and proposal["instruction"] == message

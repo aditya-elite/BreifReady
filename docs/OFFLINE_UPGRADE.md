@@ -1,4 +1,4 @@
-> Historical snapshot. See [current QA and demo](ROUND2_QA.md). Scripted results cover deterministic processing only. The 200 and 40 templated cases are regression checks and cannot establish real-model accuracy.
+> Historical snapshot. See [product documentation](PRODUCT_DOCUMENTATION.md) for current results. Scripted results cover deterministic processing only. The 200 and 40 templated cases are regression checks and cannot establish real-model accuracy.
 
 # BriefReady: Offline Intelligence Upgrade
 
@@ -38,4 +38,4 @@ Raw artifacts: `backend/eval/offline_upgrade/`, `docs/offline-backend-tests.txt`
 - The local rules recognizer is deliberately bounded and conservative; it can omit implicit or unsupported clauses, and is not an equivalent replacement for an LLM. Unprocessed clauses are signalled; users should review the entire source.
 - No live LLM, NLI model, load-testing claim, real-user study or deployment verification. No API credits used.
 - This environment lacked offline npm native dependencies and Chromium. The previous Vite/Vitest and real-browser failures remain unresolved; the Babel/Tailwind diagnostic and jsdom/ASGI workflow are not substitutes for a production build or browser test. Run npm ci, npm run build, npm test and real-browser workflow checks on a normal development machine.
-- Some historical docs describe earlier versions; this report and current source take precedence. Nothing here establishes a guaranteed competition score.
+- Some historical docs describe earlier versions; this report and current source take precedence.

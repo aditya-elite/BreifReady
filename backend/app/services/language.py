@@ -6,6 +6,7 @@ result carries exact UTF-16 offsets into it, and every result needs human confir
 from __future__ import annotations
 
 import re
+import unicodedata
 from decimal import Decimal
 
 from app.services.verifier import to_utf16
@@ -85,8 +86,8 @@ CONCEPTS: dict[str, tuple[str, re.Pattern[str]]] = {
 
 _REMOVE = _rx(
     _w(r"remove|drop|no need|not needed|not required|don'?t need|do not need|don'?t want|cancel|exclude|skip|no longer|scrap|take out|leave out|without|nikal ?do|nikaal ?do|thook\w*"),
-    _w(r"venam|venda|vendam|vendaam|thevai ?illa\w*|thevaiyilla|eduthudunga|eduthidunga"),
-    _w(r"nahi chahiye|nahin chahiye|nahi chaiye|hata(?:o| do| dijiye| dena| dein| de)?|mat (?:rakho|rakhna|banao|karo|karna|dalo)|za?rurat nahi|jarurat nahi|rehne do|chh?od (?:do|dijiye)"),
+    _w(r"venam|venaam|venda|vendam|vendaam|thevai ?illa\w*|thevaiyilla|eduthudunga|eduthidunga"),
+    _w(r"nahii? chahiye|nahin chahiye|nahi chaiye|hata(?:o| do| dijiye| dena| dein| de)?|mat (?:rakho|rakhna|banao|karo|karna|dalo)|za?rurat nahi|jarurat nahi|rehne do|chh?od (?:do|dijiye)"),
     "வேண்டாம்|வேண்டா(?!வ)|தேவையில்லை|தேவை இல்லை|நீக்க|நீக்கு|எடுத்துவிடு|எடுத்துடுங்க|ரத்து|தூக்கி",
     "नहीं चाहिए|हटा|ज़रूरत नहीं|जरूरत नहीं|मत (?:रख|बना|कर|डाल)|रद्द|रहने द|छोड़ द|निकाल",
 )
@@ -167,6 +168,25 @@ _RELATIVE = _rx(
     "நாளை|அடுத்த வாரம்|அடுத்த மாதம்|சீக்கிரம்|விரைவில்|பொங்கல்|தீபாவளி",
     "अगले हफ्ते|अगले महीने|जल्दी|जल्द|कल |दिवाली",
 )
+# Counts of named things: "5 admins", "200 products". Compared only with a count of the same thing.
+_COUNTED = {
+    "admins": r"admins?|அட்மின்\w*|एडमिन", "users": r"users?|members?|customers?|பயனர்\w*|यूज़र\w*|यूजर\w*",
+    "products": r"products?|items?|பொருட்கள்\w*|प्रोडक्ट\w*", "branches": r"branch(?:es)?|கிளை\w*|शाखा\w*",
+    "languages": r"languages?|மொழி\w*|भाषा\w*", "photos": r"photos?|images?|pictures?|புகைப்பட\w*|फोटो\w*",
+}
+_WORD_NUMBERS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "oru": 1, "rendu": 2, "moonu": 3, "naalu": 4, "anju": 5, "ek": 1, "teen": 3, "paanch": 5,
+    "ஒரு": 1, "ரெண்டு": 2, "மூணு": 3, "நாலு": 4, "அஞ்சு": 5, "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5,
+}
+_COUNT = re.compile(
+    rf"(?P<n>{_NUMBER}|(?<!\w)(?:{'|'.join(_WORD_NUMBERS)}))\s+(?:" + "|".join(f"(?P<{k}>{v})" for k, v in _COUNTED.items()) + r")(?![A-Za-z])",
+    re.I,
+)
+_WORD_AMOUNT = re.compile(rf"(?<!\w)(?P<w>{'|'.join(_WORD_NUMBERS)})\s+(?P<m>lakhs?|lac|crores?|thousand|லட்சம்|latcham|लाख|करोड़|கோடி)(?![A-Za-z])", re.I)
+_RANGE = re.compile(rf"(?P<a>{_NUMBER})\s*(?P<am>{_MAG})?\s*(?:-|–|to|se|से|முதல்)\s*(?:₹|rs\.?\s*|inr\s*)?(?P<b>{_NUMBER})\s*(?P<bm>{_MAG})?(?![A-Za-z])", re.I)
+_BUDGET_WORD = re.compile(r"budget|cost|price|amount|பட்ஜெட்|बजट", re.I)
+_BARE = re.compile(r"(?<![\w/.-])\d[\d,]{3,}(?![\w/-]|\.\d)")
 _PAGE_COUNT = re.compile(rf"(?P<n>{_NUMBER})\s*[-]?\s*(?:pages?|pakkam|பக்கம்|பக்கங்\w*|பேஜ்|पेज|पन्ने)", re.I)
 
 
@@ -189,15 +209,32 @@ def read_values(text: str) -> list[dict]:
         taken.append(m.span())
         found.append({"kind": kind, "raw": m.group().strip(), "value": value})
 
+    budget = bool(_BUDGET_WORD.search(text))
+    for m in _RANGE.finditer(text):
+        ends = []
+        for number, magnitude in ((m.group("a"), m.group("am") or m.group("bm")), (m.group("b"), m.group("bm"))):
+            ends.append(_amount(f"{number} {magnitude or ''}"))
+        # Only call it a money range when the message says it is money.
+        if (m.group("bm") or budget) and Decimal(ends[0]) < Decimal(ends[1]):
+            add("money_range", m, f"{ends[0]}-{ends[1]}")
+    for m in _WORD_AMOUNT.finditer(text):
+        add("money", m, format((Decimal(_WORD_NUMBERS[m.group("w").lower()]) * _MAGNITUDE[m.group("m").lower()]).normalize(), "f"))
     for m in _DATE.finditer(text):
         add("date", m, re.sub(r"\s+", " ", m.group().strip().lower()))
     for m in _MONEY.finditer(text):
         add("money", m, _amount(m.group()))
+    for m in _COUNT.finditer(text):
+        noun = next(k for k in _COUNTED if m.group(k))
+        number = m.group("n").lower()
+        add(f"count_{noun}", m, str(_WORD_NUMBERS.get(number, number.replace(",", ""))))
     for m in _PAGE_COUNT.finditer(text):
         add("pages", m, m.group("n").replace(",", ""))
     for m in _DURATION.finditer(text):
         unit = "day" if m.group("day") else "week" if m.group("week") else "month"
         add("duration", m, f"{m.group('n')} {unit}")
+    if budget and not any(v["kind"].startswith("money") for v in found):
+        for m in _BARE.finditer(text):
+            add("money", m, m.group().replace(",", ""))
     for m in _RELATIVE.finditer(text):
         add("relative_date", m, m.group().strip().lower())
     return found
@@ -295,28 +332,30 @@ def read_clause(text: str, start: int, end: int, question: bool = False) -> dict
     """Interpret one clause. `original` is the exact slice of the submitted text."""
     original = text[start:end]
     language = detect_language(original)
-    concepts = concepts_in(original)
-    values = read_values(original)
+    # Matching uses a normalised copy; the quoted evidence is always the untouched original.
+    probe = unicodedata.normalize("NFC", original).replace("\u200c", "").replace("\u200d", "").replace("\u200b", "")
+    concepts = concepts_in(probe)
+    values = read_values(probe)
     for value in values:
-        implied = {"money": "budget", "duration": "deadline", "date": "deadline", "relative_date": "deadline", "pages": "pages"}[value["kind"]]
-        if implied not in concepts:
+        implied = {"money": "budget", "money_range": "budget", "duration": "deadline", "date": "deadline", "relative_date": "deadline", "pages": "pages"}.get(value["kind"])
+        if implied and implied not in concepts:
             concepts.append(implied)
-    cues = {name: rx.search(original) for name, rx in (("remove", _REMOVE), ("modify", _MODIFY), ("add", _ADD), ("confirm", _CONFIRM), ("hedge", _HEDGE), ("condition", _CONDITION))}
+    cues = {name: rx.search(probe) for name, rx in (("remove", _REMOVE), ("modify", _MODIFY), ("add", _ADD), ("confirm", _CONFIRM), ("hedge", _HEDGE), ("condition", _CONDITION))}
     intent = next((n for n in ("remove", "modify", "add", "confirm") if cues[n]), "statement")
-    if _REPLACE.search(original):
+    if _REPLACE.search(probe):
         intent = "modify"
     # A bare "payment nahi" / "पेमेंट नहीं" at the end of a clause is a refusal.
-    if intent in ("statement", "confirm") and concepts and re.search(r"(?:\bnahi|\bnahin|नहीं)\s*$", original, re.I):
+    if intent in ("statement", "confirm") and concepts and re.search(r"(?:\bnahii?|\bnahin|नहीं)\s*$", probe, re.I):
         intent = "remove"
     scope_note = None
     if intent != "remove":
-        if _OPTIONAL.search(original):
+        if _OPTIONAL.search(probe):
             intent, scope_note = "modify", "Make optional"
-        elif _ONLY.search(original):
+        elif _ONLY.search(probe):
             intent, scope_note = "modify", "Limit to"
-        elif intent != "add" and _POSTPONE.search(original) and not values:
+        elif intent != "add" and _POSTPONE.search(probe) and not values:
             intent, scope_note = "modify", "Postpone"
-    suspicious = bool(_SUSPICIOUS.search(original))
+    suspicious = bool(_SUSPICIOUS.search(probe))
     ambiguities = []
     if cues["hedge"]:
         ambiguities.append(f"Tentative wording: “{cues['hedge'].group().strip()}”.")

@@ -3,8 +3,33 @@
  * The original analysis is the baseline and is never modified. Pending and rejected proposals
  * do not affect anything here.
  */
+import { clarificationQuestion } from "./workspace.js";
+
+// Topics used only to decide whether an open gap still has a reason to exist.
+const TOPICS = [/payment|\bpay\b|gateway|refund|पेमेंट|भुगतान|பேமெண்ட்|பணம்/i, /log[\s-]?in|sign[\s-]?in|authentication|लॉगिन|உள்நுழை|லாகின்/i, /\badmin|dashboard|एडमिन|அட்மின்/i];
+const CASH_ONLY = /cash[\s-]*on[\s-]*delivery|\bcod\b|कैश ऑन डिलीवरी|கேஷ் ஆன் டெலிவரி/i;
+
+/** Open gaps about something that has since been removed, or a gateway once payment is cash on delivery only. */
+function retiredGaps(ws) {
+  const retired = new Set();
+  const stated = ws.requirements.filter((r) => !r.removed && r.status !== "MISSING");
+  for (const gap of ws.requirements.filter((r) => !r.removed && r.status === "MISSING")) {
+    for (const topic of TOPICS.filter((t) => t.test(gap.title))) {
+      const dropped = ws.requirements.some((r) => r.removed && topic.test(r.title));
+      if (dropped && !stated.some((r) => topic.test(r.title))) retired.add(gap.key);
+    }
+    if (/gateway/i.test(gap.title)) {
+      const payment = stated.filter((r) => TOPICS[0].test(r.title));
+      const latest = (r) => r.quotes.join(" ");
+      if (payment.length && payment.every((r) => r.changed && CASH_ONLY.test(latest(r)) && !/online|upi|card|net ?banking/i.test(latest(r)))) retired.add(gap.key);
+    }
+  }
+  return retired;
+}
+
 export function currentScope(ws, response) {
-  const active = ws.requirements.filter((r) => !r.removed);
+  const retired = retiredGaps(ws);
+  const active = ws.requirements.filter((r) => !r.removed && !retired.has(r.key));
   const byRid = new Map(ws.requirements.filter((r) => r.rid).map((r) => [r.rid, r]));
   const edges = (response.intelligence?.edges || []).filter((e) => e.relation === "depends_on");
   const rows = active.map((r) => {
@@ -40,5 +65,31 @@ export function currentScope(ws, response) {
   if (counts.staleTests) reasons.push(`${counts.staleTests} test(s) outdated by a change.`);
   if (rows.some((r) => r.lostPrerequisite)) reasons.push("Something depends on a removed requirement.");
   const readiness = !counts.confirmed ? "Nothing confirmed yet" : reasons.length ? "Needs review before agreeing" : "Ready for human review; not client approval";
-  return { rows, counts, readiness, reasons };
+  // Questions from the analysis survive only while something they ask about is still open and unchanged.
+  const rids = new Set(active.filter((r) => r.rid && !r.changed).map((r) => r.rid));
+  const questions = [
+    ...response.questions.filter((q) => !q.requirement_ids.length || q.requirement_ids.some((id) => rids.has(id))).map((q) => q.text),
+    ...ws.gaps.filter((g) => g.question && active.some((r) => r.key === g.requirement_key)).map((g) => g.question),
+    ...ws.proposals.filter((p) => p.decision === "clarify").map(clarificationQuestion),
+  ];
+  const notApplicable = ws.requirements.filter((r) => retired.has(r.key)).map((r) => `${r.key} ${r.title}`);
+  const removed = ws.requirements.filter((r) => r.removed).map((r) => `${r.key} ${r.title}`);
+  return { rows, counts, readiness, reasons, questions: [...new Set(questions)], notApplicable, removed };
+}
+
+/** The approved scope as plain text, for copying or downloading. It never includes undecided changes. */
+export function currentBrief(scope) {
+  const part = (heading, items) => (items.length ? ["", `## ${heading}`, ...items.map((i) => `- ${i}`)] : []);
+  const by = (status) => scope.rows.filter((r) => r.status === status);
+  const described = (r) => `${r.key} ${r.title}${r.changed && r.quotes.length ? ` (now: “${r.quotes.join("” “")}”)` : ""}`;
+  return [
+    "# Current project brief", "", `Status: ${scope.readiness}.`,
+    ...part("Confirmed", by("CONFIRMED").map(described)),
+    ...part("Unclear", by("UNCLEAR").map(described)),
+    ...part("Not yet decided", by("MISSING").map(described)),
+    ...part("Deliverables", scope.rows.flatMap((r) => r.deliverables)),
+    ...part("Questions for the client", scope.questions),
+    ...part("Removed from scope", scope.removed),
+    ...(scope.counts.pending ? ["", `${scope.counts.pending} proposed change(s) are not decided and are not included.`] : []),
+  ].join("\n");
 }

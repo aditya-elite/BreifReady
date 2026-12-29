@@ -30,6 +30,7 @@ import { SavedProjects } from "./components/SavedProjects.jsx";
 import { appendix, createWorkspace, syncWorkspace } from "./lib/workspace.js";
 import { makeProject, saveProject } from "./lib/projects.js";
 import { approvedIntelligence, approvedView } from "./lib/effective.js";
+import { currentScope } from "./lib/current.js";
 import { languageWarnings, needsLanguageCheck } from "./lib/languageCheck.js";
 import { interpretText } from "./api/workspace.js";
 import { formatBriefMarkdown, formatBriefText, formatQuestions } from "./lib/format.js";
@@ -432,7 +433,7 @@ export default function App() {
                 </ul>
               </details>
             )}
-            <AnalysisSummary response={result.response} isSample={result.isSample} />
+            <AnalysisSummary response={result.response} isSample={result.isSample} current={view.applied && workspace ? currentScope(workspace, result.response).counts : null} />
             {!reviewed && tab !== "advanced" && (
               <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-3 text-sm font-semibold text-amber-950">
                 <span>The new analysis needs your review before you can export it.</span>
@@ -527,7 +528,7 @@ export default function App() {
 
             <TabView id="advanced" active={tab}>
               <details key={result.text} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="advanced" open={advancedOpen} onToggle={(e) => setAdvancedOpen(e.currentTarget.open)}>
-                <summary className="cursor-pointer font-semibold text-indigo-800">Advanced analysis{!reviewed ? " · Review changes before export" : ""}</summary>
+                <summary className="cursor-pointer font-semibold text-indigo-800">Advanced analysis (original message){!reviewed ? " · Review changes before export" : ""}</summary>
                 <div className="mt-4 space-y-4">
               <IntelligencePanel response={result.response} comparison={comparison} reviewed={reviewed} onReview={(decisions)=>{if(!reviewGate(comparison,decisions).canAccept)return;setReviewed(true);setRevisionLog(log=>[...log,{decision:"acknowledged_for_draft",decisions,comparison,snapshot:resultRef.current}].slice(-12));}} revisionLog={revisionLog} onReject={previousAnalysis && !reviewed ? rejectCandidate : null} onFocusRequirement={focusRequirement} />
               <ClarificationPanel key={result.text} response={result.response} history={sourceHistory} busy={loading} sample={result.isSample} onSubmit={handleClarify} />

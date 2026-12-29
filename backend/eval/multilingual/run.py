@@ -84,6 +84,11 @@ def report(rows):
         print(f"  false downgrades        : {ratio(sum(r['uncertain'] for r in sure), len(sure))}  (clear, reported uncertain)")
         print(f"  ambiguity detection     : {ratio(sum(r['uncertain'] for r in unsure), len(unsure))}")
         print(f"  conflict detection      : {ratio(sum(r['type_ok'] for r in conflicts), len(conflicts))}")
+        caught = sum(r["type_ok"] for r in conflicts)
+        raised = sum((r["got"] or {}).get("type") == "contradiction" for r in g)
+        flagged = sum(r["uncertain"] for r in g)
+        print(f"  conflict precision      : {ratio(caught, raised)}")
+        print(f"  ambiguity precision     : {ratio(sum(r['uncertain'] for r in unsure), flagged)}")
 
 
 if __name__ == "__main__":

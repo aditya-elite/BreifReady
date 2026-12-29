@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Panel, Badge, Button, Spinner, inputClass } from "./ui.jsx";
 import { ModeSelect } from "./ModeSelect.jsx";
 import { reconcileMessage } from "../api/workspace.js";
@@ -124,13 +124,16 @@ export function ChangesPanel({ workspace, response, onChange, onCopy, blocked })
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const over = message.length > MAX_CHARS;
+  const request = useRef(null);
 
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true); setError(""); setNotice("");
     try {
-      const proposals = await reconcileMessage(message, activeRequirements(workspace), mode);
-      onChange((ws) => addMessage(ws, message, mode, proposals));
+      request.current = new AbortController();
+      const proposals = await reconcileMessage(message, activeRequirements(workspace), mode, request.current.signal);
+      // A reply that arrives after another project was opened must not be added to it.
+      onChange((ws) => (ws.id === workspace.id ? addMessage(ws, message, mode, proposals) : ws));
       setNotice(proposals.length ? `${proposals.length} proposed change(s) added below. Nothing has changed yet.` : "No statements were found in that message.");
       setMessage("");
     } catch (err) {
@@ -155,6 +158,7 @@ export function ChangesPanel({ workspace, response, onChange, onCopy, blocked })
             </label>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <ModeSelect value={mode} onChange={setMode} />
+              {busy && <Button type="button" onClick={() => request.current?.abort()}>Cancel</Button>}
               <Button type="submit" variant="primary" disabled={busy || over || message.trim().length < 2}>{busy ? <><Spinner /> Comparing…</> : "Compare with requirements"}</Button>
             </div>
           </form>

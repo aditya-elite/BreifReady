@@ -109,7 +109,7 @@ function RequirementCard({ notes, requirement, text, focusedId, pinnedId, onHove
             onFocus={() => onHover(requirement.id)}
             onBlur={() => onHover(null)}
             aria-pressed={pinned}
-            className="text-left hover:underline"
+            className="min-h-6 text-left hover:underline"
             title="Show in the original request"
           >
             {requirement.title}

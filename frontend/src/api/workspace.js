@@ -1,32 +1,55 @@
 import { API_BASE_URL, REQUEST_TIMEOUT_MS } from "../lib/constants.js";
 
-async function post(path, body) {
+const UNREACHABLE = "Could not reach the analysis service. Check your connection and try again.";
+const RETRY_STATUS = new Set([502, 503, 504]);
+export const RETRY_DELAY_MS = 800;
+
+/** One retry for a dropped connection or a gateway error (a sleeping host). Never for time-outs or rate limits. */
+async function send(path, body, signal) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const response = await fetch(`${API_BASE_URL}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal, credentials: "omit" });
+      if (attempt || !RETRY_STATUS.has(response.status)) return response;
+    } catch (err) {
+      if (attempt || signal.aborted) throw err;
+    }
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    if (signal.aborted) throw new DOMException("aborted", "AbortError");
+  }
+}
+
+async function post(path, body, cancel) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const stop = () => controller.abort();
+  cancel?.addEventListener("abort", stop);
   try {
     let response;
     try {
-      response = await fetch(`${API_BASE_URL}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: controller.signal, credentials: "omit" });
+      response = await send(path, body, controller.signal);
     } catch (err) {
-      throw new Error(err?.name === "AbortError" ? "This took too long. Please try again." : "Could not reach the analysis service. Check your connection and try again.");
+      if (cancel?.aborted) throw new Error("Cancelled. Nothing was changed.");
+      throw new Error(err?.name === "AbortError" ? "This took too long. Please try again." : UNREACHABLE);
     }
     const data = await response.json().catch(() => null);
+    if (cancel?.aborted) throw new Error("Cancelled. Nothing was changed.");
     if (response.status === 404) throw new Error("The backend is running an older version without this feature. Stop it, then start it again from the updated backend folder.");
     if (!response.ok) throw new Error(data?.error?.message || "Something went wrong. Please try again.");
     if (!data) throw new Error("The service returned an unexpected response.");
     return data;
   } finally {
     clearTimeout(timer);
+    cancel?.removeEventListener("abort", stop);
   }
 }
 
 const unexpected = () => new Error("The service returned an unexpected response, so nothing was changed.");
 
-export async function reconcileMessage(text, requirements, mode) {
+export async function reconcileMessage(text, requirements, mode, signal) {
   const data = await post("/changes/reconcile", {
     text, mode,
     requirements: requirements.slice(0, 80).map((r) => ({ key: r.key, title: r.title.slice(0, 600), status: r.status, quotes: r.quotes.slice(-8) })),
-  });
+  }, signal);
   // Evidence must be the client's own words at the stated position.
   if (!Array.isArray(data.proposals) || data.proposals.some((p) => text.slice(p.start, p.end) !== p.instruction)) throw unexpected();
   return data.proposals;
@@ -38,11 +61,11 @@ export async function interpretText(text) {
   return data.statements;
 }
 
-export async function generateTests(requirements, mode) {
+export async function generateTests(requirements, mode, signal) {
   const data = await post("/tests/generate", {
     mode,
     requirements: requirements.slice(0, 80).map((r) => ({ key: r.key, title: r.title.slice(0, 600), description: r.description?.slice(0, 600) || null, evidence: r.quotes.slice(-8) })),
-  });
+  }, signal);
   if (![data.criteria, data.tests, data.gaps].every(Array.isArray)) throw unexpected();
   return data;
 }

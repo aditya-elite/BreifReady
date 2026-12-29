@@ -29,7 +29,7 @@ BriefReady turns a client message into an editable brief. Each item is classifie
 - **Prioritised client questions and traceability** — Lists prioritised questions for the client with requirement traceability.
 - **Local rule-based mode** — Runs without an API key.
 - **Change management** — Compares a new client message with current requirements. The user approves, rejects or asks the client, with undo, history, direct and indirect impact, and a downloadable HTML change-impact report. No cost or time estimates are provided.
-- **Current scope** — Shows the analysis plus every approved change, with status counts, readiness, deliverables, dependencies and CSV/JSON export.
+- **Current scope** — Shows the analysis plus every approved change, with status counts, readiness, deliverables, dependencies, open questions, search, a copyable current brief and CSV/JSON export.
 - **Acceptance criteria and test cases** — Given/When/Then where a success condition is known, linked to requirements, with review, manual results and notes. Exports to CSV, JSON, a Markdown test plan and Gherkin.
 - **Language check (partial support)** — Partial support for English, Hindi, Tamil, Hinglish and Tanglish. Some sentences are misread or missed, so readings need human confirmation. Original wording is kept.
 - **Browser projects** — Projects save in the browser and can be exported and imported.
@@ -112,6 +112,7 @@ Measured using the built-in rules on **60 unseen messages** with AI-written labe
 | Ambiguous message reported as clear | 3/26 |
 | Ambiguity detected | 23/26 |
 | Contradictions detected | 3/10 |
+| Raised contradictions that were correct | 3/4 |
 
 ---
 

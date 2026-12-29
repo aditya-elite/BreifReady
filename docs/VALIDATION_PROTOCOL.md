@@ -1,4 +1,4 @@
-# Local validation, competition demo and security review
+# Local validation, demo and security review
 ## Live comparison (requires authorization)
 1. Collect consented anonymized requests; exclude passwords, private personal data, credentials or confidential content. Both teammates label expected requirement text/status, verify evidence and preregister conflict/missing lists independently; reconcile disagreements before opening test outputs.
 2. Freeze inputs, gold IDs, labels, model name/version and parameters. Record budget and authorize API usage first.
@@ -19,7 +19,7 @@ Ease of use (1–5): ____; trust (1–5): ____; usefulness (1–5): ____.
 Observed friction: ____; open feedback: ____.
 Recruit 5–10 consenting target users if feasible. Alternate condition order and request assignments. Report number observed, median and range; don't generalize small samples. No observations have been collected.
 
-## Judge demo script (no deployment)
+## Demo script (no deployment)
 1. Open local application and explicitly labelled sample. Show source quote highlighting and the three original differentiators.
 2. Submit an authorized live request if budget and provider configured; otherwise use only labelled sample or explicitly scripted QA replay. Never claim scripted is live.
 3. Show traceability matrix, verification check failure, numeric constraint and inferred graph dependency.

@@ -128,14 +128,3 @@ Recorded in `Requirement.verification_checks` (keeping the exact 3 check slots `
 3. **Rule-based deadline context:** Very unusual phrasing where a non-delivery date uses words outside `_UNRELATED_CUE` (e.g., `"The client mentioned 25/12/2026 in passing"`) could still be misclassified as a delivery date if preceded by `"by"`/`"before"`.
 4. **Calendar reference date:** `verifier.py` uses `date.today()` by default; historical transcripts pasted for archival review should pass an explicit `reference_date`.
 5. **Conservative `Order history` safeguard:** `06_contradiction_login` keeps `Order history` downgraded because `"add a login for customers to see their orders"` contains a stakeholder cue (`"for customers"`) not repeated in the title.
-
-## 7. Updated Round 2 Judging-Readiness Assessment (Provisional Estimate)
-
-*Estimates only — not official scores.*
-- **Core Functionality (29/30):** All extraction, C/U/M verification, deadline parsing, contradiction detection, brief assembly, and frontend editing/copy flows verified locally with 495 backend + 133 frontend tests passing and a clean Vite production build.
-- **Technical Depth (24.5/25):** Adds calendar-validated deadline reasoning, typed 13-category evidence verification, exact Decimal unit/currency/magnitude matching, explainable decision codes inside Advanced analysis, targeted clarification questions, and zero-regression ablations across frozen corpora. *(Minus 0.5 until evaluated on an independently annotated live-model holdout.)*
-- **Progress vs Proposal (18/20):** All core F1–F12 commitments implemented and tested locally; independent user study / two-annotator real-client benchmark remains outstanding.
-- **Differentiators / Improvements (15/15):** Directly resolves the false-downgrade failure mode on real cases (including the bakery deadline bug) while holding false confirmations at 0.0% on all frozen regression sets, with transparent before/after metrics and an honest bug catch (`U30`).
-- **Usability & Polish (9/10):** Clean React/Tailwind UI with Vite build verified, `verification_checks` surfaced inside Advanced analysis, targeted client questions, and sample contract synced. *(Minus 1 until real desktop/mobile browser QA pass is recorded.)*
-
-**Total provisional estimate: 95.5 / 100** (grounded strictly in verified local evidence; do not claim real-model accuracy without a live annotated evaluation).

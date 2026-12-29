@@ -1,6 +1,6 @@
-> Historical snapshot. See [current QA and demo](ROUND2_QA.md). Scripted results cover deterministic processing only. The 200 and 40 templated cases are regression checks and cannot establish real-model accuracy.
+> Historical snapshot. See [product documentation](PRODUCT_DOCUMENTATION.md) for current results. Scripted results cover deterministic processing only. The 200 and 40 templated cases are regression checks and cannot establish real-model accuracy.
 
-# BriefReady — Round 2 reliability upgrade
+# BriefReady — reliability upgrade
 
 ## Scope
 A new, sanitized source distribution, with no deployment or external LLM calls performed. Original archive remains unchanged. Existing API contract and React/FastAPI stack preserved.
@@ -31,7 +31,7 @@ No new database or compulsory external model. The conservative verifier is NOT a
 - Backend: 306 tests passed (including 21 new safety tests), 1 Starlette deprecation warning. Ran the archived pure-Python pytest dependencies outside the deliverable because package downloads were unavailable. The regex package's Linux extension was unavailable; the conservative fallback was exercised. Production install should use the declared regex dependency and rerun all tests.
 - Frontend provenance: 5 Node-native tests passed, including edited scope, edited deliverables and evidence export.
 - Frontend syntax: 33 JS/JSX/MJS modules parsed with the archived Babel parser.
-- Frontend original Vitest suite and production build/browser interaction were NOT rerun because the bundled Rollup/esbuild artifacts target Windows and dependency downloads/cache were unavailable. Install dependencies locally and run them before judging.
+- Frontend original Vitest suite and production build/browser interaction were NOT rerun because the bundled Rollup/esbuild artifacts target Windows and dependency downloads/cache were unavailable. Install dependencies locally and run them before presenting.
 - Backend API tests exercise the actual FastAPI endpoint using explicitly injected fake providers. They do not validate availability, cost, latency or quality of an actual external LLM.
 - Existing scripted dataset: 26/26 pipeline successes. Gold-derived fake LLM responses deliberately contain defects, and the test does not measure actual LLM accuracy.
 - No real client data, no live API requests, no deployment and no spending.
@@ -63,9 +63,6 @@ The upgrade is more cautious: it trades some classification accuracy and precisi
 - Clarification history is session-only. Real client statements are supplied by the human; combined sources are reanalysed through existing provider. Automatic conflict resolution is not guaranteed.
 - Readiness is a transparent rule-based gate, not a predicted project success score.
 - The key was not used/revoked, and the received source archive was not altered.
-
-## Estimated rubric, conditional on a local live demo
-Core workflow 25/30; depth/reliability 21/25; progress 17/20; three differentiators proxy 13/15; usability 8/10: 84/100 estimated. This is a judgement, not official marks; the three improvements are assumed to be the Round 1 differentiators. Deployment and live/browser checks remain unverified. No 95+ score is claimed.
 
 ## Remaining work and local release gate
 1. Rotate credential; create a fresh backend .env using .env.example, select a configured provider.

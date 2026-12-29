@@ -122,6 +122,67 @@ def _link_replacements(proposals: list[dict], message: str) -> list[dict]:
     return out
 
 
+# Choices of which a project normally takes one. Naming a second without change wording is a conflict.
+_EXCLUSIVE = [
+    {"React": r"\breact\b(?!\s*native)", "Angular": r"\bangular\b", "Vue": r"\bvue(?:\.?js)?\b"},
+    {"WordPress": r"\bword\s?press\b", "Shopify": r"\bshopify\b", "Wix": r"\bwix\b"},
+    {"MySQL": r"\bmysql\b", "PostgreSQL": r"\bpostgres(?:ql)?\b", "MongoDB": r"\bmongo(?:db)?\b"},
+    {"Android only": r"\bandroid[\s-]+only\b|\bonly\s+(?:on\s+)?android\b", "iOS only": r"\b(?:ios|iphone)[\s-]+only\b|\bonly\s+(?:on\s+)?(?:ios|iphone)\b"},
+]
+
+
+# Wording that says one choice takes the place of another.
+_SWAP = re.compile(r"\b(?:instead|replace|switch|change|rather than|from .+ to)\b|badle|badhila|பதிலா|की जगह|के बजाय", re.I)
+
+
+def _amounts(proposal: dict) -> set:
+    """Money values, or for a budget also bare figures such as "50,000"."""
+    found = {v["value"] for v in proposal["values"] if v["kind"] == "money"}
+    if not found and "budget" in concepts_in(proposal["instruction"]):
+        found = {int(n.replace(",", "")) for n in re.findall(r"(?<![\w/-])\d[\d,]{3,}(?![\w/-])", proposal["instruction"])}
+    return found
+
+
+def _choices(text: str) -> list[set[str]]:
+    return [{name for name, rx in group.items() if re.search(rx, text, re.I)} for group in _EXCLUSIVE]
+
+
+def _mark_conflict(proposal: dict, note: str) -> None:
+    proposal["type"] = "contradiction"
+    proposal["confidence"] = "uncertain"
+    if note not in proposal["ambiguities"]:
+        proposal["ambiguities"].append(note)
+
+
+def _check_conflicts(proposals: list[dict], baseline: list) -> None:
+    """Different technologies, or different values, that cannot both be true. Nothing is chosen for the client."""
+    live = [p for p in proposals if not any(a.startswith("Looks like") for a in p["ambiguities"])]
+    recorded = [(item, _choices(" ".join([item.title, *item.quotes]))) for item in baseline]
+    for i, p in enumerate(live):
+        named = _choices(p["instruction"])
+        replaces = bool(_SWAP.search(p["instruction"])) or p["type"] == "removal"
+        for g, names in enumerate(named):
+            if not names or replaces:
+                continue
+            for item, earlier in recorded:
+                if earlier[g] and not names & earlier[g]:
+                    p["target_key"], p["previous"], p["previous_evidence"] = item.key, item.title, list(item.quotes)
+                    _mark_conflict(p, f"{', '.join(sorted(names))} is named, but {', '.join(sorted(earlier[g]))} is already recorded.")
+            for other in live[i + 1:]:
+                theirs = _choices(other["instruction"])[g]
+                if theirs and not names & theirs and other["type"] != "removal":
+                    for x in (p, other):
+                        _mark_conflict(x, "This message names choices that exclude each other.")
+        for other in live[i + 1:]:
+            if not p["target_key"] or p["target_key"] != other["target_key"] or "removal" in (p["type"], other["type"]):
+                continue
+            dates = [{v["value"] for v in x["values"] if v["kind"] == "date"} for x in (p, other)]
+            for first, second in ((_amounts(p), _amounts(other)), tuple(dates)):
+                if first and second and not first & second:
+                    for x in (p, other):
+                        _mark_conflict(x, "This message gives two different values for the same requirement.")
+
+
 def reconcile(baseline: list, message: str) -> list[dict]:
     profiles = [_profile(item) for item in baseline]
     proposals = []
@@ -176,4 +237,5 @@ def reconcile(baseline: list, message: str) -> list[dict]:
                     note = "This message both removes and keeps the same requirement."
                     if note not in p["ambiguities"]:
                         p["ambiguities"].append(note)
+    _check_conflicts(proposals, baseline)
     return proposals

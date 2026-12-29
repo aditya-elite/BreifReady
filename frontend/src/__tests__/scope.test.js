@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addMessage, createWorkspace, decide, impactOf, mergeGenerated, undoDecision, updateItem } from "../lib/workspace.js";
-import { currentScope } from "../lib/current.js";
+import { currentBrief, currentScope } from "../lib/current.js";
 import { gherkin, testPlan, testsCsv } from "../lib/exports.js";
 
 const req = (id, title, status = "CONFIRMED") => ({ id, title, status, evidence: [{ quote: title, backend: { verified: true, matched_text: title } }] });
@@ -64,5 +64,41 @@ describe("test specifications", () => {
     ws = decide(ws, ws.proposals[0].id, "approved", { targetKey: "R1" });
     expect(testPlan(ws)).not.toContain("TC-R1-1");
     expect(ws.tests).toHaveLength(1);
+  });
+});
+
+describe("questions and brief after a change", () => {
+  const withGap = {
+    ...response,
+    requirements: [req("R1", "Online payment is required"), req("R2", "Customer login"), { id: "R3", title: "Payment methods and gateway", status: "MISSING", evidence: [] }],
+    questions: [{ text: "Which payment gateway?", requirement_ids: ["R3"] }, { text: "How do users sign in?", requirement_ids: ["R2"] }],
+    intelligence: { edges: [] },
+  };
+  const remove = () => {
+    const ws = addMessage(createWorkspace(withGap), "no payment", "rules", [proposal({ instruction: "no payment" })]);
+    return decide(ws, ws.proposals[0].id, "approved", { targetKey: "R1" });
+  };
+
+  it("retires the gateway question when payment is removed, and restores it on undo", () => {
+    let ws = remove();
+    let scope = currentScope(ws, withGap);
+    expect(scope.questions).toEqual(["How do users sign in?"]);
+    expect(scope.notApplicable[0]).toContain("gateway");
+    ws = undoDecision(ws, ws.proposals[0].id);
+    scope = currentScope(ws, withGap);
+    expect(scope.questions).toContain("Which payment gateway?");
+  });
+
+  it("writes a brief without undecided changes", () => {
+    const pending = addMessage(createWorkspace(withGap), "no payment", "rules", [proposal({ instruction: "no payment" })]);
+    expect(currentBrief(currentScope(pending, withGap))).toContain("R1 Online payment is required");
+    const text = currentBrief(currentScope(remove(), withGap));
+    expect(text).toContain("## Removed from scope");
+    expect(text).not.toContain("gateway?");
+  });
+
+  it("applies an approval only once", () => {
+    const ws = remove();
+    expect(decide(ws, ws.proposals[0].id, "approved", { targetKey: "R1" }).requirements).toEqual(ws.requirements);
   });
 });

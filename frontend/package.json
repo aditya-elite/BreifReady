@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:provenance": "node --test tests/*.mjs"
+    "test:provenance": "node --test tests/*.mjs",
+    "test:e2e": "node e2e/workflow.e2e.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

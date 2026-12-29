@@ -18,10 +18,10 @@ Labels were written by a separate AI agent that did not see the code. No person 
 
 | Measure | Held-out set (60) | Tuning set (60) |
 |---|---|---|
-| Type of change correct | 45% | 72% |
+| Type of change correct | 45% | 77% |
 | Target requirement correct | 68% | 82% |
 | Ambiguous reported as clear | 3 of 26 | 0 of 19 |
-| Clear reported as uncertain | 12 of 34 | 4 of 41 |
+| Clear reported as uncertain | 13 of 34 | 4 of 41 |
 | Ambiguity detected | 23 of 26 | 19 of 19 |
 | Contradictions detected | 3 of 10 | 7 of 10 |
 

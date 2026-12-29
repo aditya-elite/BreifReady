@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Panel, Badge, Button, Spinner, inputClass } from "./ui.jsx";
 import { ModeSelect } from "./ModeSelect.jsx";
 import { generateTests } from "../api/workspace.js";
@@ -85,10 +85,12 @@ export function TestsPanel({ workspace, onChange, blocked }) {
     `${specs.length - new Set(specs.map((t) => `${t.requirementKey}|${t.scenario.trim().toLowerCase()}`)).size} duplicate`,
     `${specs.filter((t) => t.run && t.run !== "not_run").length} with a recorded result`,
   ];
+  const request = useRef(null);
   const run = async (targets, label) => {
     setBusy(label); setError("");
     try {
-      const result = await generateTests(targets, mode);
+      request.current = new AbortController();
+      const result = await generateTests(targets, mode, request.current.signal);
       onChange((ws) => mergeGenerated(ws, result, targets.map((t) => t.key)));
     } catch (err) {
       setError(err.message);
@@ -102,6 +104,7 @@ export function TestsPanel({ workspace, onChange, blocked }) {
       <Panel id="panel-coverage" title="Acceptance criteria and tests" subtitle="Built from confirmed and approved requirements only. Everything needs your review.">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <ModeSelect value={mode} onChange={setMode} />
+          {busy && <Button onClick={() => request.current?.abort()}>Cancel</Button>}
           <Button variant="primary" disabled={blocked || !!busy || !testable.length} onClick={() => run(testable, "all")}>
             {busy === "all" ? <><Spinner /> Generating…</> : workspace.criteria.length ? "Regenerate all" : "Generate criteria and tests"}
           </Button>

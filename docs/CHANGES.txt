@@ -10,17 +10,12 @@ Modified  BriefReady/backend/eval/last_run_scripted_v2.json
 Modified  BriefReady/backend/eval/run_eval.py
 Modified  BriefReady/backend/tests/test_eval_harness.py
 New       BriefReady/backend/tests/test_judge.py
-Modified  BriefReady/docs/CHAMPIONSHIP_EVIDENCE.md
-Modified  BriefReady/docs/CHAMPIONSHIP_RELEASE.md
 New       BriefReady/docs/CHANGES.txt
-Modified  BriefReady/docs/COMPETITIVE_UPGRADE.md
 Modified  BriefReady/docs/DEMO.md
 Modified  BriefReady/docs/ENGINEERING_REPORT.md
-Modified  BriefReady/docs/EXCELLENCE_RELEASE.md
 Modified  BriefReady/docs/FINAL_LOCAL_RELEASE.md
 New       BriefReady/docs/HOW_WE_VERIFY.md
 Modified  BriefReady/docs/OFFLINE_UPGRADE.md
-New       BriefReady/docs/ROUND2_QA.md
 New       BriefReady/docs/qa/after-build.txt
 New       BriefReady/docs/qa/after-provenance.txt
 New       BriefReady/docs/qa/after-test.txt

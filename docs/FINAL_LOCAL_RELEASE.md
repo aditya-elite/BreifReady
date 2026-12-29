@@ -1,7 +1,7 @@
-> Historical snapshot. See [current QA and demo](ROUND2_QA.md). Scripted results cover deterministic processing only. The 200 and 40 templated cases are regression checks and cannot establish real-model accuracy.
+> Historical snapshot. See [product documentation](PRODUCT_DOCUMENTATION.md) for current results. Scripted results cover deterministic processing only. The 200 and 40 templated cases are regression checks and cannot establish real-model accuracy.
 
 # BriefReady: final local engineering upgrade
-This source archive supersedes the Competitive Upgrade as the recommended local build. No deployment, external provider calls, paid services or model downloads were performed.
+This source archive was the recommended local build at the time. No deployment, external provider calls, paid services or model downloads were performed.
 
 ## What changed
 * Literal language identity (Tamil, Hindi, English and other recognized languages), explicit actor/action pair guards, new/existing-system distinction, phase 2+ review, clause-local exclusions, currency ambiguity, actor-specific platform conflict detection, canonical numeric verification including decimal/binary storage sizes, range caution and alternate bound wording.
@@ -37,7 +37,7 @@ Follow README to install the backend virtual environment and frontend npm depend
 2. Test the UI at desktop/mobile widths, keyboard navigation, graph selection, clarify/review/reject, revision export and print.
 3. Run a fresh provider-backed workflow only with your authorized key and budget. Run the structured comparisons on genuine anonymized client requests; independent annotators should label before analysis. Do not tune against test cases until initial results are recorded.
 4. Optionally install compatible CPU NLI dependencies/model with a suitable license, then benchmark model quality, latency and memory. The local adapter is opt-in and never promotes scope; local files only with safetensors.
-5. Confirm original Round 1 promised improvements and real-user feedback. Deployment remains out of scope.
+5. Confirm the originally planned improvements and real-user feedback. Deployment remains out of scope.
 
 ## Remaining limitations
 Deterministic checks cannot prove arbitrary entailment or detect every semantic/temporal conflict; range parsing is deliberately conservative; numeric normalization is not arbitrary unit conversion. Actor/action pairing is limited to explicit grammatical patterns, not full semantic role labeling. Mixed currencies are flagged for review, not automatically converted. Graph dependency suggestions are heuristic, not a complete knowledge graph. Revision history is bounded, local and nonpersistent, and acknowledgement is aggregate draft review, not contractual approval. Test setup, approved acceptance criteria and true supersession workflows need human decisions. The frontend has syntax and isolated logic checks but the full actual build and print/browser behavior are not verified. NLI model, live extraction, genuine user validation, penetration test and an independently labelled held-out benchmark remain outstanding. No 95+ score is guaranteed.

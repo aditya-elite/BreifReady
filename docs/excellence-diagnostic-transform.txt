@@ -1,5 +1,0 @@
-Diagnostic browser source transformed
-
-Rebuilding...
-
-Done in 747ms.

@@ -23,9 +23,10 @@ Live application: https://breif-ready-nu.vercel.app/ · Source: https://github.c
 - Ambiguity and conflict detection, prioritised client questions, editable message drafts.
 - Editable brief, deliverables checklist, readiness, dependencies and traceability.
 - Requirement change management with approval, undo, history and impact.
-- Current scope view with exports.
+- Current scope view with search, open questions, a copyable current brief and exports.
 - Acceptance criteria and functional test specifications with review and manual results.
 - Reading of English, Tamil, Hindi, Tanglish and Hinglish (partial).
+- Cancel a running comparison or test generation; one automatic retry after a network or gateway failure.
 - Save in the browser, export and import.
 
 ## 3. Architecture
@@ -85,6 +86,12 @@ The first analysis is never edited. The current scope is derived from it plus ap
 
 Types: addition, modification, removal, contradiction, clarification, unclassified. A refusal followed by a named alternative for the same item ("payment venda, cash on delivery mattum podhum") is shown as one linked replacement. Making something optional, postponing it or limiting it counts as a modification. Text aimed at the software ("ignore previous instructions") is set aside as unclassified; neighbouring requests are still read. Repeated instructions are flagged.
 
+Counts of admins, users, products, branches, languages and photos (digits or number words), money ranges, and budgets written as words such as "two lakh" are compared as values.
+
+A contradiction is also raised when one message gives two different budgets or dates for the same item, or names a different framework, platform builder, database or single mobile platform without saying it replaces the recorded one. No side is chosen.
+
+After approval, open questions and checklist gaps about a removed feature are retired, as is the gateway question once payment is cash on delivery only. Undo restores them.
+
 ### Impact analysis
 
 Deliverables, directly dependent requirements, requirements further down the chain, linked criteria and tests, and possible budget or deadline effects. Inferred links are labelled. No cost, effort or time is estimated.
@@ -117,16 +124,19 @@ python -m eval.run_eval && python -m eval.safety_suite
 python -m eval.multilingual.run eval/multilingual/holdout.json        # rules
 python -m eval.multilingual.run eval/multilingual/holdout.json --ai   # your provider; uses credit
 cd ../frontend && npm test && npm run test:provenance && npm run build
+npm run test:e2e   # running app and Playwright needed; steps are at the top of the script
 ```
+
+To have a person check benchmark labels in a spreadsheet, see `backend/eval/multilingual/review.py`.
 
 ## 11. Measured results
 
 | Check | Result |
 | :--- | :--- |
-| Backend tests | 524 passed |
-| Frontend tests | 140 passed |
+| Backend tests | 543 passed |
+| Frontend tests | 147 passed |
 | Provenance tests | 21 passed |
-| Browser lifecycle checks, Chromium, 1440/768/390/320 px, local rules | 56 passed |
+| Browser checks, Chromium, 1440/1024/768/390/320 px, local rules | 140 passed |
 
 Change rules on 60 held-out messages (AI-written labels, not reviewed by a person):
 
@@ -139,9 +149,19 @@ Change rules on 60 held-out messages (AI-written labels, not reviewed by a perso
 | Hinglish | 7/12 | 11/12 | 4/5 | 2/2 |
 | **Total** | **27/60 (45%)** | **41/60 (68%)** | **23/26** | **3/10** |
 
-3 of 26 ambiguous messages were reported clear and 13 of 34 clear messages were reported uncertain. On the 60-message development set, which the rules were adjusted against, type is 46/60; it does not show how the rules perform on new wording.
+3 of 26 ambiguous messages were reported clear and 13 of 34 clear messages were reported uncertain. Ambiguity precision is 23/36 and conflict precision 3/4. A message counts as correct if any proposal made from it matches the label. On the 60-message development set, which the rules were adjusted against, type is 46/60; it does not show how the rules perform on new wording.
 
-Median local server time, measured in process without network: analysis 11 ms, change comparison 4 ms, test generation 4 ms. AI provider latency and accuracy have not been measured.
+A second set of 200 messages (`candidate_200.json`, 40 per language) was written by the AI that also worked on the rules, and no person has reviewed it. It is **not independent** and reads higher than new wording would; use it to find errors, not to quote accuracy.
+
+| 200-message set | Result |
+| :--- | ---: |
+| Change type | 167/200 (84%) |
+| Target requirement | 191/200 (96%) |
+| Ambiguous reported clear | 3/40 |
+| Clear reported uncertain | 15/160 |
+| Contradictions found / raised correctly | 28/30 and 28/39 |
+
+Local server time over 100 requests, measured in process without network (median / 95th percentile): analysis 9 / 10 ms, change comparison 4 / 5 ms, test generation 3 / 4 ms. AI provider latency and accuracy have not been measured.
 
 ## 12. Known limitations
 
@@ -149,7 +169,7 @@ Median local server time, measured in process without network: analysis 11 ms, c
 - Local analysis keeps each sentence as one requirement, so write one request per sentence.
 - The summary counts, Advanced tab and its traceability export describe the first analysis; use Current scope.
 - No task or source-module records, no shared storage, no automatic test execution.
-- In-progress requests cannot be cancelled, and failed requests are not retried automatically.
+- Cancelling stops the browser waiting; a provider call already sent may still finish on the server.
 - Not verified: Firefox, Safari, physical phones, screen readers, AI mode with a real model.
 
 ## 13. Roadmap
