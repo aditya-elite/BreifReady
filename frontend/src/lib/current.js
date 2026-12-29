@@ -37,7 +37,11 @@ export function currentScope(ws, response) {
     const original = r.rid && !r.changed;
     const listed = original ? response.deliverables.filter((d) => d.requirement_id === r.rid).map((d) => d.item) : [];
     // The same wording as on the Brief and Deliverables tabs.
-    if (r.rid && r.changed && r.status === "CONFIRMED" && response.deliverables.some((d) => d.requirement_id === r.rid)) listed.push(`${r.title} (approved change)`);
+    if (r.rid && r.changed && r.status === "CONFIRMED") {
+      const originals = response.deliverables.filter((d) => d.requirement_id === r.rid);
+      if (originals.some((d) => d.tag === "confirmed")) listed.push(`${r.title} (approved change)`);
+      if (originals.some((d) => d.tag !== "confirmed")) listed.push(`${r.title} (suggested deliverable, not yet agreed)`);
+    }
     const suggested = !listed.length && r.changed && r.status === "CONFIRMED" ? [`${r.title} (suggested deliverable, not yet agreed)`] : [];
     const tests = ws.tests.filter((t) => t.requirementKey === r.key && t.review !== "rejected");
     return {
@@ -88,7 +92,7 @@ export function currentScope(ws, response) {
 /** The approved scope as plain text, for copying or downloading. It never includes undecided changes. */
 export function currentBrief(scope) {
   const part = (heading, items) => (items.length ? ["", `## ${heading}`, ...items.map((i) => `- ${i}`)] : []);
-  const by = (status) => scope.rows.filter((r) => r.status === status);
+  const by = (status) => scope.rows.filter((r) => r.status === status && !r.excluded);
   const described = (r) => `${r.key} ${r.title}${r.changed && r.quotes.length ? ` (now: “${r.quotes.join("” “")}”)` : ""}`;
   return [
     "# Current project brief", "", `Status: ${scope.readiness}.`,

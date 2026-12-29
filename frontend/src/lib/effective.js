@@ -25,7 +25,11 @@ export function approvedView(draft, ws) {
     const item = byRid.get(d.requirementId);
     if (!item) return [d];
     if (item.removed) return [];
-    return [{ ...d, text: label(item), originalText: label(item), tag: "confirmed", originalTag: "confirmed", requirementId: item.key }];
+    // A requirement approval is not approval of a suggested deliverable.
+    const confirmed = d.originalTag === "confirmed" && d.tag === "confirmed" && d.text === d.originalText;
+    const tag = confirmed ? "confirmed" : "suggested";
+    const text = confirmed ? label(item) : `${item.title} (suggested deliverable, not yet agreed)`;
+    return [{ ...d, text, originalText: text, tag, originalTag: tag, requirementId: item.key, checked: false }];
   });
 
   // A gap about something that was removed is no longer open, here as in the current scope.

@@ -22,7 +22,7 @@ export const scopeCsv = (scope) => csv([
 ]);
 
 const live = (ws) => {
-  const active = new Set(ws.requirements.filter((r) => !r.removed).map((r) => r.key));
+  const active = new Set(ws.requirements.filter((r) => !r.removed && r.status === "CONFIRMED" && !r.exclusion).map((r) => r.key));
   const keep = (x) => active.has(x.requirementKey) && x.review !== "rejected";
   return { criteria: ws.criteria.filter(keep), tests: ws.tests.filter(keep) };
 };

@@ -19,6 +19,10 @@ const fromAnalysis = (r, key = r.id) => ({
 
 /** What a requirement says right now. Two equal states compare equal, so an undone change leaves no trace here. */
 const stateOf = (r) => (r ? JSON.stringify([r.title, r.status, r.removed, r.quotes]) : null);
+// A regenerated record may reuse its ID. Compare the version and actual specification,
+// not the ID alone, before restoring a prior approval during undo.
+const specificationOf = (x) => JSON.stringify([x.version, x.requirementKey, x.criterionId, x.text, x.scenario, x.preconditions, x.steps, x.expected, x.given, x.when, x.then, x.evidence, x.origin]);
+
 
 export function createWorkspace(response) {
   return {
@@ -36,6 +40,7 @@ export function syncWorkspace(ws, response) {
     return i < 0 ? null : unmatched.splice(i, 1)[0];
   };
   let changed = false;
+  const invalidated = new Set();
   const requirements = ws.requirements.map((item) => {
     const match = take(item.versions[0].title);
     if (!match) {
@@ -44,23 +49,27 @@ export function syncWorkspace(ws, response) {
       return { ...item, rid: null, inLatest: false };
     }
     const quotes = quotesOf(match);
-    const same = item.rid === match.id && item.inLatest && (item.changed || (item.status === match.status && JSON.stringify(item.quotes) === JSON.stringify(quotes)));
+    const materialChange = item.status !== match.status || Boolean(item.exclusion) !== Boolean(match.is_exclusion)
+      || item.description !== (match.description || null) || JSON.stringify(item.quotes) !== JSON.stringify(quotes);
+    const same = item.rid === match.id && item.inLatest && (item.changed || !materialChange);
     if (same) return item;
     changed = true;
     if (item.changed) return { ...item, rid: match.id, inLatest: true };
-    return { ...item, rid: match.id, inLatest: true, status: match.status, quotes, versions: [...item.versions, { at: now(), title: match.title, status: match.status, quotes, source: "Re-analysis" }] };
+    if (materialChange) invalidated.add(item.key);
+    return { ...item, rid: match.id, inLatest: true, status: match.status, exclusion: Boolean(match.is_exclusion), description: match.description || null, quotes, versions: [...item.versions, { at: now(), title: match.title, status: match.status, quotes, source: "Re-analysis" }] };
   });
   for (const r of unmatched) {
     changed = true;
     const key = requirements.some((q) => q.key === r.id) ? nextKey(requirements) : r.id;
     requirements.push(fromAnalysis(r, key));
   }
-  return changed ? log({ ...ws, requirements }, "analysis_synced", "Register updated from the reviewed analysis") : ws;
+  const stale = (x) => invalidated.has(x.requirementKey) ? { ...x, stale: true, review: "pending" } : x;
+  return changed ? log({ ...ws, requirements, criteria: ws.criteria.map(stale), tests: ws.tests.map(stale) }, "analysis_synced", "Register updated from the reviewed analysis") : ws;
 }
 
 export const activeRequirements = (ws) => ws.requirements.filter((r) => !r.removed);
 /** Only verified or human-approved items feed criteria and tests. */
-export const testableRequirements = (ws) => activeRequirements(ws).filter((r) => r.status === "CONFIRMED");
+export const testableRequirements = (ws) => activeRequirements(ws).filter((r) => r.status === "CONFIRMED" && !r.exclusion);
 
 /** `compared` is the register the message was compared with; anything approved while the request ran makes a proposal stale. */
 export function addMessage(ws, text, mode, proposals, compared = ws.requirements) {
@@ -182,7 +191,7 @@ export function decide(ws, proposalId, decision, { targetKey, wording, meaningCo
 
   const before = ws.requirements.find((r) => r.key === key);
   // What Undo needs to put things back.
-  const flags = (list) => list.filter((x) => x.requirementKey === key).map((x) => ({ id: x.id, stale: x.stale, review: x.review }));
+  const flags = (list) => list.filter((x) => x.requirementKey === key).map((x) => ({ id: x.id, stale: x.stale, review: x.review, specification: specificationOf(x) }));
   const undo = { previous: before ? { ...before, versions: undefined } : null, criteria: flags(ws.criteria), tests: flags(ws.tests) };
   const next = stamp({ target_key: key, meaningConfirmed: Boolean(meaningConfirmed), warningsAccepted: warnings.map((w) => w.text), seq, undo, appliedKey: before ? key : nextKey(ws.requirements) });
   const source = `Approved ${proposal.type} from a client message`;
@@ -238,7 +247,7 @@ export function undoDecision(ws, proposalId) {
   // Anything generated after the approval no longer matches the wording, so mark it outdated.
   const restore = (list, saved) => list.map((x) => {
     if (x.requirementKey !== key) return x;
-    const old = saved.find((s) => s.id === x.id);
+    const old = saved.find((s) => s.id === x.id && s.specification === specificationOf(x));
     return old ? { ...x, stale: old.stale, review: old.review } : { ...x, stale: true, review: "pending" };
   });
   const basis = previous ? stateOf(requirements.find((r) => r.key === key)) : null;
@@ -247,7 +256,9 @@ export function undoDecision(ws, proposalId) {
 
 /** Replace generated items for `keys`, keeping anything a person approved or edited (unless outdated). */
 export function mergeGenerated(ws, result, keys) {
-  const keep = (x) => !keys.includes(x.requirementKey) || (!x.stale && (x.edited || x.review === "approved"));
+  const keepRecord = (x) => !keys.includes(x.requirementKey) || (!x.stale && (x.edited || x.review === "approved"));
+  const neededCriteria = new Set(ws.tests.filter(keepRecord).map((x) => x.criterionId));
+  const keep = (x) => keepRecord(x) || (!x.stale && neededCriteria.has(x.id));
   // Replaced items that a person had worked on stay in the archive.
   const worked = (x) => x.edited || x.review !== "pending" || (x.run && x.run !== "not_run") || x.notes;
   const archive = [...(ws.archive || []), ...[...ws.criteria, ...ws.tests].filter((x) => !keep(x) && worked(x))].slice(-100);
@@ -289,7 +300,7 @@ const versionOf = (ws, key) => ws.requirements.find((r) => r.key === key)?.versi
 
 export function updateItem(ws, collection, id, patch) {
   const edit = "text" in patch || "scenario" in patch || "expected" in patch || "steps" in patch;
-  const items = ws[collection].map((x) => (x.id === id ? { ...x, ...patch, ...(edit ? { edited: true, review: "pending", ...(collection === "tests" ? { run: "not_run" } : {}) } : {}), ...(patch.review === "approved" ? { stale: false } : {}) } : x));
+  const items = ws[collection].map((x) => (x.id === id ? { ...x, ...patch, ...(edit ? { edited: true, review: "pending", ...(collection === "tests" ? { run: "not_run" } : {}) } : {}), ...(patch.review === "approved" ? { stale: false, ...(x.stale ? { version: versionOf(ws, x.requirementKey), ...(collection === "tests" ? { run: "not_run" } : {}) } : {}) } : {}) } : x));
   const next = { ...ws, [collection]: items };
   // Every recorded result is kept with the requirement version it was recorded against.
   if (collection === "tests" && "run" in patch) {

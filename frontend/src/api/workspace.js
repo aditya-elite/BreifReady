@@ -26,10 +26,12 @@ async function post(path, body, cancel) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   const stop = () => controller.abort();
-  cancel?.addEventListener("abort", stop);
+  if (cancel?.aborted) stop();
+  else cancel?.addEventListener("abort", stop, { once: true });
   try {
     let response;
     try {
+      if (controller.signal.aborted) throw new DOMException("aborted", "AbortError");
       response = await send(path, body, controller.signal);
     } catch (err) {
       if (cancel?.aborted) throw new Error("Cancelled. Nothing was changed.");

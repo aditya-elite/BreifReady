@@ -177,15 +177,26 @@ _EXCLUSIVE = [
 # Paying in person and paying online exclude each other once the client says it is the only way.
 _ONLINE = re.compile(r"\bonline\b|\bcards?\b|\bupi\b|gateway|razorpay|stripe|paypal|ऑनलाइन|ஆன்லைன்", re.I)
 _IN_PERSON = re.compile(
-    r"\bcash\b|\bin person\b|\bat the (?:desk|counter|shop|store|office|clinic|venue)\b|\b(?:arriv\w*|check[ -]?out)\b|\b(?:counter|shop|office) (?:pe|par|la)\b|\bnerla\b|नकद|नगद|कैश|நேர்ல|நேரில்|ரொக்க|கேஷ்", re.I)
-_SOLE = re.compile(r"\bonly\b|\bnothing online\b|\bnot online\b|\bsirf\b|\bhi\b|\bdha+n\b|\bmattum\b|don'?t pay|until|ही |सिर्फ|केवल|தான்|மட்டும்", re.I)
+    r"\bcash\b|\bin person\b|\bcash[ -]on[ -]delivery\b|\bcod\b|\bat the (?:desk|counter|shop|store|office|clinic|venue)\b|\b(?:arriv\w*|check[ -]?out)\b|\b(?:counter|shop|office) (?:pe|par|la)\b|\bnerla\b|नकद|नगद|कैश|நேர்ல|நேரில்|ரொக்க|கேஷ்", re.I)
+_SOLE = re.compile(r"\bonly\b|\bnothing online\b|\bnot online\b|\bsirf\b|\bhi\b|\bdha+n\b|\bmattum\b|ही(?:\s|$)|सिर्फ|केवल|தான்|மட்டும்", re.I)
 
 
 def _pays_in_person_instead(clause: dict, target: dict | None) -> bool:
-    if target is None or "payment" not in target["concepts"] or not _ONLINE.search(target["item"].title) or target["excluded"]:
+    if target is None or "payment" not in target["concepts"] or not _ONLINE.search(target["item"].title) or target["excluded"] or target["item"].status != "CONFIRMED":
         return False
     text = clause["original"]
-    return clause["intent"] in ("statement", "confirm", "add") and bool(_IN_PERSON.search(text) and _SOLE.search(text))
+    # Alternatives / questions aren't a refusal. Merely delaying payment does not
+    # exclude online payment. An exclusive offline channel requires review.
+    if clause["hedged"] or clause["conditional"] or re.search(r"\b(?:also|either|or|alternatively|optional)\b|भी|கூட", text, re.I):
+        return False
+    if not (_IN_PERSON.search(text) and _SOLE.search(text)):
+        return False
+    # A statement of an exclusive offline channel can conflict with the existing
+    # online requirement even when language interpretation sees "nothing online"
+    # as a refusal. An explicit removal command still remains a removal.
+    if clause["intent"] == "remove":
+        return bool(re.search(r"\bonline\s+kuch\s+nah(?:i|in)\b|\bnothing online\b", text, re.I)) and not bool(re.search(r"\b(?:remove|drop|delete|cancel|hata|nikaal|nikal|venda|vendam)\b", text, re.I))
+    return clause["intent"] in ("statement", "confirm", "add")
 
 
 # Wording that says one choice takes the place of another.

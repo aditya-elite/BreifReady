@@ -61,6 +61,9 @@ _PHRASE_MAPPINGS: tuple[tuple[str, re.Pattern[str], str], ...] = (
     ("authentication", re.compile(r"\b(?:sign[\s-]+in|log[\s-]+in|signing\s+in|logging\s+in|user\s+accounts?|create\s+(?:an?\s+)?account(?!\s+(?:dashboard|panel|page|screen|settings|overview|menu|section|view|module|portal)\b))\b", re.I), " login "),
     ("authentication", re.compile(r"\b(?:sign[\s-]+up|signing\s+up)\b", re.I), " registration "),
     ("authentication", re.compile(r"\b(?:auth|authentication|authenticated\s+access)\b", re.I), " login "),
+    # Light verb in a payment noun phrase, not a blanket synonym for "make".
+    # Keep the channel, actor, qualifiers, negation and any brand intact.
+    ("payment", re.compile(r"\b(?:make|makes|making)\s+(?P<channel>online\s+)?payments?\b", re.I), r" \g<channel>payment "),
     # Platform compatibility (phones -> mobile compatible, never implies specific OS like iOS/Android)
     ("platform", re.compile(r"\b(?:works?\s+on\s+(?:smart)?phones?|mobile[\s-]+friendly)\b", re.I), " mobile compatible "),
     ("platform", re.compile(r"\b(?:smartphones?|phones?)\b", re.I), " mobile "),
