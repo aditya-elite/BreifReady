@@ -1,3 +1,5 @@
+import { retiredGaps } from "./current.js";
+
 /**
  * The brief as it stands after approved changes. The analysis response and the stored draft are
  * never modified, so undoing an approval restores the previous view exactly.
@@ -26,10 +28,21 @@ export function approvedView(draft, ws) {
     return [{ ...d, text: label(item), originalText: label(item), tag: "confirmed", originalTag: "confirmed", requirementId: item.key }];
   });
 
-  const questions = draft.questions.filter((q) => !(q.requirementIds.length && q.requirementIds.every((id) => byRid.has(id))));
+  // A gap about something that was removed is no longer open, here as in the current scope.
+  const retired = retiredGaps(ws);
+  const gone = ws.requirements.filter((r) => r.rid && retired.has(r.key));
+  const settled = new Set([...byRid.keys(), ...gone.map((r) => r.rid)]);
+  const retiredLine = (text) => gone.some((r) => text.startsWith(`${r.title}:`));
+  const questions = draft.questions.filter((q) => !(q.requirementIds.length && q.requirementIds.every((id) => settled.has(id))));
+
+  const listed = new Set(draft.deliverables.map((d) => d.requirementId));
+  for (const r of added.filter((r) => !r.rid || !listed.has(r.rid))) {
+    const text = `${r.title} (suggested deliverable, not yet agreed)`;
+    deliverables.push({ id: `approved-${r.key}`, text, originalText: text, tag: "suggested", originalTag: "suggested", requirementId: r.key, checked: false });
+  }
 
   const evidence = [
-    ...(draft.evidence || []).filter((e) => !byRid.has(e.id)),
+    ...(draft.evidence || []).filter((e) => !settled.has(e.id)),
     ...items.map((r) => ({ id: r.key, title: r.title, status: r.removed ? "REMOVED BY APPROVED CHANGE" : r.status, quotes: r.quotes })),
   ];
 
@@ -50,7 +63,7 @@ export function approvedView(draft, ws) {
       deliverables,
       questions,
       evidence,
-      toBeConfirmed: draft.toBeConfirmed.filter((i) => !namesOld(i.text)),
+      toBeConfirmed: draft.toBeConfirmed.filter((i) => !namesOld(i.text) && !retiredLine(i.text)),
       exclusions: (draft.exclusions || []).filter((i) => !byRid.has(i.id)),
       conflicts: (draft.conflicts || []).filter((i) => !namesOld(i.text)),
     },

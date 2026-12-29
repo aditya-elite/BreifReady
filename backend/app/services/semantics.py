@@ -26,7 +26,7 @@ from datetime import date
 
 from app.schemas.common import SemanticSupport
 from app.services.constraints import extract_constraints
-from app.services.scope_safety import scope_risk
+from app.services.scope_safety import NEG, OPTIONAL, scope_risk
 from app.services.structured_evidence import (
     CODE_EQUIVALENCE,
     CODE_EXACT,
@@ -47,7 +47,7 @@ _STOP = frozenset(
     we you they i our your their my me us not no yes any all some each per via into onto over under up
     out use used using need needs needed want wants wanted should must can could will would shall may
     please like also etc new
-    feature features functionality functionalities function support system module modules requirement
+    feature features integration integrations functionality functionalities function support system module modules requirement
     requirements capability capabilities option options ability build builds create creates include
     includes provide provides development develop developed implementation implement setup set
     basic simple full complete overall general project work site""".split()
@@ -139,6 +139,31 @@ _LANGUAGES = frozenset(
     "french german spanish italian portuguese arabic japanese chinese korean mandarin russian "
     "sinhala odia assamese nepali".split()
 )
+
+
+# Words that pick one particular kind of a feature. Adding one is a new claim, never padding.
+_QUALIFIERS = re.compile(
+    r"\b(?:crypto\w*|bitcoin|blockchain|biometric\w*|fingerprint|fac(?:e|ial) (?:id|recognition)|otp|one[ -]time|two[ -]factor|2fa|social|guest|"
+    r"instal?lments?|subscription\w*|recurring|refunds?|cash|real[ -]?time|live|offline|automatic\w*|ai|native|multi\w*|international|free|unlimited|admin\w*|staff|manager\w*|encrypt\w*)\b"
+)
+
+
+def adds_only_padding(description: str, quotes: list[str]) -> bool:
+    """True when a model's description brings nothing that could change meaning: no new figure, product, language, refusal or option.
+
+    Such a description can be dropped without hiding a disagreement between the item and its quote.
+    """
+    text = normalise(description)
+    # "Cryptocurrency payments" names the item again in other words; only a full sentence is an explanation of it.
+    if not re.search(r"\b(?:must|should|shall|can|will|may|needs?|wants?|requires?|has|have|is|are|allows?|includes?|provides?|supports?|enables?|lets?)\b", text):
+        return False
+    if _QUALIFIERS.search(text) and not _QUALIFIERS.search(normalise(" ".join(quotes))):
+        return False
+    tokens, known = _tokens(description), set(_tokens(" ".join(quotes)))
+    # "one" and similar words in ordinary prose still count: a wrong quantity is worse than an extra review.
+    if any(not _specific_present(t, known) for t in _specifics(tokens)) or not (_LANGUAGES & set(tokens)) <= known:
+        return False
+    return not (NEG.search(text) or OPTIONAL.search(text) or re.search(r"\bonly\b", text))
 
 
 def _semantic_text(text: str) -> str:

@@ -15,7 +15,7 @@ _NUM_WORDS: dict[str, str] = {
 # Western (120,000) and Indian (1,20,000) digit grouping.
 _NUM = r"(?:\d{1,3}(?:,\d{2,3})*,\d{3}|\d+)(?:\.\d+)?"
 _MAG = r"(?:k|m|lakh|lakhs|lac|lacs|crore|crores)?"
-_CCY = r"(?:US\$|USD|INR|EUR|GBP|₹|\$|€|£|rupees?|(?<![A-Za-z])rs\b\.?)"
+_CCY = r"(?:US\$|USD|INR|EUR|GBP|₹|\$|€|£|rupees?|रुपये|रुपए|ரூபாய்|(?<![A-Za-z])rs\b\.?)"
 _UNIT = r"(?:milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?|weeks?|pages?|users?|requests?\s*(?:/s|per\s+second)|req/s|(?:kib|mib|gib|kb|mb|gb|bytes?)|%)"
 _WORD_NUM = "|".join(_NUM_WORDS.keys())
 _PATTERN = re.compile(
@@ -24,7 +24,7 @@ _PATTERN = re.compile(
     rf"|\b(?P<wnum>{_WORD_NUM})[\s-]+(?P<wsuffix>{_UNIT})(?![\w])",
     re.I,
 )
-_CURRENCIES = {"₹": "INR", "inr": "INR", "rupee": "INR", "rupees": "INR", "rs": "INR", "rs.": "INR", "usd": "USD", "us$": "USD", "$": "DOLLAR_SYMBOL", "eur": "EUR", "€": "EUR", "gbp": "GBP", "£": "POUND_SYMBOL"}
+_CURRENCIES = {"₹": "INR", "inr": "INR", "rupee": "INR", "rupees": "INR", "rs": "INR", "रुपये": "INR", "रुपए": "INR", "ரூபாய்": "INR", "rs.": "INR", "usd": "USD", "us$": "USD", "$": "DOLLAR_SYMBOL", "eur": "EUR", "€": "EUR", "gbp": "GBP", "£": "POUND_SYMBOL"}
 _NON_BUDGET_MONEY = re.compile(r"\b(?:fee|shipping|tax|gst|vat|discount|refund|salary|revenue|penalty|fine|deposit|commission|hosting\s+cost|subscription)\b", re.I)
 _MAG_MULT = {
     "": Decimal(1),
@@ -119,7 +119,7 @@ def extract_constraints(text: str) -> list[Constraint]:
         if metric == "money":
             if _NON_BUDGET_MONEY.search(context):
                 metric = "fee_or_other_money"
-            elif re.search(r"\bbudget\b", context):
+            elif re.search(r"\bbudget\b|बजट|பட்ஜெட்", context):
                 metric = "budget"
             else:
                 metric = "money"

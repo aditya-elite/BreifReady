@@ -45,7 +45,7 @@ from app.schemas.common import (
 )
 from app.schemas.llm_output import LLMRequirement
 from app.schemas.response import BackendEvidence, Evidence, Occurrence, Requirement
-from app.services.semantics import evaluate_semantic_support
+from app.services.semantics import adds_only_padding, evaluate_semantic_support
 from app.services.structured_evidence import CODE_CONTRADICTORY, CODE_TENTATIVE
 from app.services.scope_safety import scope_risk
 from app.services.tentative import tentative_only
@@ -234,6 +234,17 @@ def _join_warnings(*warnings: str | None) -> str | None:
     return "; ".join(parts) if parts else None
 
 
+def gloss(quote: str, title: str = "") -> str:
+    """The quote plus English names for the topics, months and currency it states in Hindi, Tamil or a mix.
+
+    Used only to compare a model's English title with the client's words. The stored evidence is never changed.
+    """
+    from app.services.language import english_gloss
+
+    # A title in the client's own words needs no English counterpart.
+    return quote if title and normalise(title).strip() in normalise(quote) else english_gloss(quote, title)
+
+
 def verify_requirement(
     index: TextIndex,
     item: LLMRequirement,
@@ -295,6 +306,17 @@ def verify_requirement(
                 verification_checks=checks,
             )
 
+        # A model often pads a stated feature with a sentence of its own ("the website must allow users to...").
+        # The padding is not evidence, so it is removed; the title still has to pass every check below by itself.
+        if item.description:
+            texts = [e.quote for e in verified]
+            whole = scope_risk(item.title, item.description, texts, index.original) or evaluate_semantic_support(
+                item.title, item.description, [gloss(q, item.title) for q in texts], original=index.original, apply_scope=False,
+                reference_date=reference_date or date.today()).support == SemanticSupport.WEAK
+            if whole and adds_only_padding(item.description, texts):
+                item = item.model_copy(update={"description": None})
+                checks.append({"check": "description_removed", "result": "passed", "reason": "The proposed description added details that are not in the quote, so it was left out."})
+
         # Layer 3: does the (existing) quote plausibly support THIS requirement?
         eff_ref = reference_date if reference_date is not None else date.today()
         tentative = tentative_only(index.original, [e.quote for e in verified], item.title)
@@ -313,7 +335,7 @@ def verify_requirement(
         decision = None if risk else evaluate_semantic_support(
             item.title,
             item.description,
-            [e.quote for e in verified],
+            [gloss(e.quote, item.title) for e in verified],
             original=index.original,
             apply_scope=False,
             reference_date=eff_ref,

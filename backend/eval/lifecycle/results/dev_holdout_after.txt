@@ -1,11 +1,11 @@
 english
   classification accuracy : 8/12 (67%)
-  target requirement      : 11/12 (92%)
+  target requirement      : 12/12 (100%)
   false confirmations     : 0/6 (0%)  (ambiguous, reported clear)
   false downgrades        : 0/6 (0%)  (clear, reported uncertain)
   ambiguity detection     : 6/6 (100%)
   conflict detection      : 1/2 (50%)
-  conflict precision      : 1/1 (100%)
+  conflict precision      : 1/2 (50%)
   ambiguity precision     : 6/6 (100%)
 tamil
   classification accuracy : 7/12 (58%)
@@ -35,7 +35,7 @@ tanglish
   conflict precision      : n/a
   ambiguity precision     : 5/5 (100%)
 hinglish
-  classification accuracy : 7/12 (58%)
+  classification accuracy : 8/12 (67%)
   target requirement      : 11/12 (92%)
   false confirmations     : 0/5 (0%)  (ambiguous, reported clear)
   false downgrades        : 1/7 (14%)  (clear, reported uncertain)
@@ -44,11 +44,11 @@ hinglish
   conflict precision      : 2/2 (100%)
   ambiguity precision     : 5/6 (83%)
 ALL
-  classification accuracy : 37/60 (62%)
-  target requirement      : 53/60 (88%)
+  classification accuracy : 38/60 (63%)
+  target requirement      : 54/60 (90%)
   false confirmations     : 1/26 (4%)  (ambiguous, reported clear)
   false downgrades        : 3/34 (9%)  (clear, reported uncertain)
   ambiguity detection     : 25/26 (96%)
   conflict detection      : 3/10 (30%)
-  conflict precision      : 3/4 (75%)
+  conflict precision      : 3/5 (60%)
   ambiguity precision     : 25/28 (89%)

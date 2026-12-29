@@ -12,10 +12,10 @@ from app.schemas.request import AnalyzeRequest
 from app.schemas.response import AnalyzeResponse, LocalOmission
 from app.services.verifier import to_utf16
 from app.services.pipeline import finalize_analysis
-from app.services.scope_safety import scope_risk,disposition
+from app.services.scope_safety import VAGUE,scope_risk,disposition
 from app.services.constraints import extract_constraints
 from app.services.deadlines import extract_deadlines
-from app.services.injection import contains_injection,genuine_part
+from app.services.injection import contains_injection,genuine_parts
 from app.services.language import PROJECT_WORDS,concepts_in,detect_language,is_exclusion,is_firm_request,read_clause,split_clauses
 
 # ", but we need ..." starts a separate instruction with its own subject.
@@ -26,6 +26,9 @@ _NEW_SUBJECT=re.compile(r",?\s+and\s+(?=(?:(?:the|all|our|every|each)\s+)?(?:[\w
 _CONDITIONAL=re.compile(r"\b(?:if|when|once|unless|until|either|whether|provided|because|since|so that|or)\b",re.I)
 _ACTION=re.compile(r"^(?:please\s+)?(?:build|create|add|include|implement|provide|develop|integrate|enable|support|require|deliver|design|allow)\b|^(?:we|i|the client)\s+(?:need|want|require)\b|\b(?:must|should|shall|required|mandatory|not required|optional|needs?\s+to|has\s+to|have\s+to)\b"
     r"|\b(?:users?|customers?|guests?|visitors?|admins?|members?|staff|managers?|patients?|students?|parents?)\s+(?:can|will|need)\b|^[\w\s-]{2,40}\s(?:is|are)\s(?:only\s)?(?:available|allowed)\b|^[\w\s-]{2,30}\sneeds?\s",re.I)
+# "It should feel modern": a wish about look and feel. Worth recording, never precise enough to confirm.
+_LOOK=re.compile(r"\b(?:site|website|app|design|page|it|everything|theme|store|portal)\b.{0,30}\b(?:look|looks|feel|feels|be|seem)\b.{0,20}\b[a-z-]{4,}\b",re.I)
+_LOOK_WORD=re.compile(r"\b(?:look|looks|feel|feels)\b",re.I)
 # A sentence that talks to the reader or about the conversation, not about the product.
 _CHATTER=re.compile(r"\b(?:call me|meet(?:ing)?|talk|chat with (?:me|you)|let me know|get back|send me|thank|hope you|looking forward|quote me)\b",re.I)
 _DOMAIN=re.compile(r"\b(?:offline|encrypt(?:ed|ion)?|back(?:ed)?[\s-]?up|mobile[\s-]friendly|browsers?|devices?|screen reader|uptime|refunds?|invoices?|coupons?|discounts?|guests?|visitors?|staff|platform|software|shop|store|website|site|web app|portal|app|api|dashboard|login|authentication|registration|payment|checkout|form|search|report|catalog(?:ue)?|inventory|budget|deadline|response time|latency|storage|upload|page|access|notification|logo|design|database|hosting|export|backup|language|users?|security|interface|integration|orders?|booking|booking system|chatbot|reports?)\b",re.I)
@@ -132,26 +135,30 @@ def _type(text:str)->ProjectType:
         if re.search(pattern,t):return kind
     return ProjectType.GENERAL_SOFTWARE
 
-def extract_local_with_coverage(text:str)->tuple[LLMOutput,list[LocalOmission]]:
-    requirements=[];deliverables=[];omissions=[];injected=False;seen=set()
-    def omit(a:int,b:int,reason:str):
-        quote=text[a:b];a,b=to_utf16(text,a,b)
-        omissions.append(LocalOmission(start=a,end=b,matched_text=quote,reason=reason))
+def _clean_spans(text:str,omit)->list[tuple[int,int]]:
+    """Sentence spans with the words aimed at the software cut out and reported; genuine requests beside them stay."""
+    out=[]
     for a,b in _sentences(text):
         piece=text[a:b]
         start=a+len(piece)-len(piece.lstrip(" \t,"))
         finish=a+len(piece.rstrip(" \t,"))
+        if not re.search(r"\w",text[start:finish]):continue
+        if not contains_injection(text[start:finish]):
+            out.append((start,finish));continue
+        cursor=start
+        for x,y in genuine_parts(text[start:finish]):
+            if start+x>cursor:omit(cursor,start+x,"injection_like_text")
+            out.append((start+x,start+y));cursor=start+y
+        if cursor<finish:omit(cursor,finish,"injection_like_text")
+    return out
+
+def extract_local_with_coverage(text:str)->tuple[LLMOutput,list[LocalOmission]]:
+    requirements=[];deliverables=[];omissions=[];injected=contains_injection(text);seen=set()
+    def omit(a:int,b:int,reason:str):
+        quote=text[a:b];a,b=to_utf16(text,a,b)
+        omissions.append(LocalOmission(start=a,end=b,matched_text=quote,reason=reason))
+    for start,finish in _clean_spans(text,omit):
         clause=text[start:finish]
-        if not re.search(r"\w",clause):continue
-        if contains_injection(clause):
-            injected=True
-            kept=genuine_part(clause)
-            if kept is None:
-                omit(start,finish,"injection_like_text");continue
-            # Only the words aimed at the software are set aside; the genuine request beside them is kept.
-            if kept[0]>0:omit(start,start+kept[0],"injection_like_text")
-            if kept[1]<len(clause):omit(start+kept[1],finish,"injection_like_text")
-            start,finish=start+kept[0],start+kept[1];clause=text[start:finish]
         if len(clause)>200:
             omit(start,finish,"clause_too_long");continue
         reading=read_clause(clause,0,len(clause))
@@ -166,6 +173,7 @@ def extract_local_with_coverage(text:str)->tuple[LLMOutput,list[LocalOmission]]:
         if not (_DOMAIN.search(clause) or _SCHEDULE_OR_MONEY.search(clause) or about_delivery or concepts or PROJECT_WORDS.search(clause)
                 or re.search(r"\b(?:admin|payments?|checkout|delivery date|deliver by|due on)\b",clause,re.I)
                 or (not foreign and re.search(r"\b(?:must|shall|support|supports)\b",clause,re.I))
+                or (not foreign and _LOOK.search(clause) and (_LOOK_WORD.search(clause) or VAGUE.search(clause.lower())))
                 or is_exclusion(reading) or (foreign and is_firm_request(reading,clause))):
             omit(start,finish,"unsupported_pattern");continue
         atoms=_atoms(clause)
@@ -188,7 +196,7 @@ def extract_local_with_coverage(text:str)->tuple[LLMOutput,list[LocalOmission]]:
             else:
                 dated=any(d.is_usable and not d.is_tentative for d in deadlines)
                 explicit=bool(_ACTION.search(basis) or dated or money or (_QUANTITY_METRIC.search(basis) and extract_constraints(basis)))
-                explicit=explicit and not (about_delivery and not deadlines)
+                explicit=explicit and not (about_delivery and not deadlines) and not _LOOK_WORD.search(basis)
             risk=scope_risk(quote,None,[quote],text)
             choice=bool(_CHOICE.search(basis) and not re.search(r"\bor (?:less|more)\b",basis,re.I))
             confirmed=explicit and not risk and not choice and not reading["question"] and disposition(basis)=="positive_or_unspecified"

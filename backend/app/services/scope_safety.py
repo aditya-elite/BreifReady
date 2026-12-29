@@ -4,11 +4,13 @@ A negative result is sufficient to require review; positive results are not proo
 from __future__ import annotations
 import re
 from app.services.textnorm import normalise
-from app.services.scope_context import actors, phase, historical, later_phase, actor_actions
+from app.services.scope_context import actors, restricted_roles, phase, historical, later_phase, actor_actions
 from app.services.constraints import constraint_risk
 
 NEG = re.compile(r"\b(?:no|not|never|without|exclude[ds]?|out of scope|do not|don't|does not|doesn't|isn't|aren't|unnecessary)\b")
-OPTIONAL = re.compile(r"\b(?:might|may|maybe|perhaps|optional|if|unless|once approved|pending (?:confirmation|approval|decision|review)|awaiting (?:confirmation|approval|decision|review)|after approval|after client approval|subject to|later|future|phase (?:two|three|four|[2-9]\d*|1\d+)|nice to have|consider|evaluat(?:e|ed|ion|ing)|assess(?:ed|ment)?|explor(?:e|ed|ing)|discuss(?:ed|ion)?|after the (?:website|launch|mvp|release))\b")
+# The month in "5 May 2027" or "by May" is not the hedge in "guests may browse".
+MAY = r"(?<!\d )(?<!\dst )(?<!\dnd )(?<!\drd )(?<!\dth )(?<!\bin )(?<!\bby )(?<!\bbefore )(?<!\bof )may(?!\s+\d)"
+OPTIONAL = re.compile(r"\b(?:might|" + MAY + r"|maybe|perhaps|optional|if|unless|once approved|pending (?:confirmation|approval|decision|review)|awaiting (?:confirmation|approval|decision|review)|after approval|after client approval|subject to|later|future|phase (?:two|three|four|[2-9]\d*|1\d+)|nice to have|consider|evaluat(?:e|ed|ion|ing)|assess(?:ed|ment)?|explor(?:e|ed|ing)|discuss(?:ed|ion)?|after the (?:website|launch|mvp|release))\b")
 BOUNDS = re.compile(r"\b(?:less than|under|below|up to|at most|maximum|more than|over|above|at least|minimum|between|around|about|approximately|within)\b")
 VAGUE = re.compile(r"\b(?:modern|fast|quick|asap|affordable|secure|scalable|professional|user-friendly|high-quality|easy to use|robust|simple)\b")
 CLAUSE = re.compile(r"[.!?;\u0964]+(?=\s|$)|\r?\n+|,\s*(?=(?:not|no|without|exclude|but|build|add|create|provide|deliver)\b)|\b(?:but|however|whereas|instead)\b")
@@ -95,13 +97,13 @@ def scope_risk(title: str, description: str | None, quotes: list[str], original:
     source_pairs=actor_actions(" ".join(quotes))
     if pairs and source_pairs and not pairs <= source_pairs:
         return "The requested action is not supported for the stated actor."
-    from app.services.injection import contains_injection, genuine_part
+    from app.services.injection import contains_injection, genuine_parts
     from app.services.textnorm import normalise as _n
     for quote in quotes:
         if contains_injection(quote):
-            span=genuine_part(quote)
+            kept=" ".join(quote[a:b] for a,b in genuine_parts(quote))
             words=lambda x:set(re.findall(r"\w{3,}",_n(x)))-{"the","and","for","with","all"}
-            if span is None or not words(title) & words(quote[slice(*span)]) or contains_injection(title):
+            if not words(title) & words(kept) or contains_injection(title):
                 return "The quoted text is an instruction to the software, not a project requirement."
     quantitative = constraint_risk(claim, " ".join(quotes), original)
     if quantitative: return quantitative
@@ -121,7 +123,7 @@ def scope_risk(title: str, description: str | None, quotes: list[str], original:
         candidate_roles=set(actors(claim))
         for context in contexts:
             source_roles=set(actors(context))
-            if source_roles and not source_roles.issubset(candidate_roles) and re.search(r"\b(?:only|must|mandatory|restricted|for)\b",context):
+            if not restricted_roles(context) <= candidate_roles:
                 return "A stakeholder restriction may have been dropped; preserve the actor and scope."
             if candidate_roles and source_roles and not candidate_roles.issubset(source_roles):
                 return "The candidate applies to a different stakeholder than the source evidence."

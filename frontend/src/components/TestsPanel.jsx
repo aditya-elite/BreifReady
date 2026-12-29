@@ -126,7 +126,7 @@ export function TestsPanel({ workspace, onChange, blocked }) {
           </Button>
         </div>
         {!testable.length && <p className="mt-3 text-sm text-amber-900">Tests are built only from confirmed requirements, and there are none yet. Add the client’s clear answer on the Changes tab and approve it, or enter client answers on the Advanced tab and reanalyse.</p>}
-        {error && <p role="alert" className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
+        {error && <p role="alert" className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{error} Existing criteria and tests are unchanged.{mode === "ai" ? " You can also switch the method to built-in rules." : ""}</p>}
         {testable.length > 0 && (
           <>
             <p role="status" className="mt-3 text-sm font-medium">{covered} of {rows.length} requirements have an approved test · {untested} untested</p>

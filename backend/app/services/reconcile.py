@@ -174,6 +174,20 @@ _EXCLUSIVE = [
 ]
 
 
+# Paying in person and paying online exclude each other once the client says it is the only way.
+_ONLINE = re.compile(r"\bonline\b|\bcards?\b|\bupi\b|gateway|razorpay|stripe|paypal|ऑनलाइन|ஆன்லைன்", re.I)
+_IN_PERSON = re.compile(
+    r"\bcash\b|\bin person\b|\bat the (?:desk|counter|shop|store|office|clinic|venue)\b|\b(?:arriv\w*|check[ -]?out)\b|\b(?:counter|shop|office) (?:pe|par|la)\b|\bnerla\b|नकद|नगद|कैश|நேர்ல|நேரில்|ரொக்க|கேஷ்", re.I)
+_SOLE = re.compile(r"\bonly\b|\bnothing online\b|\bnot online\b|\bsirf\b|\bhi\b|\bdha+n\b|\bmattum\b|don'?t pay|until|ही |सिर्फ|केवल|தான்|மட்டும்", re.I)
+
+
+def _pays_in_person_instead(clause: dict, target: dict | None) -> bool:
+    if target is None or "payment" not in target["concepts"] or not _ONLINE.search(target["item"].title) or target["excluded"]:
+        return False
+    text = clause["original"]
+    return clause["intent"] in ("statement", "confirm", "add") and bool(_IN_PERSON.search(text) and _SOLE.search(text))
+
+
 # Wording that says one choice takes the place of another.
 _SWAP = re.compile(r"\b(?:instead|replace|switch|change|rather than|from .+ to)\b|badle|badhila|பதிலா|की जगह|के बजाय", re.I)
 
@@ -241,6 +255,8 @@ def reconcile(baseline: list, message: str) -> list[dict]:
             matches = []
         target = matches[0] if matches else None
         kind, reason = _classify(clause, target)
+        if _pays_in_person_instead(clause, target):
+            kind, reason = "contradiction", f"Paying only in person cannot be true together with “{target['item'].title}”."
         if clause["suspicious"]:
             # Kept visible for the reviewer, but it can never touch a requirement.
             matches, target = [], None

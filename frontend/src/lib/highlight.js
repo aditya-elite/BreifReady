@@ -29,7 +29,7 @@ export function collectSpans(text, requirements) {
       if (isHighlightable(text, ev.backend)) {
         spans.push({
           reqId: req.id,
-          status: req.status,
+          status: req.is_exclusion ? "EXCLUDED" : req.status,
           evIndex,
           start: ev.backend.start,
           end: ev.backend.end,

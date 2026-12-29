@@ -40,6 +40,7 @@ export function ScopePanel({ workspace, response }) {
           <ul className="list-disc pl-5 text-slate-700">{scope.questions.map((q) => <li key={q}>{q}</li>)}</ul>
         </details>
       )}
+      {scope.otherDeliverables.length > 0 && <p className="mt-2 text-sm text-slate-600">Suggested deliverables not tied to a requirement: {scope.otherDeliverables.join("; ")}.</p>}
       {scope.removed.length > 0 && <p className="mt-2 text-sm text-slate-600">Removed by an approved change: {scope.removed.join("; ")}.</p>}
       {scope.notApplicable.length > 0 && <p className="mt-2 text-sm text-slate-600">No longer applicable after a change: {scope.notApplicable.join("; ")}.</p>}
       <div className="mt-3 flex flex-wrap gap-2 text-sm">

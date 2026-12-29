@@ -9,7 +9,7 @@ import re
 import unicodedata
 from decimal import Decimal
 
-from app.services.injection import INJECTION
+from app.services.injection import INJECTION, genuine_parts
 from app.services.textnorm import to_utf16
 
 _TAMIL = re.compile(r"[\u0B80-\u0BFF]")
@@ -78,8 +78,10 @@ CONCEPTS: dict[str, tuple[str, re.Pattern[str]]] = {
     "report": ("reports", _rx(_w(r"reports?|analytics"), "ரிப்போர்ட்|அறிக்கை|रिपोर्ट")),
     "chat": ("chat", _rx(_w(r"chat(?:bot)?|whatsapp"), "சாட்|உரையாடல்|அரட்டை|வாட்ஸ்அப்|चैट|व्हाट्सएप")),
     "notification": ("notifications", _rx(_w(r"notifications?|alerts?|sms|reminders?|email alerts?"), "அறிவிப்பு|நோட்டிஃபிகேஷன்|நினைவூட்ட|எஸ்எம்எஸ்|सूचना|नोटिफिकेशन|रिमाइंडर|एसएमएस")),
-    "languages": ("language support", _rx(_w(r"languages?|multilingual|bilingual|tamil|hindi|english"), "மொழி|தமிழில|ஆங்கில|हिंदी|हिन्दी|अंग्रेज|तमिल|भाषा")),
+    "languages": ("language support", _rx(_w(r"languages?|multilingual|bilingual|tamil|hindi|english|telugu|malayalam|kannada|bengali|marathi|gujarati|punjabi|urdu|french|german|spanish|italian|portuguese|arabic|japanese|chinese"), "மொழி|தமிழில|ஆங்கில|हिंदी|हिन्दी|अंग्रेज|तमिल|भाषा")),
     "booking": ("booking", _rx(_w(r"bookings?|appointments?|reservations?"), "புக்கிங்|முன்பதிவு|ரிசர்வேஷன்|बुकिंग|रिजर्वेशन|अपॉइंटमेंट")),
+    "calendar": ("calendar", _rx(_w(r"calendars?"), "காலண்டர்|கேலண்டர்|कैलेंडर")),
+    "timetable": ("timetable", _rx(_w(r"time ?tables?|timings?"), "டைமிங்|நேர அட்டவணை|टाइमटेबल|टाइमिंग|समय सारणी")),
     "pages": ("pages", _rx(_w(r"pages?|pakkam|panne"), "பக்கம்|பக்கங்|பேஜ்|पेज|पन्ने")),
     "budget": ("budget", _rx(_w(r"budget|cost|quote|amount|kharcha|selavu"), "பட்ஜெட்|செலவு|बजट|खर्च")),
     "pricing": ("displayed prices", _rx(_w(r"prices?|pricing|rates?|fees?|tariffs?"), "விலை|கட்டண விவர|ஃபீஸ்|कीमत|दाम|फीस")),
@@ -106,7 +108,7 @@ _REMOVE = _rx(
     "नहीं चाहिए|नहीं (?:रखन|बनान|बनवान|करन|डालन|लगान)|हटा|ज़रूरत (?:ही )?(?:नहीं|न )|आवश्यकता नहीं|आवश्यक नहीं|ज़रूरी नहीं|मत (?:रख|बना|कर|डाल|लगा)|रद्द|रहने द|छोड़ द|निकाल|बंद कर",
 )
 _MODIFY = _rx(
-    _w(r"change[ds]?|instead|replace[ds]?|rather|make (?:it|that)|increase[ds]?|decrease[ds]?|reduce[ds]?|cut(?: down)?|lower(?:ed)?|raise[ds]?|bump(?:ed)?|extend(?:ed)?|push(?:ed)?(?: back)?|bring forward|convert|swap|postpone[ds]?|prepone[ds]?|mov(?:e|ed|ing) (?:.{1,30} )?to|switch(?: to)?|revised?|update[ds]?|not .{1,30} but|make room for"),
+    _w(r"change[ds]?|instead|replace[ds]?|rather|make (?:it|that)|increase[ds]?|decrease[ds]?|reduce[ds]?|cut(?: down)?|lower(?:ed)?|raise[ds]?|bump(?:ed)?|(?:chang|replac|increas|decreas|reduc|cutt|lower|rais|bump|extend|postpon|push|swapp|switch|revis|updat)ing|extend(?:ed)?|push(?:ed)?(?: back)?|bring forward|convert|swap|postpone[ds]?|prepone[ds]?|mov(?:e|ed|ing) (?:.{1,30} )?to|switch(?: to)?|revised?|update[ds]?|not .{1,30} but|make room for"),
     _w(r"illa,? *(?:rs\.? *)?\d[\d,]*k?"),
     _w(r"maath\w*|math(?:u|unga|idunga|anum)|thalli\w*|koota\w*|badhila|bathila|pathila|athigama\w*|kammi\w*"),
     _w(r"badh\w*|(?:hafte|din|mahine) (?:pehle|baad)|(?:vaaram|maasam|naal) (?:munnadi\w*|kazhichu)|badal\w*|badlo|badhvana|ki jagah|ke badle|bada(?:o| do| dijiye)|badha\w*|ghata\w*|kam kar\w*"),
@@ -117,7 +119,7 @@ _MODIFY = _rx(
 _ADD = _rx(
     _w(r"also|add(?:ed|itionally)?|as well|plus|include|new|too|in addition"),
     _w(r"kooda|serthu\w*|saethu\w*|sethu\w*|um (?:venum|serthu\w*|podunga|vainga)"),
-    _w(r"bhi|jod\w*|add kar\w*"),
+    _w(r"bhi|jod\w*|add kar\w*|da+l (?:do|dijiye|dena|dein)|laga (?:do|dijiye|dena|dein)"),
     "சேர்|சேரு|கூடவே|ப்பும் வேண்|கூட |மேலும்|லயும் |லேயும் |யும் வேண்டும்|உம் வேண்டும்",
     " भी|जोड़|साथ ही",
 )
@@ -165,9 +167,9 @@ _DOUBT = _rx(
 _POLITE = re.compile(r"\b(?:can|could|will|would) (?:you|u)\b.{0,20}\b(?:add|remove|drop|change|set|make|include|let|put|move|update|delete|replace)\b|\bcan we also (?:add|have|include|put|get)\b", re.I)
 _CONFIRM = _rx(
     _w(r"yes|yep|confirm(?:ed|ing)?|still|as discussed|to clarify|i mean|same as|as before|correct|exactly|that is|i\.e\."),
-    _w(r"aamam|aama|haan|ji haan|pakka|matlab|yaani|adhaavadhu"),
-    "ஆமாம்|ஆமா|அதாவது|சரிதான்",
-    "हाँ|हां|मतलब|यानी|सही है",
+    _w(r"aamam|aama|haan|ji haan|pakka|wahi (?:rahega|rahe|rakh\w*)|same (?:rahega|rakh\w*|irukkattum)|stays? the same|unchanged|as it is|apdiye|appadiye|matlab|yaani|adhaavadhu"),
+    "அப்படியே இரு|ஆமாம்|ஆமா|அதாவது|சரிதான்",
+    "वही रहे|वैसा ही|हाँ|हां|मतलब|यानी|सही है",
 )
 
 _MAGNITUDE = {
@@ -368,10 +370,12 @@ _ONLY = _rx(
     "மட்டும் போதும்", "ही काफ़ी|ही काफी|सिर्फ .{1,40}(?:चाहिए|रखो|रखिए)",
 )
 _WANT = _rx(
-    _w(r"venum|venu|vendum|thevai|kandippa|kattayam\w*|chah?iye|chahta|chahte|zaroori|zaruri|jaruri|banana hai|banani hai|banwan[ai] hai|need(?:ed|s)?|want(?:ed|s)?|required?|must"),
-    "வேண்டும்|வேணும்|தேவை(?!ய)|கட்டாயம்|அவசியம்(?! ?இல்)", "चाहिए|ज़रूरी(?! नहीं)|अनिवार्य|बनान[ाी] है|बनवान[ाी] है",
+    _w(r"keep|retain|rakhna|rakhiye|venum|venu|vendum|thevai|kandippa|kattayam\w*|chah?iye|chahta|chahte|zaroori|zaruri|jaruri|banana hai|banani hai|banwan[ai] hai|need(?:ed|s)?|want(?:ed|s)?|required?|must"),
+    "வேண்டும்|வேணும்|தேவை(?!ய)|கட்டாயம்|அவசியம்(?! ?இல்)", "चाहिए|ज़रूर रख|ज़रूरी(?! नहीं)|अनिवार्य|बनान[ाी] है|बनवान[ाी] है",
 )
-_JOIN = re.compile(r"\s*,\s+(?:(?:and|aur|aana|also|மற்றும்|और)\s+)?|\s+(?:and|aur|also|aana)\s+|\s+(?:மற்றும்|और)\s+", re.I)
+# "हटाकर", "நீக்கிட்டு" and "hatake" mean "remove it and then"; what follows is a second instruction.
+_THEN = r"(?<=हटाकर)\s+|(?<=हटा कर)\s+|(?<=निकालकर)\s+|(?<=நீக்கிட்டு)\s+|(?<=நீக்கிவிட்டு)\s+|(?<=எடுத்துட்டு)\s+|(?<=\bhatake)\s+|(?<=\bhatakar)\s+|(?<=\bhata kar)\s+|(?<=\bhata ke)\s+|(?<=\bnikaalke)\s+|(?<=\bnikalke)\s+|(?<=\beduthuttu)\s+"
+_JOIN = re.compile(_THEN + r"|\s*,\s+(?:(?:and|aur|aana|also|மற்றும்|और)\s+)?|\s+(?:and|aur|also|aana)\s+|\s+(?:மற்றும்|और)\s+", re.I)
 
 
 # The product itself, in the scripts this reader covers.
@@ -379,7 +383,7 @@ PROJECT_WORDS = _rx(_w(r"web ?site|web ?page|app|store|shop|dukaan|dukan|kadai")
 
 
 def _own_instruction(piece: str) -> bool:
-    cues = (_REMOVE, _MODIFY, _ADD, _WANT, _OPTIONAL, _POSTPONE, _ONLY, _SET, _HEDGE)
+    cues = (_REMOVE, _MODIFY, _ADD, _WANT, _OPTIONAL, _POSTPONE, _ONLY, _SET, _HEDGE, _CONFIRM)
     piece = fold_script(piece)
     topics = concepts_in(piece)
     if {"budget", "deadline"} & set(topics) and read_values(piece):
@@ -395,6 +399,11 @@ def _split_joined(text: str, start: int, end: int) -> list[tuple[int, int]]:
     return [(start, end)]
 
 
+def _trim(text: str, start: int, end: int) -> tuple[int, int]:
+    piece = text[start:end]
+    return start + len(piece) - len(piece.lstrip(" \t,")), start + len(piece.rstrip(" \t,"))
+
+
 def split_clauses(text: str) -> list[tuple[int, int, bool]]:
     """(start, end, is_question) code-point spans of non-empty clauses."""
     spans, cursor = [], 0
@@ -405,7 +414,14 @@ def split_clauses(text: str) -> list[tuple[int, int, bool]]:
         end = cursor + len(piece.rstrip(" \t,"))
         if end > start and re.search(r"\w", text[start:end]):
             question = bool(brk and "?" in brk.group())
-            spans.extend((s, e, question) for s, e in _split_joined(text, start, end))
+            pieces = [(start, end)]
+            if INJECTION.search(text[start:end]):
+                # Keep genuine requests beside the injected words; the injected rest stays visible as its own clause.
+                kept = [(start + a, start + b) for a, b in genuine_parts(text[start:end])]
+                edges = [start, *(x for span in kept for x in span), end]
+                pieces = kept + [(a, b) for a, b in zip(edges[::2], edges[1::2]) if INJECTION.search(text[a:b])]
+                pieces = sorted(_trim(text, a, b) for a, b in pieces)
+            spans.extend((s, e, question) for a, b in pieces for s, e in _split_joined(text, a, b))
         cursor = brk.end() if brk else len(text)
     return spans
 
@@ -531,6 +547,27 @@ def is_exclusion(clause: dict) -> bool:
     return clause["intent"] == "remove" and not (clause["hedged"] or clause["conditional"] or clause["question"] or clause["suspicious"])
 
 
+_MONTH_NAMES_EN = "January February March April May June July August September October November December".split()
+
+
+def english_gloss(text: str, title: str = "") -> str:
+    """`text` with the English names of what it states, for comparison only. English text is returned unchanged."""
+    if detect_language(text) == "english":
+        return text
+    out = text
+    for name, number in sorted(_MONTH_NUMBER.items(), key=lambda x: -len(x[0])):
+        if not name.isascii():
+            out = re.sub(name, f" {_MONTH_NAMES_EN[number - 1]} ", fold_script(out))
+    out = fold_script(out)
+    out = re.sub(r"तक|க்குள்|\b(?:tak|kulla|kulle)\b", " by ", out)
+    names = [CONCEPTS[c][0] for c in concepts_in(text)]
+    if PROJECT_WORDS.search(fold_script(text)):
+        names.append("app" if re.search(r"\bapp\b|ऐप|செயலி", fold_script(text), re.I) else "website")
+    # स्कूल is the word "school" in another script.
+    names += sorted(sounds_like(text, set(re.findall(r"[a-z]{4,}", title.lower()))))
+    return re.sub(r"\s+", " ", " ".join([*names, out])).strip()
+
+
 # Rough consonant classes: enough to see that कैटलॉग, கேலரி or रिपोर्ट are the English words catalogue, gallery, report.
 _LATIN_CLASS = {**dict.fromkeys("kgcqx", "K"), **dict.fromkeys("td", "T"), **dict.fromkeys("pbfvw", "P"), **dict.fromkeys("sjz", "S"), **dict.fromkeys("mn", "N"), "l": "L", "r": "R"}
 _INDIC_CLASS = {
@@ -542,6 +579,7 @@ _INDIC_CLASS = {
 
 def skeleton(word: str) -> str:
     word = fold_script(word).lower()
+    word = word.replace("sch", "sk")
     word = re.sub(r"sh|ch|tion", lambda m: {"sh": "s", "ch": "s", "tion": "sn"}[m.group()], word).replace("ph", "f")
     out = ""
     for ch in word:

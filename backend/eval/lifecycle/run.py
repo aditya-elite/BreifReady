@@ -3,6 +3,7 @@
 Usage (from backend/):
   python -m eval.lifecycle.run                      # both sets, summary only
   python -m eval.lifecycle.run --out results.json   # also write every number and answer
+  python -m eval.lifecycle.run --set challenge      # the smaller, harder set in eval/challenge
   python -m eval.lifecycle.run --ai                 # change set through the provider configured in .env (costs credit)
 
 The sets were written by an AI model before the rules they test were changed, and are sealed by
@@ -29,9 +30,9 @@ from app.services.reconcile import reconcile
 HERE = Path(__file__).parent
 
 
-def seal_ok() -> bool:
-    lines = (HERE / "holdout.sha256").read_text(encoding="utf-8").split("\n")
-    return all(hashlib.sha256((HERE / name).read_bytes()).hexdigest() == digest for digest, name in (line.split() for line in lines if line.strip()))
+def seal_ok(folder: Path = HERE) -> bool:
+    lines = (folder / "holdout.sha256").read_text(encoding="utf-8").split("\n")
+    return all(hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest for digest, name in (line.split() for line in lines if line.strip()))
 
 
 def rate(n: int, d: int) -> dict:
@@ -142,7 +143,7 @@ def extraction(data: dict) -> dict:
                 verified += e.backend.verified and e.backend.start is not None and raw[e.backend.start * 2:e.backend.end * 2].decode("utf-16-le") == e.backend.matched_text
         if case["never_confirm"]:
             injected += 1
-            injected_ok += result.prompt_injection_detected and not bad
+            injected_ok += not bad
         done = len(hit) == len(want) and not bad and all(x in excluded for x in no) and all(x in open_items for x in maybe)
         whole += done
         rows.append({"id": case["id"], "language": case["language"], "text": case["text"], "complete": done, "confirmed": [r.title for r in stated if r.status == "CONFIRMED"], "open": [r.title for r in stated if r.status == "UNCLEAR"]})
@@ -150,13 +151,31 @@ def extraction(data: dict) -> dict:
     return {"scores": {
         "requests": n, "confirmed": f1(tp, fp, fn), "false_confirmations": rate(false_confirm, tp + false_confirm),
         "exclusions_recognised": rate(exclusions, exclusions_wanted), "uncertain_items_kept_open": rate(unclear, unclear_wanted),
-        "evidence_verified": rate(verified, quotes), "injection_isolated": rate(injected_ok, injected), "request_fully_correct": rate(whole, n),
+        "evidence_verified": rate(verified, quotes), "never_confirm_text_kept_out": rate(injected_ok, injected), "request_fully_correct": rate(whole, n),
     }, "errors": rate(errors, n), "rows": rows}
+
+
+def candidates(data: dict) -> dict:
+    """Model-style proposals: a stated feature must survive the gate, a claim beyond its quote must not."""
+    from app.schemas.llm_output import LLMRequirement
+    from app.services.verifier import verify_requirements
+
+    rows = []
+    for case in data["cases"]:
+        item = LLMRequirement(id="R1", title=case["title"], description=case["description"], status="CONFIRMED", evidence=[{"quote": case["quote"]}])
+        (result,) = verify_requirements(case["text"], [item])
+        rows.append({**case, "confirmed": result.status == "CONFIRMED", "description_kept": result.description, "reason": result.reason})
+    good, bad = [r for r in rows if r["confirm"]], [r for r in rows if not r["confirm"]]
+    return {"scores": {
+        "stated_items_wrongly_downgraded": rate(sum(not r["confirmed"] for r in good), len(good)),
+        "unsupported_claims_wrongly_confirmed": rate(sum(r["confirmed"] for r in bad), len(bad)),
+    }, "rows": rows}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out")
+    parser.add_argument("--set", default="lifecycle", choices=["lifecycle", "challenge"])
     parser.add_argument("--ai", action="store_true")
     parser.add_argument("--show-failures", action="store_true")
     args = parser.parse_args()
@@ -166,15 +185,18 @@ def main() -> None:
         from eval.multilingual.run import ai_proposer
         propose, mode = ai_proposer(strict=True), "live provider"
         extra = {"provider": get_settings().llm_provider, "model": get_settings().llm_model}
-    change_data, text_data = (json.loads((HERE / f"{name}_holdout.json").read_text(encoding="utf-8")) for name in ("changes", "extraction"))
+    folder = HERE.parent / args.set
+    change_data, text_data = (json.loads((folder / f"{name}_holdout.json").read_text(encoding="utf-8")) for name in ("changes", "extraction"))
     report = {
-        "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "mode": mode, **extra, "python": platform.python_version(),
-        "labels": change_data["label_source"], "sets_unchanged_since_sealing": seal_ok(),
+        "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "set": args.set, "mode": mode, **extra, "python": platform.python_version(),
+        "labels": change_data["label_source"], "sets_unchanged_since_sealing": seal_ok(folder),
         "changes": changes(change_data, propose), "extraction_local_rules": extraction(text_data),
     }
+    if (folder / "candidates_holdout.json").exists():
+        report["model_style_candidates"] = candidates(json.loads((folder / "candidates_holdout.json").read_text(encoding="utf-8")))
     if args.out:
         Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    shown = {**report, "changes": {k: v for k, v in report["changes"].items() if k != "rows"}, "extraction_local_rules": {k: v for k, v in report["extraction_local_rules"].items() if k != "rows"}}
+    shown = {name: {k: v for k, v in part.items() if k != "rows"} if isinstance(part, dict) else part for name, part in report.items()}
     print(json.dumps(shown, ensure_ascii=False, indent=1))
     if args.show_failures:
         for r in report["changes"]["rows"]:

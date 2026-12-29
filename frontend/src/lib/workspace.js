@@ -62,12 +62,13 @@ export const activeRequirements = (ws) => ws.requirements.filter((r) => !r.remov
 /** Only verified or human-approved items feed criteria and tests. */
 export const testableRequirements = (ws) => activeRequirements(ws).filter((r) => r.status === "CONFIRMED");
 
-export function addMessage(ws, text, mode, proposals) {
+/** `compared` is the register the message was compared with; anything approved while the request ran makes a proposal stale. */
+export function addMessage(ws, text, mode, proposals, compared = ws.requirements) {
   const id = uid("m");
   const next = {
     ...ws,
     messages: [...ws.messages, { id, at: now(), text, mode }],
-    proposals: [...ws.proposals, ...proposals.map((p) => ({ ...p, id: uid("c"), messageId: id, decision: "pending", basis: stateOf(ws.requirements.find((r) => r.key === p.target_key)), duplicate: ws.proposals.some((q) => norm(q.instruction) === norm(p.instruction)) }))],
+    proposals: [...ws.proposals, ...proposals.map((p) => ({ ...p, id: uid("c"), messageId: id, decision: "pending", basis: stateOf(compared.find((r) => r.key === p.target_key)), duplicate: ws.proposals.some((q) => norm(q.instruction) === norm(p.instruction)) }))],
   };
   return log(next, "message_checked", `${proposals.length} proposed change(s)`);
 }
@@ -91,6 +92,12 @@ export function approvalWarnings(ws, proposal, { targetKey = proposal.target_key
   if (type !== "clarification" && rivals.length) out.push({ text: `${rivals.length} other undecided change(s) also affect ${target.key}: ${rivals.map((p) => `“${p.instruction}”`).join("; ")}.` });
   if (type === "contradiction") out.push({ text: "This conflicts with the record and the client did not say it replaces it. Approving makes the new wording the current one." });
   return out;
+}
+
+/** A short title for a new requirement, from the client's own words: "Also add a photo gallery." becomes "Photo gallery". */
+export function additionTitle(instruction) {
+  const rest = instruction.trim().replace(/^(?:(?:also|and|then|please|kindly)\s+)*(?:add|include)\s+(?:(?:an?|the)\s+)?/i, "").replace(/[\s.!]+$/, "");
+  return rest ? rest[0].toUpperCase() + rest.slice(1) : instruction.trim();
 }
 
 /** One message about several requirements becomes one undecided change for each of them. */

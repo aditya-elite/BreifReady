@@ -1,0 +1,157 @@
+{
+ "label_source": "AI-written, sealed before this round of fixes; not reviewed by a person. Written by hand in the style of a model's answer; not live provider output",
+ "cases": [
+  {
+   "id": "p01",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Bakery website",
+   "description": "The client needs a website for their bakery business.",
+   "quote": "Build a website for our bakery",
+   "confirm": true
+  },
+  {
+   "id": "p02",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Customer login functionality",
+   "description": "The website must allow customers to log in to their accounts.",
+   "quote": "customer login",
+   "confirm": true
+  },
+  {
+   "id": "p03",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Online payment integration",
+   "description": "Users should be able to pay for their orders online.",
+   "quote": "online payment",
+   "confirm": true
+  },
+  {
+   "id": "p04",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Order tracking feature",
+   "description": "Customers can track the status of their orders.",
+   "quote": "order tracking",
+   "confirm": true
+  },
+  {
+   "id": "p05",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Budget of Rs 60,000",
+   "description": "The client has a total budget of Rs 60,000 for the project.",
+   "quote": "Budget is Rs 60,000",
+   "confirm": true
+  },
+  {
+   "id": "p06",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Delivery by 25 January 2027",
+   "description": "The project must be completed by this date.",
+   "quote": "Deliver by 25 January 2027",
+   "confirm": true
+  },
+  {
+   "id": "p07",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Stripe payment integration",
+   "description": "Payments are processed through Stripe.",
+   "quote": "online payment",
+   "confirm": false
+  },
+  {
+   "id": "p08",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Customer login with OTP",
+   "description": "Customers log in using a one-time password.",
+   "quote": "customer login",
+   "confirm": false
+  },
+  {
+   "id": "p09",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Budget of Rs 90,000",
+   "description": "The client has Rs 90,000.",
+   "quote": "Budget is Rs 60,000",
+   "confirm": false
+  },
+  {
+   "id": "p10",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Delivery by 25 February 2027",
+   "description": "Due in February.",
+   "quote": "Deliver by 25 January 2027",
+   "confirm": false
+  },
+  {
+   "id": "p11",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Blog section",
+   "description": "The website must include a blog.",
+   "quote": "add a blog",
+   "confirm": false
+  },
+  {
+   "id": "p12",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Live chat",
+   "description": "Visitors can chat with staff.",
+   "quote": "chat",
+   "confirm": false
+  },
+  {
+   "id": "p13",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Admin dashboard",
+   "description": "Staff manage orders in a dashboard.",
+   "quote": "order tracking",
+   "confirm": false
+  },
+  {
+   "id": "p14",
+   "text": "Build a website for our bakery with customer login, online payment and order tracking. Budget is Rs 60,000. Deliver by 25 January 2027. Maybe add a blog. No chat is needed.",
+   "title": "Mobile app for order tracking",
+   "description": "A mobile app lets customers track orders.",
+   "quote": "order tracking",
+   "confirm": false
+  },
+  {
+   "id": "p15",
+   "text": "Hume ek website chahiye. Login chahiye. Payment nahi chahiye. Shayad gallery bhi chahiye. Budget 50,000 hai.",
+   "title": "Website development",
+   "description": "The client wants a website.",
+   "quote": "Hume ek website chahiye",
+   "confirm": true
+  },
+  {
+   "id": "p16",
+   "text": "Hume ek website chahiye. Login chahiye. Payment nahi chahiye. Shayad gallery bhi chahiye. Budget 50,000 hai.",
+   "title": "Login functionality",
+   "description": "Users must be able to log in to the website.",
+   "quote": "Login chahiye",
+   "confirm": true
+  },
+  {
+   "id": "p17",
+   "text": "Hume ek website chahiye. Login chahiye. Payment nahi chahiye. Shayad gallery bhi chahiye. Budget 50,000 hai.",
+   "title": "Budget of 50,000",
+   "description": "The total budget is 50,000.",
+   "quote": "Budget 50,000 hai",
+   "confirm": true
+  },
+  {
+   "id": "p18",
+   "text": "Hume ek website chahiye. Login chahiye. Payment nahi chahiye. Shayad gallery bhi chahiye. Budget 50,000 hai.",
+   "title": "Payment functionality",
+   "description": "Users can pay online.",
+   "quote": "Payment",
+   "confirm": false
+  },
+  {
+   "id": "p19",
+   "text": "Hume ek website chahiye. Login chahiye. Payment nahi chahiye. Shayad gallery bhi chahiye. Budget 50,000 hai.",
+   "title": "Photo gallery",
+   "description": "The site shows photos.",
+   "quote": "gallery bhi chahiye",
+   "confirm": false
+  }
+ ]
+}

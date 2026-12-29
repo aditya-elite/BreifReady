@@ -5,9 +5,11 @@ import { generateTests, reconcileMessage } from "../api/workspace.js";
 import { ErrorBanner } from "../components/ErrorBanner.jsx";
 import { nextStep } from "../components/NextStep.jsx";
 import { currentBrief, currentScope } from "../lib/current.js";
+import { draftFromResponse } from "../lib/draft.js";
+import { approvedView } from "../lib/effective.js";
 import { scopeCsv, testsCsv } from "../lib/exports.js";
 import { makeProject, parseProject } from "../lib/projects.js";
-import { addMessage, approvalWarnings, archivedTests, createWorkspace, decide, impactOf, mergeGenerated, splitProposal, testableRequirements, undoDecision, updateItem } from "../lib/workspace.js";
+import { additionTitle, addMessage, approvalWarnings, archivedTests, createWorkspace, decide, impactOf, mergeGenerated, splitProposal, testableRequirements, undoDecision, updateItem } from "../lib/workspace.js";
 import { SAMPLE_RESPONSE, SAMPLE_TEXT } from "../data/sampleResponse.js";
 
 const req = (id, title, over = {}) => ({ id, title, status: "CONFIRMED", evidence: [{ quote: title, backend: { verified: true, matched_text: title } }], ...over });
@@ -160,4 +162,43 @@ it("suggests the next step from the state of the project", () => {
   expect(nextStep(createWorkspace(response)).tab).toBe("tests");
   expect(nextStep(start(change())).tab).toBe("changes");
   expect(nextStep(start(change()), false).tab).toBe("advanced");
+});
+
+describe("one current state in every view", () => {
+  const change2 = (over) => ({ ...change(), previous: null, ...over });
+  const pay = SAMPLE_RESPONSE.requirements.find((r) => r.title === "Payment integration").id;
+  const login = SAMPLE_RESPONSE.requirements.find((r) => r.title === "Login functionality").id;
+  const agree = (ws) => {
+    const view = approvedView(draftFromResponse(SAMPLE_RESPONSE), ws).draft;
+    const scope = currentScope(ws, SAMPLE_RESPONSE);
+    expect(new Set(view.questions.map((q) => q.text))).toEqual(new Set(scope.questions));
+    expect(new Set(view.deliverables.map((d) => d.text))).toEqual(new Set([...scope.rows.flatMap((r) => r.deliverables), ...scope.otherDeliverables]));
+    expect(view.scope.length).toBe(scope.counts.confirmed);
+    return view;
+  };
+
+  it("agrees after a removal, an addition, a modification and each undo", () => {
+    let ws = addMessage(createWorkspace(SAMPLE_RESPONSE), "m", "rules", [
+      change2({ type: "removal", target_key: pay, instruction: "no payment" }), change2({ type: "addition", target_key: null, instruction: "add chat" }), change2({ target_key: login, instruction: "login by phone" })]);
+    agree(ws);
+    ws = approve(ws, 0);
+    const view = agree(ws);
+    expect(JSON.stringify([view.questions, view.toBeConfirmed])).not.toMatch(/payment/i); // the gateway question went with it
+    ws = approve(ws, 1, { wording: "Chat" });
+    agree(ws);
+    ws = approve(ws, 2, { wording: "Login by phone number" });
+    agree(ws);
+    for (const i of [0, 1, 2]) { ws = undoDecision(ws, ws.proposals[i].id); agree(ws); }
+  });
+
+  it("treats a proposal as stale when the requirement changed while the message was being compared", () => {
+    const sent = createWorkspace(response);
+    let ws = approve(addMessage(sent, "a", "rules", [change()]), 0, { wording: "Budget ₹60,000" });
+    ws = addMessage(ws, "b", "rules", [change({ instruction: "Budget 70,000 kar do" })], sent.requirements);
+    expect(approvalWarnings(ws, ws.proposals[1])[0].text).toContain("has changed since");
+  });
+});
+
+it("names an addition in the client's own words", () => {
+  expect(["Also add a photo gallery.", "Please include the FAQ page", "We need chat"].map(additionTitle)).toEqual(["Photo gallery", "FAQ page", "We need chat"]);
 });

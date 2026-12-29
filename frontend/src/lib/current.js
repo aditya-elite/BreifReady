@@ -10,7 +10,7 @@ const TOPICS = [/payment|\bpay\b|gateway|refund|पेमेंट|भुगत�
 const CASH_ONLY = /cash[\s-]*on[\s-]*delivery|\bcod\b|कैश ऑन डिलीवरी|கேஷ் ஆன் டெலிவரி/i;
 
 /** Open gaps about something that has since been removed, or a gateway once payment is cash on delivery only. */
-function retiredGaps(ws) {
+export function retiredGaps(ws) {
   const retired = new Set();
   const stated = ws.requirements.filter((r) => !r.removed && r.status !== "MISSING");
   for (const gap of ws.requirements.filter((r) => !r.removed && r.status === "MISSING")) {
@@ -36,6 +36,8 @@ export function currentScope(ws, response) {
     // A reworded requirement no longer matches the deliverable and question written for the old text.
     const original = r.rid && !r.changed;
     const listed = original ? response.deliverables.filter((d) => d.requirement_id === r.rid).map((d) => d.item) : [];
+    // The same wording as on the Brief and Deliverables tabs.
+    if (r.rid && r.changed && r.status === "CONFIRMED" && response.deliverables.some((d) => d.requirement_id === r.rid)) listed.push(`${r.title} (approved change)`);
     const suggested = !listed.length && r.changed && r.status === "CONFIRMED" ? [`${r.title} (suggested deliverable, not yet agreed)`] : [];
     const tests = ws.tests.filter((t) => t.requirementKey === r.key && t.review !== "rejected");
     return {
@@ -78,7 +80,9 @@ export function currentScope(ws, response) {
   ];
   const notApplicable = ws.requirements.filter((r) => retired.has(r.key)).map((r) => `${r.key} ${r.title}`);
   const removed = ws.requirements.filter((r) => r.removed).map((r) => `${r.key} ${r.title}`);
-  return { rows, counts, readiness, reasons, questions: [...new Set(questions)], notApplicable, removed };
+  const known = new Set(ws.requirements.map((r) => r.rid).filter(Boolean));
+  const otherDeliverables = response.deliverables.filter((d) => !known.has(d.requirement_id)).map((d) => d.item);
+  return { otherDeliverables, rows, counts, readiness, reasons, questions: [...new Set(questions)], notApplicable, removed };
 }
 
 /** The approved scope as plain text, for copying or downloading. It never includes undecided changes. */
@@ -93,6 +97,7 @@ export function currentBrief(scope) {
     ...part("Excluded by the client", scope.rows.filter((r) => r.excluded).map(described)),
     ...part("Not yet decided", by("MISSING").map(described)),
     ...part("Deliverables", scope.rows.flatMap((r) => r.deliverables)),
+    ...part("Suggested deliverables not tied to a requirement", scope.otherDeliverables || []),
     ...part("Questions for the client", scope.questions),
     ...part("Removed from scope", scope.removed),
     ...(scope.counts.pending ? ["", `${scope.counts.pending} proposed change(s) are not decided and are not included.`] : []),

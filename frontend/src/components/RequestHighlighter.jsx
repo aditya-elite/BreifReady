@@ -6,8 +6,10 @@ const MARK_BASE =
   "cursor-pointer rounded-sm px-0.5 border-b-2 transition-colors focus-visible:outline-indigo-600";
 const MARK_STYLES = {
   CONFIRMED: "bg-emerald-100 border-emerald-600 hover:bg-emerald-200",
+  EXCLUDED: "bg-slate-200 border-dotted border-slate-600 hover:bg-slate-300",
   UNCLEAR: "bg-amber-100 border-dashed border-amber-600 hover:bg-amber-200",
 };
+const MARK_LABELS = { CONFIRMED: "Confirmed", UNCLEAR: "Unclear", EXCLUDED: "Excluded" };
 const MARK_FOCUSED = "ring-2 ring-indigo-500 ring-offset-1 !bg-indigo-100";
 
 /**
@@ -78,8 +80,8 @@ export function RequestHighlighter({ text, requirements, focusedId, pinnedId, on
               data-focused={focused ? "true" : undefined}
               data-active={seg.active ? "true" : undefined}
               aria-pressed={pinnedId != null && ids.includes(pinnedId)}
-              aria-label={`${seg.top.status === "CONFIRMED" ? "Confirmed" : "Unclear"}: ${req?.title ?? seg.top.reqId}`}
-              title={`${seg.top.status === "CONFIRMED" ? "Confirmed" : "Unclear"}: ${req?.title ?? ""}`}
+              aria-label={`${MARK_LABELS[seg.top.status]}: ${req?.title ?? seg.top.reqId}`}
+              title={`${MARK_LABELS[seg.top.status]}: ${req?.title ?? ""}`}
               className={`${MARK_BASE} ${MARK_STYLES[seg.top.status]} ${focused || seg.active ? MARK_FOCUSED : ""} ${
                 seg.covering.length > 1 ? "outline outline-1 outline-slate-400" : ""
               }`}
@@ -112,6 +114,13 @@ export function RequestHighlighter({ text, requirements, focusedId, pinnedId, on
             Unclear &middot; dashed underline
           </Badge>
         </li>
+        {requirements.some((r) => r.is_exclusion) && (
+          <li>
+            <Badge tone="slate" icon={"\u2212"}>
+              Excluded &middot; dotted underline
+            </Badge>
+          </li>
+        )}
         <li>
           <Badge tone="slate" icon={"\u2205"}>
             Missing &middot; nothing to highlight

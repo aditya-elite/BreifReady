@@ -65,6 +65,7 @@ Schemas reject unknown fields. `mode` is `rules` (no API key) or `ai`.
 - Model output is untrusted candidate data. Python checks it.
 - Quotations must be found in the original text; highlight positions are UTF-16 offsets into that text.
 - An item is never Confirmed when the clause that holds its quotation refuses, doubts or postpones it, in English, Hindi, Tamil, Hinglish or Tanglish.
+- A model's own explanation of a stated feature ("the website must allow users to...") is removed instead of costing the feature its Confirmed status. This happens only when the title passes every check by itself and the explanation adds no figure, product, language, refusal, option or special kind of the feature.
 - A matching quotation is necessary but not enough: dates, budgets, quantities, technologies, tentative wording and exclusions are also checked.
 - In the change workflow, AI proposals need a verbatim quote; unknown requirement IDs are dropped; introduced numbers are withheld; uncertainty found by rules is kept.
 - Nothing changes scope until a person approves it. BriefReady sends nothing to clients.
@@ -89,7 +90,7 @@ The first analysis is never edited. The current scope is derived from it plus ap
 
 Types: addition, modification, removal, contradiction, clarification, unclassified. A refusal followed by a named alternative for the same item ("payment venda, cash on delivery mattum podhum") is shown as one linked replacement. Making something optional, postponing it or limiting it counts as a modification. Text aimed at the software ("ignore previous instructions") is set aside as unclassified; neighbouring requests, even in the same sentence, are still read. Repeated instructions are flagged. An instruction that matches several requirements can be split into one decision for each.
 
-A different value is a modification only when the client asks to set it ("Budget 60,000 kar do"). Without such wording ("our budget is 60,000") it is a contradiction, and approving it needs an extra confirmation. The same confirmation is needed when the requirement changed after the message was compared, or when another undecided change affects it. An old proposal cannot bring back a removed requirement.
+A different value is a modification only when the client asks to set it ("Budget 60,000 kar do"). Without such wording ("our budget is 60,000") it is a contradiction, and approving it needs an extra confirmation. The same confirmation is needed when the requirement changed after the message was compared, or when another undecided change affects it. An old proposal cannot bring back a removed requirement. In AI mode, a plain refusal is always treated as a removal, even if the model calls it a modification.
 
 Counts of admins, users, products, branches, languages and photos (digits or number words), money ranges, and budgets written as words such as "two lakh" are compared as values.
 
@@ -128,10 +129,11 @@ See the README for setup and `.env.example` files for configuration.
 cd backend && pytest -q
 python -m eval.run_eval && python -m eval.safety_suite
 python -m eval.lifecycle.run --out results.json        # sealed sets, rules
+python -m eval.lifecycle.run --set challenge           # the smaller, harder set
 python -m eval.lifecycle.run --ai --out live.json      # your provider; uses credit
 python -m eval.multilingual.run eval/multilingual/holdout.json
 cd ../frontend && npm test && npm run test:provenance && npm run build
-npm run test:lifecycle && npm run test:e2e   # running app and Playwright needed; steps are at the top of the script
+npm run test:demo && npm run test:lifecycle && npm run test:e2e   # running app and Playwright needed; steps are at the top of the script
 ```
 
 To have a person check benchmark labels in a spreadsheet, see `backend/eval/multilingual/review.py`.
@@ -140,17 +142,18 @@ To have a person check benchmark labels in a spreadsheet, see `backend/eval/mult
 
 | Check | Before | Now |
 | :--- | ---: | ---: |
-| Backend tests (Python 3.11 and 3.13) | 557 passed | 621 passed |
-| Frontend tests | 149 passed | 173 passed |
+| Backend tests (Python 3.11 and 3.13) | 621 passed | 679 passed |
+| Frontend tests | 173 passed | 176 passed |
 | Provenance tests | 21 passed | 21 passed |
-| Browser workflow, Chromium, 1440/1024/768/390/320 px, local rules | not re-run | 155 passed |
-| Browser lifecycle, Chromium, 1440x900, 1280x800, 768x1024, 390x844, local rules | did not exist | 164 passed |
+| Browser workflow, Chromium, 1440/1024/768/390/320 px, local rules | 155 passed | 155 passed |
+| Browser lifecycle, Chromium, 1440x900, 1280x800, 768x1024, 390x844, local rules | 164 passed | 164 passed |
+| Three demonstration workflows, Chromium, 1440x900 and 390x844, local rules | did not exist | 52 passed |
 
-**No figure below was checked by a person, and none measures AI mode.** "Before" is the previous version of the code, scored with the same script.
+**No figure below was checked by a person, and none measures AI mode.** In the test table, "Before" is commit `f31d22d`. In the sealed-set tables it is commit `4d9dcd0`, scored with the same script.
 
 ### Sealed set
 
-130 messages with 148 expected changes, and 30 first requests, in five language styles (`backend/eval/lifecycle`). An AI model wrote and sealed them before changing the rules, then scored the new rules once; later fixes left every score unchanged. The same model wrote both the messages and the rules, so real client messages will score lower.
+130 messages with 148 expected changes, and 30 first requests, in five language styles (`backend/eval/lifecycle`). An AI model wrote and sealed them before changing the rules, then scored the new rules once. Later fixes left the change scores as they were and raised separate items confirmed from 49 to 50 of 55. The same model wrote both the messages and the rules, so real client messages will score lower.
 
 | Change messages | Before | Now |
 | :--- | ---: | ---: |
@@ -170,11 +173,31 @@ To have a person check benchmark labels in a spreadsheet, see `backend/eval/mult
 
 | First requests, local rules | Before | Now |
 | :--- | ---: | ---: |
-| Stated requirements confirmed as separate items | 8/55 | 49/55 |
-| Confirmed items that should not have been | 0/8 | 0/49 |
+| Stated requirements confirmed as separate items | 8/55 | 50/55 |
+| Confirmed items that should not have been | 0/8 | 0/50 |
 | Refusals recognised | 0/10 | 10/10 |
 | Uncertain items kept open | 4/13 | 13/13 |
 | Quotes at the exact position | 39/39 | 82/82 |
+
+### Challenge set
+
+46 messages with 58 expected changes, 8 first requests and 19 model-style proposals (`backend/eval/challenge`), aimed at indirect contradictions, replacements, tentative wording, negation, several changes in one sentence and injected instructions. AI-written and sealed before this round of fixes. **Only the first column is a fair test of the rules:** the failures were then read and fixed, so the second column shows that the faults are gone, not accuracy on new wording. Labels that could be argued either way are listed in the file and were not changed.
+
+| Challenge set | First run (`f31d22d`) | After the fixes |
+| :--- | ---: | ---: |
+| Change type | 43/58 (74%) | 56/58 (97%) |
+| Target requirement | 51/58 (88%) | 58/58 |
+| Contradiction: recall / precision | 11/18 and 11/12 | 16/18 and 16/16 |
+| Ambiguity: recall / precision | 7/7 and 7/7 | 7/7 and 7/7 |
+| Every change in the message fully right | 32/46 | 44/46 |
+| Quotes at the exact position (messages) | 46/46 | 46/46 |
+| First requests: stated items confirmed / wrongly confirmed | 17/19 and 0/17 | 19/19 and 0/19 |
+| Model-style proposals: stated items wrongly downgraded | 8/9 | 0/9 |
+| Model-style proposals: unsupported claims confirmed | 0/10 | 0/10 |
+
+### Live provider spot check
+
+Two calls on the deployed site at commit `f31d22d`, 29 December 2026, with synthetic text. The first analysis confirmed 1 of 6 stated requirements, because the model's added explanations failed the evidence check. The change comparison read a budget change and an addition correctly and called a refusal a modification; the rules flagged the disagreement. Both faults are fixed and covered by tests that imitate those answers. The fixed version has not yet been run against the live provider.
 
 ### Development sets
 
@@ -182,15 +205,15 @@ The rules were adjusted while looking at these messages, so they show progress, 
 
 | Set | Type before | Type now | Target before | Target now |
 | :--- | ---: | ---: | ---: | ---: |
-| 60 older messages (`holdout.json`) | 27/60 | 37/60 | 41/60 | 53/60 |
-| 60 development messages (`cases.json`) | 46/60 | 47/60 | 49/60 | 50/60 |
+| 60 older messages (`holdout.json`) | 27/60 | 38/60 | 41/60 | 54/60 |
+| 60 development messages (`cases.json`) | 46/60 | 48/60 | 49/60 | 51/60 |
 | 200 messages (`candidate_200.json`) | 167/200 | 199/200 | 191/200 | 199/200 |
 
 On the 60 older messages only 3 of 10 contradictions are found: most are implied rather than stated.
 
-Raw outputs are in `backend/eval/lifecycle/results`. The 30 scripted pipeline cases (`python -m eval.run_eval`) are unchanged.
+Raw outputs are in `backend/eval/lifecycle/results` and `backend/eval/challenge/results`. The 30 scripted pipeline cases (`python -m eval.run_eval`) are unchanged.
 
-Local server time over 100 requests, in process without network (median / 95th percentile): analysis 22 / 30 ms, change comparison 4 / 6 ms, test generation 3 / 4 ms. AI provider latency and accuracy, and cold-start time on the hosting service, have not been measured.
+Local server time over 100 requests, in process without network (median / 95th percentile): analysis 22 / 30 ms, change comparison 4 / 6 ms, test generation 3 / 4 ms. These times were measured at `f31d22d`. AI provider latency and accuracy, and cold-start time on the hosting service, have not been measured.
 
 ## 12. Known limitations
 
@@ -200,7 +223,8 @@ Local server time over 100 requests, in process without network (median / 95th p
 - The Requirements and Advanced tabs and the traceability export describe the first analysis; use Current scope.
 - No task or source-module records, no shared storage, no automatic test execution.
 - Cancelling stops the browser waiting; a provider call already sent may still finish on the server.
-- Not verified: Firefox, Safari, physical phones, screen readers, AI mode with a real model.
+- Not verified: Firefox, Safari, physical phones, screen readers, AI test generation with a real model.
+- In AI mode, an English title for a Hindi or Tamil quotation is confirmed only for topics the language reader knows. Other titles stay Unclear.
 
 ## 13. Roadmap
 

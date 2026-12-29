@@ -1413,7 +1413,8 @@
               "source_evidence",
               "scope_constraints",
               "lexical_support",
-              "local_nli"
+              "local_nli",
+              "description_removed"
             ],
             "title": "Check"
           },

@@ -102,21 +102,22 @@ npm run dev
 
 ## Measured Accuracy (Built-in Rules)
 
-All labels were written by an AI model and have not been reviewed by a person. AI mode has not been measured.
+All labels were written by an AI model and have not been reviewed by a person. AI mode has only been spot-checked, not measured.
 
 | Set | Change type | Target requirement |
 | :--- | :--- | :--- |
 | 130 sealed messages, 148 changes (first run) | 93% (137/148) | 94% (139/148) |
-| 60 older messages, now used for development | 62% (37/60) | 88% (53/60) |
+| 46 harder messages, 58 changes, before the rules were adjusted to them | 74% (43/58) | 88% (51/58) |
+| 60 older messages, now used for development | 63% (38/60) | 90% (54/60) |
 
-The sealed messages were written before the rules were changed, but by the same AI model that then changed them, so expect lower accuracy on real client messages. The older set has harder, more indirect wording. Details, per-language results and commands are in the [product documentation](docs/PRODUCT_DOCUMENTATION.md#11-measured-results).
+The sealed messages were written before the rules were changed, but by the same AI model that then changed them, so expect lower accuracy on real client messages. The other two sets have harder, more indirect wording and are the better guide. Details, per-language results and commands are in the [product documentation](docs/PRODUCT_DOCUMENTATION.md#11-measured-results).
 
 ---
 
 ## Limitations
 
 - **Partial multilingual support:** Multilingual support has been tested and is partial; it is not full or accurate multilingual support, and some sentences are misread or missed. Readings require human confirmation.
-- **Unmeasured AI mode:** AI mode for change management and test generation has not been measured with a real model.
+- **Unmeasured AI mode:** AI mode was tried with a real model on two synthetic messages only. AI test generation has not been tried with a real model.
 - **Manual change-type review:** The detected change type must be checked by the user.
 - **Browser-only storage:** Saved projects stay in one browser.
 - **Baseline views:** The Requirements and Advanced tabs keep the first analysis. Use the **Current scope** tab for the approved state.

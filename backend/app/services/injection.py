@@ -37,14 +37,11 @@ def contains_injection(text: str) -> bool:
     return bool(INJECTION.search(_fold(text)))
 
 
-def genuine_part(text: str) -> tuple[int, int] | None:
-    """(start, end) of the longest piece of `text` before or after the injected words, or None.
-
-    The result is an exact slice, so it can be quoted as evidence.
-    """
+def genuine_parts(text: str) -> list[tuple[int, int]]:
+    """(start, end) of what stands before and after the injected words. Exact slices, so they can be quoted as evidence."""
     matches = list(INJECTION.finditer(text))
     if not matches:
-        return (0, len(text)) if text.strip() else None
+        return [(0, len(text))] if text.strip() else []
     before = [m.start() for m in _CUT.finditer(text, 0, matches[0].start() + 1)]
     after = [m.end() for m in _CUT.finditer(text, matches[-1].end())]
     pieces = [(0, before[-1])] if before else []
@@ -61,4 +58,9 @@ def genuine_part(text: str) -> tuple[int, int] | None:
         a += len(opening.group()) if opening else 0
         if b > a and not contains_injection(text[a:b]) and len(re.findall(r"\w+", text[a:b])) > 1:
             clean.append((a, b))
-    return max(clean, key=lambda s: s[1] - s[0], default=None)
+    return clean
+
+
+def genuine_part(text: str) -> tuple[int, int] | None:
+    """The longest genuine piece, or None when the whole text is aimed at the software."""
+    return max(genuine_parts(text), key=lambda s: s[1] - s[0], default=None)

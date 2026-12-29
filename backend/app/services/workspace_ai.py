@@ -84,7 +84,7 @@ async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[d
         "list proposed changes. quote must be copied character for character from the message. english_meaning is a faithful "
         "English rendering. target_key is a key from the requirements or null. Set uncertain=true for hedged, conditional or "
         "ambiguous statements. Use modification only when the client clearly replaces something already agreed (for example 'Budget 60,000 kar do' or 'change it to'); a different "
-        "value without such wording is a contradiction. A request for something not listed is an addition. venda, vendam, nahi chahiye, வேண்டாம் and नहीं चाहिए mean not wanted.",
+        "value without such wording is a contradiction. A request for something not listed is an addition. Saying that a listed item is not wanted is a removal, never a modification. venda, vendam, nahi chahiye, வேண்டாம் and नहीं चाहिए mean not wanted.",
         json.dumps({"requirements": [b.model_dump() for b in baseline], "message": message}, ensure_ascii=False),
         settings,
     )
@@ -111,6 +111,9 @@ async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[d
             rule = overlapping[0]
             if {rule["type"], item.type} & {"removal", "modification", "contradiction"} and rule["type"] != item.type:
                 ambiguities.append(f"The built-in rules read this as {rule['type']}, the AI as {item.type}.")
+            # A plain refusal is never a rewording: approving it as one would leave the refused item in scope.
+            if rule["type"] == "removal" and rule["confidence"] == "clear" and item.type == "modification":
+                item = item.model_copy(update={"type": "removal"})
             if rule["target_key"] and rule["target_key"] != (target.key if target else None):
                 ambiguities.append(f"The built-in rules link this to {rule['target_key']}. Check which requirement is meant.")
         covered.append((match.start16, match.end16))

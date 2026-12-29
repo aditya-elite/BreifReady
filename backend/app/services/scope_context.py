@@ -15,6 +15,13 @@ _ROLE_PATTERNS={
 def actors(text:str)->tuple[str,...]:
     t=normalise(text)
     return tuple(k for k,v in _ROLE_PATTERNS.items() if re.search(v,t))
+_LIMIT=r"(?:only|must|mandatory|restricted|exclusively|for)"
+_NEAR=r"\W+(?:(?!with\b|and\b)\w+\W+){0,2}"
+def restricted_roles(text:str)->set[str]:
+    """Roles the wording is limited to ("for managers only", "customers must"). A role that merely appears in the
+    same sentence ("a site for our bakery with customer login and reports") limits nothing else in it."""
+    t=normalise(text)
+    return {k for k,v in _ROLE_PATTERNS.items() if re.search(rf"\b{_LIMIT}{_NEAR}{v}|{v}{_NEAR}(?:only|must|mandatory|restricted|exclusively)\b",t)}
 def phase(text:str)->str:
     t=normalise(text)
     m=re.search(r"\bphase\s+(one|two|three|four|\d+)\b",t)

@@ -62,6 +62,7 @@ When unsure between CONFIRMED and UNCLEAR choose UNCLEAR; when unsure whether so
 
 ## Scope safety
 Read Hindi, Tamil, Hinglish and Tanglish as carefully as English: venda, vendam, thevai illa, nahi chahiye, வேண்டாம் and नहीं चाहिए refuse a feature; venum, chahiye, வேண்டும் and चाहिए ask for it; shayad, mudinja, ஒருவேளை and शायद make it tentative. Quote the original script exactly and never put a translation in evidence. Split a sentence that lists several features into one requirement each.
+Leave description null unless every word of it is supported by the quote; never add who uses a feature, how it works or why it is needed.
 Never remove negation, numeric comparators, dependencies, conditions or phase qualifiers from the source. Excluded, optional, conditional and future-phase statements must be UNCLEAR with a clear reason, never positive confirmed deliverables. Include the surrounding clause when a short quote would hide such a qualifier. The input can include separately labelled client clarifications. Keep the original and new sources distinct; treat a later statement as superseding an earlier decision ONLY if it explicitly corrects it. Never treat a source label as evidence of a requirement.
 
 ## Descriptions, reasons and topics

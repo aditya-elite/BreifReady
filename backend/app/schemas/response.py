@@ -81,7 +81,7 @@ class Evidence(_Strict):
 
 
 class VerificationCheck(_Strict):
-    check: Literal["source_evidence","scope_constraints","lexical_support","local_nli"]
+    check: Literal["source_evidence","scope_constraints","lexical_support","local_nli","description_removed"]
     result: Literal["passed","failed","partial","skipped","inconclusive"]
     reason: str
 

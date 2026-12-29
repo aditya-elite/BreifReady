@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import { Panel, Badge, Button, Spinner, inputClass } from "./ui.jsx";
 import { ModeSelect } from "./ModeSelect.jsx";
 import { reconcileMessage } from "../api/workspace.js";
-import { activeRequirements, addMessage, approvalWarnings, splitProposal, canUndo, clarificationQuestion, decide, impactOf, needsTarget, undoDecision } from "../lib/workspace.js";
+import { activeRequirements, addMessage, additionTitle, approvalWarnings, splitProposal, canUndo, clarificationQuestion, decide, impactOf, needsTarget, undoDecision } from "../lib/workspace.js";
 import { MAX_CHARS } from "../lib/constants.js";
 import { SlowNotice } from "./SlowNotice.jsx";
 import { downloadImpactReport } from "../lib/impactReport.js";
@@ -21,7 +21,7 @@ const named = (list) => list.map((d) => `${d.key} ${d.title}`);
 
 function Proposal({ workspace, response, proposal, onDecide, onUndo, onCopy, onSplit }) {
   const [targetKey, setTargetKey] = useState(proposal.target_key || "");
-  const [wording, setWording] = useState(proposal.type === "addition" && !proposal.target_key ? (proposal.language === "english" ? proposal.instruction : proposal.normalized) : proposal.proposed_wording || "");
+  const [wording, setWording] = useState(proposal.type === "addition" && !proposal.target_key ? (proposal.language === "english" ? additionTitle(proposal.instruction) : proposal.normalized) : proposal.proposed_wording || "");
   const [accepted, setAccepted] = useState(false);
   const [meaningConfirmed, setMeaningConfirmed] = useState(false);
   const [type, setType] = useState(proposal.type);
@@ -162,7 +162,7 @@ export function ChangesPanel({ workspace, response, onChange, onCopy, blocked })
       request.current = new AbortController();
       const proposals = await reconcileMessage(message, activeRequirements(workspace), mode, request.current.signal);
       // A reply that arrives after another project was opened must not be added to it.
-      onChange((ws) => (ws.id === workspace.id ? addMessage(ws, message, mode, proposals) : ws));
+      onChange((ws) => (ws.id === workspace.id ? addMessage(ws, message, mode, proposals, workspace.requirements) : ws));
       setNotice(proposals.length ? `${proposals.length} proposed change(s) added below. Nothing has changed yet.` : "No statements were found in that message.");
       setMessage("");
     } catch (err) {
