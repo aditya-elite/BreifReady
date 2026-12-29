@@ -94,7 +94,7 @@ async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[d
         if not match.exists or not match.has_highlight:
             continue  # unverifiable quote: discard rather than trust
         overlapping = [r for r in rules if r["start"] < match.end16 and match.start16 < r["end"]]
-        ambiguities = [a for r in overlapping for a in r["ambiguities"] if a.startswith(("Tentative", "Depends", "Phrased", "The date"))]
+        ambiguities = [a for r in overlapping for a in r["ambiguities"] if a.startswith(("Tentative", "Depends", "Phrased", "The date", "Looks like"))]
         meaning = item.english_meaning
         if _digits(meaning) - _digits(match.matched_text) - {v["value"] for v in read_values(match.matched_text)}:
             meaning = "Interpretation withheld: it introduced a number that is not in the original."
@@ -102,6 +102,8 @@ async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[d
         if item.uncertain and not ambiguities:
             ambiguities.append("The AI marked this as uncertain.")
         target = by_key.get(item.target_key or "")
+        if any(r.get("type") == "unclassified" and any(a.startswith("Looks like") for a in r["ambiguities"]) for r in overlapping):
+            continue  # never let the model act on text aimed at the software
         covered.append((match.start16, match.end16))
         out.append({
             "type": item.type,

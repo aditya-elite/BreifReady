@@ -4,6 +4,7 @@ import { ModeSelect } from "./ModeSelect.jsx";
 import { reconcileMessage } from "../api/workspace.js";
 import { activeRequirements, addMessage, canUndo, clarificationQuestion, decide, impactOf, needsTarget, undoDecision } from "../lib/workspace.js";
 import { MAX_CHARS } from "../lib/constants.js";
+import { ScopePanel } from "./ScopePanel.jsx";
 import { downloadImpactReport } from "../lib/impactReport.js";
 
 const TYPE_TONE = { addition: "sky", modification: "indigo", removal: "rose", contradiction: "rose", clarification: "slate", unclassified: "amber" };
@@ -32,6 +33,7 @@ function Proposal({ workspace, response, proposal, onDecide, onUndo, onCopy }) {
         <Badge tone={proposal.confidence === "clear" ? "emerald" : "amber"}>{proposal.confidence === "clear" ? "Clear wording" : "Uncertain"}</Badge>
         <Badge>{proposal.language}</Badge>
         {proposal.source === "ai" && <Badge tone="sky">AI interpretation</Badge>}
+        {proposal.duplicate && <Badge tone="amber">seen before</Badge>}
         {state && <Badge tone={state[0]} className="ml-auto">{state[1]}</Badge>}
       </div>
       <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -56,6 +58,7 @@ function Proposal({ workspace, response, proposal, onDecide, onUndo, onCopy }) {
           {impact.flags.map((f) => <li key={f}>{f}</li>)}
           {impact.deliverables.length > 0 && <li>Deliverables: {impact.deliverables.join("; ")}</li>}
           {impact.dependents.length > 0 && <li>Depends on this: {impact.dependents.map((d) => `${d.key} ${d.title}${d.inferred ? " (inferred)" : ""}`).join("; ")}</li>}
+          {impact.indirect.length > 0 && <li>Possibly affected further down: {impact.indirect.map((d) => `${d.key} ${d.title}${d.inferred ? " (inferred)" : ""}`).join("; ")}</li>}
           {impact.tasks.length > 0 && <li>Criteria and tests to re-check: {impact.tasks.join(", ")}</li>}
           {!impact.flags.length && !impact.deliverables.length && !impact.dependents.length && !impact.tasks.length && <li>No recorded links. Review manually.</li>}
         </ul>
@@ -174,6 +177,8 @@ export function ChangesPanel({ workspace, response, onChange, onCopy, blocked })
           ))}
         </ul>
       </Panel>
+
+      <ScopePanel workspace={workspace} response={response} />
 
       <Panel id="panel-history" title="Requirement register and history" subtitle="The current record, with every earlier version kept.">
         <ul className="divide-y divide-slate-100">

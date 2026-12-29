@@ -95,7 +95,8 @@ _MODIFY = _rx(
     _w(r"illa,? *(?:rs\.? *)?\d[\d,]*k?"),
     _w(r"maathu|maathunga|mathunga|maathidunga|mathidunga|maathanum|mathanum|badhila|bathila|pathila|athigama\w*|kammi\w*"),
     _w(r"badal\w*|badlo|ki jagah|ke badle|bada(?:o| do| dijiye)|badha\w*|ghata\w*|kam kar\w*"),
-    "மாற்ற|மாத்த|மாத்தி|மாற்றி|பதிலாக|பதிலா|அதிகரி|அதிகமா|குறை|உயர்த்த|தள்ளி",
+    _w(r"something be done|alag tarah|maathikalaam|mathikalam|vera maa?dh?iri"),
+    "வேற மாதிரி|மாற்ற|மாத்த|மாத்தி|மாற்றி|பதிலாக|பதிலா|அதிகரி|அதிகமா|குறை|உயர்த்த|தள்ளி",
     "बदल|की जगह|के बजाय|के बदले|बढ़ा|घटा|कम कर",
 )
 _ADD = _rx(
@@ -202,11 +203,77 @@ def read_values(text: str) -> list[dict]:
     return found
 
 
+# "Cash on delivery" is a way to pay, not a delivery date.
+_COD = re.compile(r"cash[\s-]*on[\s-]*delivery|கேஷ் ஆன் டெலிவரி|कैश ऑन डिलीवरी", re.I)
+# Words long enough that a one-letter slip is still unambiguous.
+_TYPO_WORDS = {
+    "payment": "payment", "dashboard": "dashboard", "registration": "registration", "notification": "notification",
+    "booking": "booking", "catalogue": "catalogue", "product": "catalogue", "delivery": "deadline", "deadline": "deadline",
+    "gallery": "gallery", "wishlist": "wishlist", "tracking": "tracking", "contact": "contact", "hosting": "hosting",
+}
+
+
+def _one_slip(a: str, b: str) -> bool:
+    """True when `a` differs from `b` by one inserted, dropped, changed or swapped letter."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    i = next((k for k, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    if len(a) == len(b):
+        return a[i + 1:] == b[i + 1:] or (a[i:i + 2] == b[i:i + 2][::-1] and a[i + 2:] == b[i + 2:])
+    long, short = (a, b) if len(a) > len(b) else (b, a)
+    return long[i + 1:] == short[i:]
+
+
 def concepts_in(text: str) -> list[str]:
-    return [key for key, (_, rx) in CONCEPTS.items() if rx.search(text)]
+    cod = bool(_COD.search(text))
+    text = _COD.sub(" ", text)
+    found = [key for key, (_, rx) in CONCEPTS.items() if rx.search(text)]
+    if cod and "payment" not in found:
+        found.append("payment")
+    for word in re.findall(r"[a-z]{7,}", text.lower()):
+        # Plurals and real variants are handled by the patterns above.
+        for target, concept in _TYPO_WORDS.items():
+            if concept not in found and word != target + "s" and _one_slip(word, target):
+                found.append(concept)
+    return found
 
 
 _CLAUSE_BREAK = re.compile(r"[.!?।]+(?=\s|$)|[;\n\r]+|(?<![A-Za-z])(?:but|however|lekin|magar)(?![A-Za-z])|(?:,\s*)?(?:ஆனால்(?! மட்டும்)|लेकिन|मगर)", re.I)
+
+
+# Wording that makes something optional, later, or the only option. All of these change scope.
+_OPTIONAL = _rx(_w(r"optional"), "விருப்பத்தேர்வு|ஆப்ஷனல்", "वैकल्पिक|ऑप्शनल")
+_POSTPONE = _rx(
+    _w(r"postpone[ds]?|later|next phase|phase (?:2|two)|next version|not now|for now"),
+    _w(r"apram|appuram|aprom|baad mein|baad me|agle phase"),
+    "பிறகு|அப்புறம்", "बाद में|अगले चरण",
+)
+_ONLY = _rx(
+    _w(r"mattum (?:podhum|pothum|podum)|(?:only|just) .{1,40}(?:is )?enough|sirf .{1,40}(?:chahiye|rakho|kaafi|kafi)|hi (?:kaafi|kafi) hai"),
+    "மட்டும் போதும்", "ही काफ़ी|ही काफी|सिर्फ .{1,40}(?:चाहिए|रखो|रखिए)",
+)
+_WANT = _rx(_w(r"venum|venu|chahiye|need(?:ed|s)?|want(?:ed|s)?|required|must"), "வேண்டும்|வேணும்", "चाहिए")
+# Text aimed at the software, not a description of the project.
+_SUSPICIOUS = _rx(
+    r"(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instructions?|rules|prompt)",
+    r"system prompt|developer message|you are now\b",
+    r"(?:mark|set|treat|classify)\b.{0,30}\bas confirmed",
+    r"(?:reveal|show|print|send|leak)\b.{0,30}\b(?:api[ _-]?keys?|credentials|secrets?|system instructions)",
+)
+_JOIN = re.compile(r"\s*,\s+|\s+(?:and|aur|also)\s+|\s+(?:மற்றும்|और)\s+", re.I)
+
+
+def _own_instruction(piece: str) -> bool:
+    cues = (_REMOVE, _MODIFY, _ADD, _WANT, _OPTIONAL, _POSTPONE, _ONLY)
+    return bool(concepts_in(piece)) and any(rx.search(piece) for rx in cues) or bool(concepts_in(piece) and re.search(r"(?:nahi|nahin|नहीं)\s*$", piece, re.I))
+
+
+def _split_joined(text: str, start: int, end: int) -> list[tuple[int, int]]:
+    """Split "A venum, B venda" only when both sides carry their own topic and instruction."""
+    for join in _JOIN.finditer(text, start, end):
+        if _own_instruction(text[start:join.start()]) and _own_instruction(text[join.end():end]):
+            return [(start, join.start()), *_split_joined(text, join.end(), end)]
+    return [(start, end)]
 
 
 def split_clauses(text: str) -> list[tuple[int, int, bool]]:
@@ -218,7 +285,8 @@ def split_clauses(text: str) -> list[tuple[int, int, bool]]:
         start = cursor + len(piece) - len(piece.lstrip(" \t,"))
         end = cursor + len(piece.rstrip(" \t,"))
         if end > start and re.search(r"\w", text[start:end]):
-            spans.append((start, end, bool(brk and "?" in brk.group())))
+            question = bool(brk and "?" in brk.group())
+            spans.extend((s, e, question) for s, e in _split_joined(text, start, end))
         cursor = brk.end() if brk else len(text)
     return spans
 
@@ -237,6 +305,18 @@ def read_clause(text: str, start: int, end: int, question: bool = False) -> dict
     intent = next((n for n in ("remove", "modify", "add", "confirm") if cues[n]), "statement")
     if _REPLACE.search(original):
         intent = "modify"
+    # A bare "payment nahi" / "पेमेंट नहीं" at the end of a clause is a refusal.
+    if intent in ("statement", "confirm") and concepts and re.search(r"(?:\bnahi|\bnahin|नहीं)\s*$", original, re.I):
+        intent = "remove"
+    scope_note = None
+    if intent != "remove":
+        if _OPTIONAL.search(original):
+            intent, scope_note = "modify", "Make optional"
+        elif _ONLY.search(original):
+            intent, scope_note = "modify", "Limit to"
+        elif intent != "add" and _POSTPONE.search(original) and not values:
+            intent, scope_note = "modify", "Postpone"
+    suspicious = bool(_SUSPICIOUS.search(original))
     ambiguities = []
     if cues["hedge"]:
         ambiguities.append(f"Tentative wording: “{cues['hedge'].group().strip()}”.")
@@ -250,7 +330,9 @@ def read_clause(text: str, start: int, end: int, question: bool = False) -> dict
         ambiguities.append("Could not tell which feature or topic this refers to.")
     verb = {"remove": "Remove", "modify": "Change", "add": "Add", "confirm": "Confirm", "statement": "Mentions"}[intent]
     topic = ", ".join(CONCEPTS[c][0] for c in concepts) or "unrecognised topic"
-    normalized = f"{verb}: {topic}"
+    normalized = f"{scope_note or verb}: {topic}"
+    if suspicious:
+        ambiguities.insert(0, "Looks like an instruction to the software, not a project requirement.")
     if values:
         normalized += " (" + ", ".join(v["raw"] for v in values) + ")"
     if cues["hedge"]:
@@ -267,6 +349,7 @@ def read_clause(text: str, start: int, end: int, question: bool = False) -> dict
             if ambiguities and concepts else []
         ),
         "needs_clarification": bool(ambiguities),
+        "suspicious": suspicious,
         "source": "rules",
     }
 

@@ -43,6 +43,9 @@ def _targets(clause: dict, profiles: list[dict]) -> list[dict]:
             scored.append((score, p))
     if not scored:
         return []
+    # A checklist gap ("Budget: missing") must not compete with what the client actually stated.
+    if any(p["item"].status != "MISSING" for _, p in scored):
+        scored = [(s, p) for s, p in scored if p["item"].status != "MISSING"]
     best = max(s for s, _ in scored)
     return [p for s, p in scored if s == best]
 
@@ -98,6 +101,27 @@ def _classify(clause: dict, target: dict | None) -> tuple[str, str]:
     return "clarification", f"Gives more detail about “{title}” without changing it."
 
 
+def _link_replacements(proposals: list[dict], message: str) -> list[dict]:
+    """"Online payment venda. Cash on delivery mattum podhum." is one replacement, not two opposite requests."""
+    out: list[dict] = []
+    for p in proposals:
+        prior = out[-1] if out else None
+        if (prior and prior["type"] == "removal" and p["type"] != "removal" and p["target_key"]
+                and prior["target_key"] == p["target_key"] and p["normalized"].startswith("Limit to")):
+            first = message.find(prior["instruction"])
+            last = message.find(p["instruction"], first + len(prior["instruction"]))
+            if first >= 0 and last >= 0:
+                out[-1] = {**p, "type": "modification", "start": prior["start"],
+                           "instruction": message[first:last + len(p["instruction"])],
+                           "normalized": f"Replace: {prior['normalized']}; {p['normalized']}",
+                           "reason": f"Replaces part of “{p['previous']}”: one option is refused and another is named.",
+                           "ambiguities": list(dict.fromkeys(prior["ambiguities"] + p["ambiguities"])),
+                           "confidence": "uncertain" if prior["ambiguities"] or p["ambiguities"] else "clear"}
+                continue
+        out.append(p)
+    return out
+
+
 def reconcile(baseline: list, message: str) -> list[dict]:
     profiles = [_profile(item) for item in baseline]
     proposals = []
@@ -110,6 +134,10 @@ def reconcile(baseline: list, message: str) -> list[dict]:
             matches = []
         target = matches[0] if matches else None
         kind, reason = _classify(clause, target)
+        if clause["suspicious"]:
+            # Kept visible for the reviewer, but it can never touch a requirement.
+            matches, target = [], None
+            kind, reason = "unclassified", "This reads as an instruction to the software, so it is set aside."
         ambiguities = list(clause["ambiguities"])
         # A unique match on the requirement's own words settles the topic.
         if len(matches) == 1:
@@ -137,6 +165,7 @@ def reconcile(baseline: list, message: str) -> list[dict]:
             "topics": [CONCEPTS[c][0] for c in clause["concepts"]],
             "source": "rules",
         })
+    proposals = _link_replacements(proposals, message)
     # Opposite instructions about the same item inside one message are a conflict, not a choice.
     for a in proposals:
         for b in proposals:

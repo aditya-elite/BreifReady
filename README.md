@@ -28,8 +28,9 @@ BriefReady turns a client message into an editable brief. Each item is classifie
 - **Editable brief and deliverables checklist** — Review and edit the brief alongside a deliverables checklist.
 - **Prioritised client questions and traceability** — Lists prioritised questions for the client with requirement traceability.
 - **Local rule-based mode** — Runs without an API key.
-- **Change management** — Compares a new client message with current requirements. The user approves, rejects or asks the client, with undo, history, and a downloadable HTML change-impact report. No cost or time estimates are provided.
-- **Acceptance criteria and test cases** — Linked to requirements, with review and coverage.
+- **Change management** — Compares a new client message with current requirements. The user approves, rejects or asks the client, with undo, history, direct and indirect impact, and a downloadable HTML change-impact report. No cost or time estimates are provided.
+- **Current scope** — Shows the analysis plus every approved change, with status counts, readiness, deliverables, dependencies and CSV/JSON export.
+- **Acceptance criteria and test cases** — Given/When/Then where a success condition is known, linked to requirements, with review, manual results and notes. Exports to CSV, JSON, a Markdown test plan and Gherkin.
 - **Language check (partial support)** — Partial support for English, Hindi, Tamil, Hinglish and Tanglish. Some sentences are misread or missed, so readings need human confirmation. Original wording is kept.
 - **Browser projects** — Projects save in the browser and can be exported and imported.
 
@@ -105,8 +106,10 @@ Measured using the built-in rules on **60 unseen messages** with AI-written labe
 
 | Metric | Result |
 | :--- | :--- |
-| Change type | 45% |
-| Target requirement | 68% |
+| Change type | 45% (27/60) |
+| Target requirement | 68% (41/60) |
+| Clear message reported as uncertain | 13/34 |
+| Ambiguous message reported as clear | 3/26 |
 | Ambiguity detected | 23/26 |
 | Contradictions detected | 3/10 |
 
@@ -118,7 +121,14 @@ Measured using the built-in rules on **60 unseen messages** with AI-written labe
 - **Unmeasured AI mode:** AI mode for change management and test generation has not been measured with a real model.
 - **Manual change-type review:** The detected change type must be checked by the user.
 - **Browser-only storage:** Saved projects stay in one browser.
-- **Approved changes not reflected everywhere:** Summary counts and traceability export do not reflect approved changes.
+- **Baseline views:** The summary counts, Advanced tab and its traceability export describe the first analysis. Use **Current scope** on the Changes tab for the approved state.
+
+---
+
+## Documentation
+
+- [Product documentation](docs/PRODUCT_DOCUMENTATION.md): architecture, trust boundaries, workflows, evaluation, security and roadmap
+- [Demonstration and usability guide](docs/DEMO_AND_USABILITY.md)
 
 ---
 

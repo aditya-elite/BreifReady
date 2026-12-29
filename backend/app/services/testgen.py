@@ -51,6 +51,20 @@ _T: dict[str, tuple[str, dict[str, tuple[str, list[str], str]]]] = {
 }
 _VAGUE = ("modern", "fast", "quick", "user-friendly", "easy", "simple", "secure", "good", "nice", "professional", "responsive", "scalable", "asap", "beautiful", "clean", "attractive")
 _NON_FUNCTIONAL = {"budget", "deadline", "hosting"}
+# concept -> (Given, When) for the success condition. Then is the condition itself.
+_GW = {
+    "login": ("a registered user is on the sign-in screen", "they submit valid credentials"),
+    "registration": ("a visitor without an account", "they complete and submit registration"),
+    "payment": ("a payer has something to pay for", "the payment succeeds"),
+    "dashboard": ("an authorised administrator", "they open the dashboard"),
+    "search": ("at least one matching item exists", "a user searches for it"),
+    "contact": ("a visitor is on the contact form", "they submit valid details"),
+    "report": ("records exist for a period", "a report is generated for that period"),
+    "catalogue": ("products have been listed", "a visitor opens the catalogue"),
+    "cart": ("a visitor is viewing products", "they add items to the cart"),
+    "booking": ("an available slot exists", "a booking is confirmed"),
+    "notification": ("a recipient can be reached", "the triggering event happens"),
+}
 _OPERATORS = {"eq": "equals", "le": "is at most", "lt": "is below", "ge": "is at least", "gt": "is above"}
 
 
@@ -62,14 +76,18 @@ def generate(requirements: list) -> dict:
         vague = [w for w in _VAGUE if w in text.lower()]
         constraints = [c for c in extract_constraints(" ".join(req.evidence) or req.title) if c.comparator in _OPERATORS]
         if vague:
-            gaps.append({"requirement_key": req.key, "kind": "ambiguous", "message": f"“{', '.join(vague)}” is not measurable. Agree what would count as success."})
+            words = ", ".join(vague)
+            gaps.append({"requirement_key": req.key, "kind": "ambiguous", "message": f"“{words}” is not measurable. Agree what would count as success.",
+                         "question": f"You asked for “{words}” in “{req.title}”. What result would tell you this has been met?"})
         if concepts and set(concepts) <= _NON_FUNCTIONAL:
             gaps.append({"requirement_key": req.key, "kind": "not_testable", "message": "This is a commercial or planning term. Confirm it with the client; no functional test applies."})
             continue
 
-        def criterion(body: str, measurable: bool, origin: str) -> str:
+        def criterion(body: str, measurable: bool, origin: str, gwt: tuple[str, str, str] | None = None) -> str:
             cid = f"AC-{req.key}-{sum(c['requirement_key'] == req.key for c in criteria) + 1}"
-            criteria.append({"id": cid, "requirement_key": req.key, "text": body, "measurable": measurable, "origin": origin, "evidence": list(req.evidence)})
+            given, when, then = gwt or ("", "", "")
+            criteria.append({"id": cid, "requirement_key": req.key, "text": body, "measurable": measurable, "origin": origin, "evidence": list(req.evidence),
+                             "given": given, "when": when, "then": then})
             return cid
 
         def case(cid: str, kind: str, scenario: str, steps: list[str], expected: str, origin: str) -> None:
@@ -81,7 +99,8 @@ def generate(requirements: list) -> dict:
         template = next((_T[c] for c in concepts if c in _T), None)
         if template:
             condition, extra = template
-            cid = criterion(f"For “{req.title}”: {condition}.", True, "suggested")
+            key = next(c for c in concepts if c in _T)
+            cid = criterion(f"For “{req.title}”: {condition}.", True, "suggested", (*_GW[key], condition))
         else:
             extra = {}
             cid = criterion(f"“{req.title}” can be demonstrated and its visible result matches the client's wording.", False, "stated")

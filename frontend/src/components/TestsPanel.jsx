@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Panel, Badge, Button, Spinner, inputClass } from "./ui.jsx";
 import { ModeSelect } from "./ModeSelect.jsx";
 import { generateTests } from "../api/workspace.js";
+import { gherkin, saveFile, testPlan, testsCsv, testsJson } from "../lib/exports.js";
 import { coverage, mergeGenerated, testableRequirements, updateItem } from "../lib/workspace.js";
 
 const ORIGIN = { stated: ["emerald", "From stated requirement"], suggested: ["amber", "Suggested, needs review"], ai_suggestion: ["sky", "AI-generated suggestion"] };
@@ -50,6 +51,7 @@ function TestCase({ test, onPatch }) {
           </details>
         </>
       )}
+      <label className="mt-2 block text-slate-600">Execution notes<input className={inputClass} value={test.notes || ""} maxLength={500} onChange={(e) => onPatch({ notes: e.target.value })} /></label>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <Button onClick={() => setEditing(!editing)} aria-label={`${editing ? "Finish editing" : "Edit"} ${test.id}`}>{editing ? "Done" : "Edit"}</Button>
         <ReviewButtons item={test} onPatch={onPatch} />
@@ -72,6 +74,17 @@ export function TestsPanel({ workspace, onChange, blocked }) {
   const covered = rows.filter((r) => r.state === "covered").length;
   const untested = rows.filter((r) => r.state === "untested").length;
 
+  const activeKeys = new Set(testable.map((r) => r.key));
+  const specs = workspace.tests.filter((t) => activeKeys.has(t.requirementKey) && t.review !== "rejected");
+  const summary = [
+    `${rows.filter((r) => r.criteria).length} of ${rows.length} with criteria`,
+    `${rows.filter((r) => r.tests).length} with test specifications`,
+    `${rows.filter((r) => r.incomplete).length} lacking a measurable condition`,
+    `${specs.filter((t) => t.review === "approved").length} of ${specs.length} tests reviewed`,
+    `${specs.filter((t) => t.stale).length} outdated`,
+    `${specs.length - new Set(specs.map((t) => `${t.requirementKey}|${t.scenario.trim().toLowerCase()}`)).size} duplicate`,
+    `${specs.filter((t) => t.run && t.run !== "not_run").length} with a recorded result`,
+  ];
   const run = async (targets, label) => {
     setBusy(label); setError("");
     try {
@@ -98,6 +111,15 @@ export function TestsPanel({ workspace, onChange, blocked }) {
         {testable.length > 0 && (
           <>
             <p role="status" className="mt-3 text-sm font-medium">{covered} of {rows.length} requirements have an approved test · {untested} untested</p>
+            <p className="mt-1 text-sm text-slate-600">Specification coverage (not code coverage): {summary.join(" · ")}.</p>
+            {workspace.tests.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button onClick={() => saveFile("briefready-tests.csv", testsCsv(workspace), "text/csv")}>CSV</Button>
+                <Button onClick={() => saveFile("briefready-tests.json", testsJson(workspace), "application/json")}>JSON</Button>
+                <Button onClick={() => saveFile("briefready-test-plan.md", testPlan(workspace), "text/markdown")}>Test plan</Button>
+                <Button disabled={!gherkin(workspace)} onClick={() => saveFile("briefready.feature", gherkin(workspace), "text/plain")}>Gherkin</Button>
+              </div>
+            )}
             <div className="mt-2 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-xs uppercase text-slate-500"><tr><th className="py-1 pr-2">Requirement</th><th className="hidden pr-2 sm:table-cell">Criteria</th><th className="hidden pr-2 sm:table-cell">Tests</th><th className="hidden pr-2 sm:table-cell">Approved</th><th>Coverage</th></tr></thead>
@@ -118,11 +140,12 @@ export function TestsPanel({ workspace, onChange, blocked }) {
       {testable.filter((r) => workspace.criteria.some((c) => c.requirementKey === r.key) || workspace.gaps.some((g) => g.requirement_key === r.key)).map((r) => (
         <Panel key={r.key} id={`panel-tests-${r.key}`} title={`${r.key} · ${r.title}`} subtitle={r.quotes.map((q) => `“${q}”`).join(" ")}
           actions={<Button disabled={blocked || !!busy} onClick={() => run([r], r.key)} aria-label={`Regenerate ${r.key}`}>{busy === r.key ? <Spinner /> : "Regenerate"}</Button>}>
-          {workspace.gaps.filter((g) => g.requirement_key === r.key).map((g) => <p key={g.message} className="mb-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-950">Missing condition: {g.message}</p>)}
+          {workspace.gaps.filter((g) => g.requirement_key === r.key).map((g) => <p key={g.message} className="mb-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-950">Missing condition: {g.message}{g.question && <span className="block">Ask the client: {g.question}</span>}</p>)}
           <ul className="space-y-2">
             {workspace.criteria.filter((c) => c.requirementKey === r.key).map((c) => (
               <li key={c.id} className="rounded-lg bg-slate-50 p-3 text-sm">
                 <div className="flex flex-wrap items-center gap-2"><b>{c.id}</b><Marks item={c} />{!c.measurable && <Badge tone="amber">not measurable yet</Badge>}</div>
+                {c.given && !c.edited && <p className="mt-2 text-slate-600"><b>Given</b> {c.given} <b>When</b> {c.when} <b>Then</b> {c.then}</p>}
                 <textarea aria-label={`Criterion ${c.id}`} className={inputClass + " mt-2"} rows={2} value={c.text} onChange={(e) => onChange((ws) => updateItem(ws, "criteria", c.id, { text: e.target.value, measurable: true }))} />
                 <div className="mt-2 flex flex-wrap gap-2"><ReviewButtons item={c} onPatch={(patch) => onChange((ws) => updateItem(ws, "criteria", c.id, patch))} /></div>
               </li>

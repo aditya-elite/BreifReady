@@ -34,6 +34,7 @@ function section(ws, response, proposal, index) {
     ...impact.flags,
     ...(impact.deliverables.length ? [`Deliverables: ${impact.deliverables.join("; ")}`] : []),
     ...(impact.dependents.length ? [`Depends on this: ${impact.dependents.map((d) => `${d.key} ${d.title}${d.inferred ? " (inferred)" : ""}`).join("; ")}`] : []),
+    ...(impact.indirect.length ? [`Possibly affected further down: ${impact.indirect.map((d) => `${d.key} ${d.title}${d.inferred ? " (inferred)" : ""}`).join("; ")}`] : []),
     ...(impact.tasks.length ? [`Criteria and tests to re-check: ${impact.tasks.join(", ")}`] : []),
   ];
   return `<section>
@@ -49,6 +50,15 @@ ${proposal.ambiguities?.length ? `<h4>Ambiguities noted</h4>${list(proposal.ambi
 <h4>Impact</h4>${list(links.length ? links : ["No recorded links. Review manually."])}
 ${proposal.decision === "clarify" ? `<p><b>Question for the client:</b> ${esc(clarificationQuestion(proposal))}</p>` : ""}
 </section>`;
+}
+
+/** Open client questions, outdated criteria and tests, and the project's decision log. */
+function outstanding(ws) {
+  const open = ws.proposals.filter((p) => p.decision === "clarify" || (p.decision === "pending" && p.confidence === "uncertain")).map((p) => clarificationQuestion(p));
+  const stale = [...ws.criteria, ...ws.tests].filter((x) => x.stale).map((x) => `${x.id} (${x.requirementKey})`);
+  return `<h2>Outstanding questions</h2>${open.length ? list(open) : "<p>None from client messages.</p>"}
+<h2>Outdated criteria and tests</h2>${stale.length ? list(stale) : "<p>None.</p>"}
+<h2>History</h2>${ws.audit.length ? list(ws.audit.map((a) => `${when(a.at)} · ${a.action.replaceAll("_", " ")} · ${a.detail}`)) : "<p>None.</p>"}`;
 }
 
 export function impactReport(ws, response, date = new Date()) {
@@ -72,6 +82,7 @@ blockquote{margin:4px 0;padding:6px 10px;border-left:3px solid #6366f1;backgroun
 <p>Approvals were made by the reviewer and are not a client sign-off. Impact comes from links recorded in this project, as they stand when the report is generated. No cost or time is estimated.</p>
 <h2>Changes</h2>
 ${ws.proposals.length ? ws.proposals.map((p, i) => section(ws, response, p, i)).join("\n") : "<p>No changes have been proposed.</p>"}
+${outstanding(ws)}
 <h2>Requirements as they stand now</h2>
 <table><thead><tr><th>ID</th><th>Requirement</th><th>Status</th><th>Client's words</th></tr></thead><tbody>${register}</tbody></table>
 </body></html>`;

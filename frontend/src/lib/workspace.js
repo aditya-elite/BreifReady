@@ -62,7 +62,7 @@ export function addMessage(ws, text, mode, proposals) {
   const next = {
     ...ws,
     messages: [...ws.messages, { id, at: now(), text, mode }],
-    proposals: [...ws.proposals, ...proposals.map((p) => ({ ...p, id: uid("c"), messageId: id, decision: "pending" }))],
+    proposals: [...ws.proposals, ...proposals.map((p) => ({ ...p, id: uid("c"), messageId: id, decision: "pending", duplicate: ws.proposals.some((q) => norm(q.instruction) === norm(p.instruction)) }))],
   };
   return log(next, "message_checked", `${proposals.length} proposed change(s)`);
 }
@@ -73,10 +73,23 @@ export function impactOf(ws, response, proposal, targetKey = proposal.target_key
   const info = response.intelligence || { edges: [] };
   const keyOfRid = (rid) => ws.requirements.find((r) => r.rid === rid)?.key || rid;
   const deliverables = target?.rid ? response.deliverables.filter((d) => d.requirement_id === target.rid).map((d) => d.item) : [];
-  const dependents = target?.rid
-    ? (info.edges || []).filter((e) => e.relation === "depends_on" && e.target === target.rid)
-        .map((e) => ({ key: keyOfRid(e.source), title: ws.requirements.find((r) => r.rid === e.source)?.title || e.source, inferred: e.inferred }))
-    : [];
+  const seen = new Set(target?.rid ? [target.rid] : []);
+  const dependents = [];
+  const indirect = [];
+  let frontier = target?.rid ? [{ rid: target.rid, inferred: false }] : [];
+  for (let depth = 0; frontier.length; depth += 1) {
+    const found = [];
+    for (const node of frontier) {
+      for (const e of info.edges || []) {
+        if (e.relation !== "depends_on" || e.target !== node.rid || seen.has(e.source)) continue;
+        seen.add(e.source);
+        const inferred = Boolean(e.inferred || node.inferred);
+        found.push({ rid: e.source, inferred });
+        (depth ? indirect : dependents).push({ key: keyOfRid(e.source), title: ws.requirements.find((r) => r.rid === e.source)?.title || e.source, inferred });
+      }
+    }
+    frontier = found;
+  }
   const tasks = [...ws.criteria, ...ws.tests].filter((x) => x.requirementKey === targetKey).map((x) => x.id);
   const text = [...(proposal.topics || []), target?.title || "", proposal.normalized].join(" ").toLowerCase();
   const values = proposal.values || [];
@@ -86,7 +99,7 @@ export function impactOf(ws, response, proposal, targetKey = proposal.target_key
   if (proposal.type === "addition") flags.push("Scope expands, so budget and timeline need review.");
   if (proposal.type === "removal") flags.push("Scope shrinks. Check anything that relied on this item.");
   if (proposal.type === "contradiction") flags.push("Conflicts with the current record. Ask the client which applies.");
-  return { deliverables, dependents, tasks, flags };
+  return { deliverables, dependents, indirect, tasks, flags };
 }
 
 export function clarificationQuestion(proposal) {
@@ -176,6 +189,9 @@ export function undoDecision(ws, proposalId) {
 /** Replace generated items for `keys`, keeping anything a person approved or edited (unless outdated). */
 export function mergeGenerated(ws, result, keys) {
   const keep = (x) => !keys.includes(x.requirementKey) || (!x.stale && (x.edited || x.review === "approved"));
+  // Replaced items that a person had worked on stay in the archive.
+  const worked = (x) => x.edited || x.review !== "pending" || (x.run && x.run !== "not_run") || x.notes;
+  const archive = [...(ws.archive || []), ...[...ws.criteria, ...ws.tests].filter((x) => !keep(x) && worked(x))].slice(-100);
   const criteria = ws.criteria.filter(keep);
   const tests = ws.tests.filter(keep);
   const unique = (list, id) => {
@@ -188,21 +204,25 @@ export function mergeGenerated(ws, result, keys) {
     const same = criteria.find((x) => x.requirementKey === c.requirement_key && x.generated === c.text);
     if (same) { ids[c.id] = same.id; continue; }
     ids[c.id] = unique(criteria, c.id);
-    criteria.push({ id: ids[c.id], requirementKey: c.requirement_key, text: c.text, generated: c.text, measurable: c.measurable, origin: c.origin, evidence: c.evidence, review: "pending", edited: false, stale: false });
+    criteria.push({ id: ids[c.id], requirementKey: c.requirement_key, text: c.text, generated: c.text, measurable: c.measurable, origin: c.origin, evidence: c.evidence, given: c.given || "", when: c.when || "", then: c.then || "", version: versionOf(ws, c.requirement_key), review: "pending", edited: false, stale: false });
   }
   for (const t of result.tests) {
     const signature = `${t.type}|${t.scenario}`;
     if (tests.some((x) => x.requirementKey === t.requirement_key && x.signature === signature)) continue;
-    tests.push({ id: unique(tests, t.id), signature, requirementKey: t.requirement_key, criterionId: ids[t.criterion_id] || t.criterion_id, type: t.type, scenario: t.scenario, preconditions: t.preconditions, steps: t.steps, expected: t.expected, origin: t.origin, evidence: t.evidence, review: "pending", run: "not_run", edited: false, stale: false });
+    tests.push({ id: unique(tests, t.id), signature, requirementKey: t.requirement_key, criterionId: ids[t.criterion_id] || t.criterion_id, type: t.type, scenario: t.scenario, preconditions: t.preconditions, steps: t.steps, expected: t.expected, origin: t.origin, evidence: t.evidence, version: versionOf(ws, t.requirement_key), review: "pending", run: "not_run", notes: "", edited: false, stale: false });
   }
   const gaps = [...ws.gaps.filter((g) => !keys.includes(g.requirement_key)), ...result.gaps];
-  return log({ ...ws, criteria, tests, gaps }, "tests_generated", `${keys.length} requirement(s)`);
+  return log({ ...ws, criteria, tests, gaps, archive }, "tests_generated", `${keys.length} requirement(s)`);
 }
+
+const versionOf = (ws, key) => ws.requirements.find((r) => r.key === key)?.versions.length || 1;
 
 export function updateItem(ws, collection, id, patch) {
   const edit = "text" in patch || "scenario" in patch || "expected" in patch || "steps" in patch;
-  const items = ws[collection].map((x) => (x.id === id ? { ...x, ...patch, ...(edit ? { edited: true, review: "pending" } : {}), ...(patch.review === "approved" ? { stale: false } : {}) } : x));
+  const items = ws[collection].map((x) => (x.id === id ? { ...x, ...patch, ...(edit ? { edited: true, review: "pending", ...(collection === "tests" ? { run: "not_run" } : {}) } : {}), ...(patch.review === "approved" ? { stale: false } : {}) } : x));
   const next = { ...ws, [collection]: items };
+  // A changed success condition also resets the results of the tests that check it.
+  if (edit && collection === "criteria") next.tests = next.tests.map((t) => (t.criterionId === id ? { ...t, run: "not_run", review: "pending" } : t));
   return "review" in patch || "run" in patch ? log(next, `${collection}_${patch.review || patch.run}`, id) : { ...next, updatedAt: now() };
 }
 

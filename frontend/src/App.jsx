@@ -442,7 +442,7 @@ export default function App() {
             {view.applied > 0 && (
               <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-950">
                 {view.applied} approved change(s) applied to the brief, questions, deliverables and exports.
-                {editing ? " Edit mode shows your original draft." : ""} The counts above describe the original analysis.
+                {editing ? " Edit mode shows your original draft." : ""} The counts above describe the original analysis; the Changes tab shows the current scope.
               </p>
             )}
             {Object.keys(warnings).length > 0 && (

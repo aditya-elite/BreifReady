@@ -9,6 +9,8 @@ export function parseProject(data) {
   const lists = ["requirements", "messages", "proposals", "criteria", "tests", "gaps", "statements", "audit"];
   if (data?.format !== "briefready-project" || typeof data.result?.text !== "string" || ws?.version !== 1 || typeof ws.id !== "string" || !lists.every((k) => Array.isArray(ws[k]))) throw new Error("This is not a BriefReady project file.");
   if (ws.requirements.some((r) => typeof r?.key !== "string" || typeof r.title !== "string" || !Array.isArray(r.versions) || !r.versions.length || !Array.isArray(r.quotes))) throw new Error("The project file is damaged.");
+  const strings = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
+  if (ws.criteria.some((c) => typeof c?.id !== "string" || typeof c.text !== "string" || !strings(c.evidence)) || ws.tests.some((t) => typeof t?.id !== "string" || typeof t.scenario !== "string" || !strings(t.steps) || !strings(t.preconditions) || !strings(t.evidence)) || ws.proposals.some((p) => typeof p?.instruction !== "string")) throw new Error("The project file is damaged.");
   assertValidResponse(data.result.response);
   return data;
 }
