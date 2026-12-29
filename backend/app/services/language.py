@@ -334,7 +334,8 @@ def read_clause(text: str, start: int, end: int, question: bool = False) -> dict
     language = detect_language(original)
     # Matching uses a normalised copy; the quoted evidence is always the untouched original.
     probe = unicodedata.normalize("NFC", original).replace("\u200c", "").replace("\u200d", "").replace("\u200b", "")
-    concepts = concepts_in(probe)
+    # "Admin approval" is a sign-off step, not the admin area, so it must not target the dashboard.
+    concepts = concepts_in(re.sub(r"\badmin(?:istrator)?\s+approval\b", "approval", probe, flags=re.I))
     values = read_values(probe)
     for value in values:
         implied = {"money": "budget", "money_range": "budget", "duration": "deadline", "date": "deadline", "relative_date": "deadline", "pages": "pages"}.get(value["kind"])

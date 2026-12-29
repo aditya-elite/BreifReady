@@ -1,3 +1,4 @@
+import { analyzeRequest } from "../api/analyze.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { generateTests, reconcileMessage } from "../api/workspace.js";
 
@@ -35,5 +36,21 @@ describe("request recovery", () => {
     const pending = reconcileMessage("hello", [], "rules", cancel.signal);
     cancel.abort();
     await expect(pending).rejects.toThrow("Cancelled");
+  });
+});
+
+describe("analysis requests", () => {
+  const failing = () => vi.fn().mockRejectedValue(new TypeError("offline"));
+
+  it("tries local analysis twice before reporting that the server cannot be reached", async () => {
+    const fetchImpl = failing();
+    await expect(analyzeRequest({ text: "We need a website", analysisMode: "local_rules", fetchImpl })).rejects.toMatchObject({ kind: "network" });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("never repeats an AI analysis automatically", async () => {
+    const fetchImpl = failing();
+    await expect(analyzeRequest({ text: "We need a website", fetchImpl })).rejects.toMatchObject({ kind: "network" });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });

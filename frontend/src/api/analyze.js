@@ -1,4 +1,5 @@
 import { API_BASE_URL, REQUEST_TIMEOUT_MS } from "../lib/constants.js";
+import { RETRY_DELAY_MS } from "./workspace.js";
 
 /** Stable error kinds the UI renders distinct banners for. */
 export const ERROR_KINDS = [
@@ -131,14 +132,29 @@ export async function analyzeRequest({
   try {
     let response;
     const endpoint=analysisMode==="local_rules"?"/analyze/local":"/analyze";
+    const send = () => fetchImpl(`${baseUrl}${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, project_type_override: projectTypeOverride }),
+      signal: controller.signal,
+      credentials: "omit",
+    });
     try {
-      response = await fetchImpl(`${baseUrl}${endpoint}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, project_type_override: projectTypeOverride }),
-        signal: controller.signal,
-        credentials: "omit",
-      });
+      // Local rules cost nothing to repeat, so a dropped connection or a waking server gets one more try.
+      // AI analysis is never repeated automatically: it could be billed twice.
+      if (analysisMode === "local_rules") {
+        response = await send().catch((err) => {
+          if (controller.signal.aborted) throw err;
+          return null;
+        });
+        if (!response || [502, 503, 504].includes(response.status)) {
+          await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+          if (controller.signal.aborted) throw new DOMException("aborted", "AbortError");
+          response = await send();
+        }
+      } else {
+        response = await send();
+      }
     } catch (err) {
       if (err?.name === "AbortError") {
         if (timedOut) {
@@ -148,7 +164,7 @@ export async function analyzeRequest({
       }
       throw new AnalyzeError(
         "network",
-        "Could not reach the analysis service. Check your connection and try again.",
+        "Could not reach the analysis service. It may be starting up: wait a minute, then retry. If it still fails, check your connection.",
       );
     }
 

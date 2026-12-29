@@ -35,7 +35,7 @@ def _profile(item) -> dict:
 
 def _targets(clause: dict, profiles: list[dict]) -> list[dict]:
     """Best-matching register items: shared topic first, then shared title words."""
-    words = _words(clause["original"])
+    words = _words(re.sub(r"\badmin(?:istrator)?\s+approval\b", "approval", clause["original"], flags=re.I))
     scored = []
     for p in profiles:
         score = 3 * len(p["concepts"] & set(clause["concepts"])) + len(p["words"] & words)

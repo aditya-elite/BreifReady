@@ -26,7 +26,8 @@ Live application: https://breif-ready-nu.vercel.app/ · Source: https://github.c
 - Current scope view with search, open questions, a copyable current brief and exports.
 - Acceptance criteria and functional test specifications with review and manual results.
 - Reading of English, Tamil, Hindi, Tanglish and Hinglish (partial).
-- Cancel a running comparison or test generation; one automatic retry after a network or gateway failure.
+- Cancel a running comparison or test generation; one automatic retry after a network or gateway failure (not for AI analysis, which could be billed twice).
+- Local mode separates simple feature lists into individual requirements and recognises delivery dates.
 - Save in the browser, export and import.
 
 ## 3. Architecture
@@ -133,8 +134,8 @@ To have a person check benchmark labels in a spreadsheet, see `backend/eval/mult
 
 | Check | Result |
 | :--- | :--- |
-| Backend tests | 543 passed |
-| Frontend tests | 147 passed |
+| Backend tests | 557 passed |
+| Frontend tests | 149 passed |
 | Provenance tests | 21 passed |
 | Browser checks, Chromium, 1440/1024/768/390/320 px, local rules | 140 passed |
 
@@ -166,7 +167,8 @@ Local server time over 100 requests, measured in process without network (median
 ## 12. Known limitations
 
 - The detected change type is often wrong on new wording, especially in Tamil and Hindi. Check it before approving.
-- Local analysis keeps each sentence as one requirement, so write one request per sentence.
+- Local analysis separates only simple lists of recognised features ("with login and online payment"). Sentences with negation, conditions or choices stay whole, and unrecognised wording is listed for review.
+- The backend must be reachable, including for local mode. A free hosting server can take a while to wake.
 - The summary counts, Advanced tab and its traceability export describe the first analysis; use Current scope.
 - No task or source-module records, no shared storage, no automatic test execution.
 - Cancelling stops the browser waiting; a provider call already sent may still finish on the server.
