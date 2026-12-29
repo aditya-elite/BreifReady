@@ -14,8 +14,8 @@
   "false_conflict_case_rate_pct": 0.0,
   "raw_extraction_false_confirmed_pct": 20.3,
   "pipeline_latency_ms": {
-    "median": 2.31,
-    "p95": 4.11
+    "median": 2.66,
+    "p95": 9.3
   },
   "missing_item_relevance_pct": 99.0,
   "expected_missing_recall_pct": 100.0,

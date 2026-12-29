@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from functools import lru_cache
 
 from pydantic import ValidationError
@@ -33,7 +34,8 @@ from app.services.brief_builder import Ask, ask_from_checklist, build_brief, bui
 from app.services.contradictions import Conflict, detect_conflicts, scope_warning
 from app.services.checklists import checklist_keys, reconcile_checklist
 from app.services.textnorm import normalise
-from app.services.verifier import verify_requirements
+from app.services.injection import contains_injection
+from app.services.verifier import mark_exclusions, verify_requirements
 from app.services.intelligence import build_intelligence
 from app.services.scope_context import distinct_context
 from app.services.nli import review as nli_review
@@ -41,6 +43,9 @@ from app.services.nli import review as nli_review
 logger = logging.getLogger("briefready.pipeline")
 
 MAX_ATTEMPTS = 2  # one call + at most one bounded retry on malformed output
+# The browser stops waiting after 75 s, so the second attempt only uses what is left of this.
+TOTAL_BUDGET_S = 70.0
+MIN_RETRY_S = 8.0
 HARD_TIMEOUT_MARGIN_S = 2.0  # asyncio guard above the adapter's own HTTP timeout
 NO_REQUIREMENTS_NOTICE = "No project requirements were found in the submitted text."
 INJECTION_NOTICE = (
@@ -73,11 +78,16 @@ async def _get_valid_llm_output(request: AnalyzeRequest, llm: LLMClient, setting
     nonce = prompts.new_nonce()
     system = prompts.build_system_prompt(nonce, request.project_type_override)
     retry_summary: str | None = None
+    started = time.monotonic()
 
     for attempt in range(1, MAX_ATTEMPTS + 1):
+        remaining = TOTAL_BUDGET_S - (time.monotonic() - started) - HARD_TIMEOUT_MARGIN_S
+        if attempt > 1 and remaining < MIN_RETRY_S:
+            logger.warning("llm_retry_skipped reason=time_budget")
+            break
         user = prompts.build_user_prompt(request.text, nonce, retry_summary)
         try:
-            raw = await _call_llm(llm, system, user, settings.llm_timeout_s)
+            raw = await _call_llm(llm, system, user, settings.llm_timeout_s if attempt == 1 else min(settings.llm_timeout_s, remaining))
             return LLMOutput.model_validate(raw)
         except LLMMalformedOutputError:
             retry_summary = "- The reply was not a single valid JSON object matching the schema."
@@ -215,13 +225,18 @@ async def finalize_analysis(request: AnalyzeRequest, out: LLMOutput, *, analysis
         verified, asks = enrich_ambiguity(project_type, verified)
         # 3) contradictions (model-flagged ones are kept; clear-cut ones are added deterministically)
         verified, conflict_remap = apply_conflicts(original, verified, key_by_req, asks)
+        verified = mark_exclusions(original, verified)
+        for r in verified:
+            if r.is_exclusion:
+                asks.pop(r.id, None)
         # 4) relevant missing information
         requirements, id_remap, checklist_by_req = reconcile_checklist(
             project_type, verified, key_by_req, text=original
         )
         id_remap = {**id_remap, **conflict_remap}
+        excluded = {r.id for r in requirements if r.is_exclusion}
         for rid, item in checklist_by_req.items():
-            if rid not in asks:
+            if rid not in asks and rid not in excluded:
                 asks[rid] = ask_from_checklist(item)
     else:
         # Non-project text: nothing to verify and no checklist gaps to invent.
@@ -231,7 +246,9 @@ async def finalize_analysis(request: AnalyzeRequest, out: LLMOutput, *, analysis
     if analysis_mode=="local_rules":
         local_notice="Local rules analysis: no AI provider used. Limited pattern coverage; review omissions and all scope before sharing."
         notice=f"{notice} {local_notice}" if notice else local_notice
-    if out.prompt_injection_detected:
+    # The model may miss it, so the text is always checked here as well.
+    injected = out.prompt_injection_detected or contains_injection(original)
+    if injected:
         notice = f"{notice} {INJECTION_NOTICE}" if notice else INJECTION_NOTICE
 
     try:
@@ -241,7 +258,7 @@ async def finalize_analysis(request: AnalyzeRequest, out: LLMOutput, *, analysis
             project_type=project_type,
             analysis_mode=analysis_mode,
             project_type_overridden=overridden,
-            prompt_injection_detected=out.prompt_injection_detected,
+            prompt_injection_detected=injected,
             notice=notice,
             local_omissions=local_omissions,
             requirements=requirements,

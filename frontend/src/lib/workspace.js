@@ -12,8 +12,13 @@ const quotesOf = (r) => (r.evidence || []).filter((e) => e.backend?.verified).ma
 const fromAnalysis = (r, key = r.id) => ({
   key, rid: r.id, title: r.title, description: r.description || null, status: r.status, quotes: quotesOf(r),
   removed: false, changed: false, inLatest: true,
+  // The client said they do not want this. It is a decision, not an open question.
+  exclusion: Boolean(r.is_exclusion),
   versions: [{ at: now(), title: r.title, status: r.status, quotes: quotesOf(r), source: "Analysis of the client request" }],
 });
+
+/** What a requirement says right now. Two equal states compare equal, so an undone change leaves no trace here. */
+const stateOf = (r) => (r ? JSON.stringify([r.title, r.status, r.removed, r.quotes]) : null);
 
 export function createWorkspace(response) {
   return {
@@ -62,9 +67,45 @@ export function addMessage(ws, text, mode, proposals) {
   const next = {
     ...ws,
     messages: [...ws.messages, { id, at: now(), text, mode }],
-    proposals: [...ws.proposals, ...proposals.map((p) => ({ ...p, id: uid("c"), messageId: id, decision: "pending", duplicate: ws.proposals.some((q) => norm(q.instruction) === norm(p.instruction)) }))],
+    proposals: [...ws.proposals, ...proposals.map((p) => ({ ...p, id: uid("c"), messageId: id, decision: "pending", basis: stateOf(ws.requirements.find((r) => r.key === p.target_key)), duplicate: ws.proposals.some((q) => norm(q.instruction) === norm(p.instruction)) }))],
   };
   return log(next, "message_checked", `${proposals.length} proposed change(s)`);
+}
+
+const isOpen = (p) => p.decision === "pending" || p.decision === "clarify";
+
+/** Reasons why approving now could overwrite something, or do nothing useful. `blocks` cannot be acknowledged away. */
+export function approvalWarnings(ws, proposal, { targetKey = proposal.target_key, type = proposal.type, wording = "" } = {}) {
+  const target = ws.requirements.find((r) => r.key === targetKey);
+  const out = [];
+  if (target?.removed) out.push({ blocks: true, text: `${target.key} has already been removed. Undo that removal first, or choose another requirement.` });
+  if (!target && type === "addition") {
+    const title = norm(wording || proposal.instruction);
+    const twin = ws.requirements.find((r) => !r.removed && r.status !== "MISSING" && norm(r.title) === title);
+    if (twin) out.push({ blocks: true, text: `${twin.key} already says the same. Reject this change, or choose ${twin.key} under “Applies to”.` });
+  }
+  if (target && !target.removed && proposal.target_key === targetKey && proposal.basis && proposal.basis !== stateOf(target)) {
+    out.push({ text: `${target.key} has changed since this message was compared. It now reads “${target.title}”.` });
+  }
+  const rivals = target ? ws.proposals.filter((p) => p.id !== proposal.id && isOpen(p) && p.target_key === targetKey && p.type !== "clarification" && !(p.duplicate && norm(p.instruction) === norm(proposal.instruction))) : [];
+  if (type !== "clarification" && rivals.length) out.push({ text: `${rivals.length} other undecided change(s) also affect ${target.key}: ${rivals.map((p) => `“${p.instruction}”`).join("; ")}.` });
+  if (type === "contradiction") out.push({ text: "This conflicts with the record and the client did not say it replaces it. Approving makes the new wording the current one." });
+  return out;
+}
+
+/** One message about several requirements becomes one undecided change for each of them. */
+export function splitProposal(ws, proposalId) {
+  const proposal = ws.proposals.find((p) => p.id === proposalId);
+  if (!proposal || !isOpen(proposal) || (proposal.candidates || []).length < 2) return ws;
+  const parts = proposal.candidates.map((key) => {
+    const target = ws.requirements.find((r) => r.key === key);
+    return target && !target.removed ? {
+      ...proposal, id: uid("c"), target_key: key, previous: target.title, previous_evidence: target.quotes, basis: stateOf(target), candidates: [], decision: "pending", proposed_wording: null,
+      ambiguities: [...proposal.ambiguities.filter((a) => !a.startsWith("Could refer to more than one")), "Split by the reviewer from one instruction that matched several requirements."],
+    } : null;
+  }).filter(Boolean);
+  if (parts.length < 2) return ws;
+  return log({ ...ws, proposals: ws.proposals.flatMap((p) => (p.id === proposalId ? parts : [p])) }, "change_split", proposal.instruction);
 }
 
 /** What an approval would touch, using recorded links only. No cost or time is ever estimated. */
@@ -90,7 +131,10 @@ export function impactOf(ws, response, proposal, targetKey = proposal.target_key
     }
     frontier = found;
   }
-  const tasks = [...ws.criteria, ...ws.tests].filter((x) => x.requirementKey === targetKey).map((x) => x.id);
+  const linked = (list) => list.filter((x) => x.requirementKey === targetKey).map((x) => x.id);
+  const criteria = linked(ws.criteria);
+  const tests = linked(ws.tests);
+  const tasks = [...criteria, ...tests];
   const text = [...(proposal.topics || []), target?.title || "", proposal.normalized].join(" ").toLowerCase();
   const values = proposal.values || [];
   const flags = [];
@@ -99,7 +143,10 @@ export function impactOf(ws, response, proposal, targetKey = proposal.target_key
   if (proposal.type === "addition") flags.push("Scope expands, so budget and timeline need review.");
   if (proposal.type === "removal") flags.push("Scope shrinks. Check anything that relied on this item.");
   if (proposal.type === "contradiction") flags.push("Conflicts with the current record. Ask the client which applies.");
-  return { deliverables, dependents, indirect, tasks, flags };
+  // Only a link the client or the record states is a direct effect. A guessed link stays marked as inferred.
+  const direct = dependents.filter((d) => !d.inferred);
+  const inferred = [...dependents.filter((d) => d.inferred), ...indirect];
+  return { deliverables, dependents, indirect, direct, inferred, criteria, tests, tasks, flags };
 }
 
 export function clarificationQuestion(proposal) {
@@ -111,7 +158,7 @@ export function clarificationQuestion(proposal) {
 export const needsTarget = (type) => type === "removal" || type === "modification" || type === "contradiction";
 
 /** Record a reviewer's decision. Only "approved" alters the register. */
-export function decide(ws, proposalId, decision, { targetKey, wording, meaningConfirmed, type } = {}) {
+export function decide(ws, proposalId, decision, { targetKey, wording, meaningConfirmed, type, warningsAccepted } = {}) {
   const found = ws.proposals.find((p) => p.id === proposalId);
   if (!found || !["pending", "clarify"].includes(found.decision)) return ws;
   // The reviewer may correct the detected type; the original detection is kept.
@@ -123,12 +170,14 @@ export function decide(ws, proposalId, decision, { targetKey, wording, meaningCo
   if (decision !== "approved") return log(stamp({ seq }), `change_${decision}`, proposal.instruction);
   if (proposal.confidence === "uncertain" && !meaningConfirmed) return ws;
   if (needsTarget(proposal.type) && !key) return ws;
+  const warnings = approvalWarnings(ws, found, { targetKey: key, type: proposal.type, wording });
+  if (warnings.some((w) => w.blocks) || (warnings.length && !warningsAccepted)) return ws;
 
   const before = ws.requirements.find((r) => r.key === key);
   // What Undo needs to put things back.
   const flags = (list) => list.filter((x) => x.requirementKey === key).map((x) => ({ id: x.id, stale: x.stale, review: x.review }));
   const undo = { previous: before ? { ...before, versions: undefined } : null, criteria: flags(ws.criteria), tests: flags(ws.tests) };
-  const next = stamp({ target_key: key, meaningConfirmed: Boolean(meaningConfirmed), seq, undo, appliedKey: before ? key : nextKey(ws.requirements) });
+  const next = stamp({ target_key: key, meaningConfirmed: Boolean(meaningConfirmed), warningsAccepted: warnings.map((w) => w.text), seq, undo, appliedKey: before ? key : nextKey(ws.requirements) });
   const source = `Approved ${proposal.type} from a client message`;
   const title = (wording || "").trim();
   const existing = next.requirements.find((r) => r.key === key);
@@ -144,6 +193,8 @@ export function decide(ws, proposalId, decision, { targetKey, wording, meaningCo
     ...existing,
     title: removed ? existing.title : title || existing.title,
     status: removed ? existing.status : "CONFIRMED",
+    // An approved wish replaces an earlier refusal.
+    exclusion: removed ? existing.exclusion : false,
     description: title && title !== existing.title ? null : existing.description,
     quotes: proposal.type === "clarification" || proposal.type === "addition" ? [...existing.quotes, proposal.instruction] : [proposal.instruction],
     removed, changed: true,
@@ -166,7 +217,7 @@ export function canUndo(ws, proposal) {
 export function undoDecision(ws, proposalId) {
   const proposal = ws.proposals.find((p) => p.id === proposalId);
   if (!canUndo(ws, proposal)) return ws;
-  const reopened = ws.proposals.map((p) => (p.id === proposalId ? { ...p, decision: "pending", decidedAt: undefined, undo: undefined, appliedKey: undefined, resulting: undefined } : p));
+  const reopened = ws.proposals.map((p) => (p.id === proposalId ? { ...p, decision: "pending", decidedAt: undefined, undo: undefined, appliedKey: undefined, resulting: undefined, warningsAccepted: undefined } : p));
   if (proposal.decision !== "approved") return log({ ...ws, proposals: reopened }, "decision_undone", proposal.instruction);
 
   const { previous, criteria, tests } = proposal.undo;
@@ -183,7 +234,8 @@ export function undoDecision(ws, proposalId) {
     const old = saved.find((s) => s.id === x.id);
     return old ? { ...x, stale: old.stale, review: old.review } : { ...x, stale: true, review: "pending" };
   });
-  return log({ ...ws, requirements, proposals: reopened, criteria: restore(ws.criteria, criteria), tests: restore(ws.tests, tests) }, "approval_undone", `${key}`);
+  const basis = previous ? stateOf(requirements.find((r) => r.key === key)) : null;
+  return log({ ...ws, requirements, proposals: reopened.map((p) => (p.id === proposalId ? { ...p, basis } : p)), criteria: restore(ws.criteria, criteria), tests: restore(ws.tests, tests) }, "approval_undone", `${key}`);
 }
 
 /** Replace generated items for `keys`, keeping anything a person approved or edited (unless outdated). */
@@ -208,11 +260,22 @@ export function mergeGenerated(ws, result, keys) {
   }
   for (const t of result.tests) {
     const signature = `${t.type}|${t.scenario}`;
-    if (tests.some((x) => x.requirementKey === t.requirement_key && x.signature === signature)) continue;
+    const scenario = norm(t.scenario);
+    if (tests.some((x) => x.requirementKey === t.requirement_key && (x.signature === signature || (x.type === t.type && norm(x.scenario) === scenario)))) continue;
     tests.push({ id: unique(tests, t.id), signature, requirementKey: t.requirement_key, criterionId: ids[t.criterion_id] || t.criterion_id, type: t.type, scenario: t.scenario, preconditions: t.preconditions, steps: t.steps, expected: t.expected, origin: t.origin, evidence: t.evidence, version: versionOf(ws, t.requirement_key), review: "pending", run: "not_run", notes: "", edited: false, stale: false });
   }
   const gaps = [...ws.gaps.filter((g) => !keys.includes(g.requirement_key)), ...result.gaps];
   return log({ ...ws, criteria, tests, gaps, archive }, "tests_generated", `${keys.length} requirement(s)`);
+}
+
+/** Specifications kept for the record: replaced ones, and those of requirements no longer in scope. */
+export function archivedTests(ws) {
+  const removed = new Set(ws.requirements.filter((r) => r.removed).map((r) => r.key));
+  const title = (key) => ws.requirements.find((r) => r.key === key)?.title || key;
+  return [
+    ...ws.tests.filter((t) => removed.has(t.requirementKey)).map((t) => ({ ...t, why: `${t.requirementKey} “${title(t.requirementKey)}” was removed` })),
+    ...(ws.archive || []).filter((x) => x.scenario).map((t) => ({ ...t, why: `Replaced after ${t.requirementKey} changed or was regenerated` })),
+  ];
 }
 
 const versionOf = (ws, key) => ws.requirements.find((r) => r.key === key)?.versions.length || 1;
@@ -221,6 +284,10 @@ export function updateItem(ws, collection, id, patch) {
   const edit = "text" in patch || "scenario" in patch || "expected" in patch || "steps" in patch;
   const items = ws[collection].map((x) => (x.id === id ? { ...x, ...patch, ...(edit ? { edited: true, review: "pending", ...(collection === "tests" ? { run: "not_run" } : {}) } : {}), ...(patch.review === "approved" ? { stale: false } : {}) } : x));
   const next = { ...ws, [collection]: items };
+  // Every recorded result is kept with the requirement version it was recorded against.
+  if (collection === "tests" && "run" in patch) {
+    next.tests = items.map((t) => (t.id === id ? { ...t, runs: [...(t.runs || []), { at: now(), run: patch.run, version: versionOf(ws, t.requirementKey), notes: t.notes || "" }].slice(-30) } : t));
+  }
   // A changed success condition also resets the results of the tests that check it.
   if (edit && collection === "criteria") next.tests = next.tests.map((t) => (t.criterionId === id ? { ...t, run: "not_run", review: "pending" } : t));
   return "review" in patch || "run" in patch ? log(next, `${collection}_${patch.review || patch.run}`, id) : { ...next, updatedAt: now() };

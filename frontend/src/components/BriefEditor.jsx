@@ -71,6 +71,13 @@ export function BriefEditor({ draft, onChange, editing, projectType }) {
           </section>
         ) : null}
 
+        {(draft.exclusions ?? []).length > 0 && (
+          <section aria-labelledby="brief-excluded" className="rounded-lg border border-slate-300 bg-slate-50 p-3 lg:order-last lg:col-span-2">
+            <h3 id="brief-excluded" className="mb-1 text-sm font-semibold uppercase tracking-wide text-slate-800">Excluded by the client</h3>
+            <ul className="list-disc pl-5 text-sm text-slate-800">{draft.exclusions.map((i) => <li key={i.id}>{i.text}</li>)}</ul>
+          </section>
+        )}
+
         <section aria-labelledby="brief-tbc" className="rounded-lg border-2 border-amber-400 bg-amber-50 p-3">
           <h3 id="brief-tbc" className="mb-1 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-amber-900">
             <span aria-hidden="true">?</span> To be confirmed

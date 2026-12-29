@@ -1,6 +1,7 @@
 """Select and construct the LLM adapter from environment configuration."""
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 
 from app.config import Settings, get_settings
@@ -24,6 +25,8 @@ def create_llm_client(settings: Settings) -> LLMClient:
         raise LLMConfigError(f"LLM_PROVIDER must be one of {SUPPORTED_PROVIDERS}")
     if not settings.llm_api_key:
         raise LLMConfigError("LLM_API_KEY is not set")
+    if settings.llm_base_url and not re.match(r"https://|http://(?:localhost|127\.0\.0\.1)(?:[:/]|$)", settings.llm_base_url):
+        raise LLMConfigError("LLM_BASE_URL must use https, except on localhost")
     if not settings.llm_model:
         raise LLMConfigError("LLM_MODEL is not set")
 

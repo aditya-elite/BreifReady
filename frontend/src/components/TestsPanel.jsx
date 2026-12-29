@@ -3,9 +3,9 @@ import { Panel, Badge, Button, Spinner, inputClass } from "./ui.jsx";
 import { ModeSelect } from "./ModeSelect.jsx";
 import { generateTests } from "../api/workspace.js";
 import { gherkin, saveFile, testPlan, testsCsv, testsJson } from "../lib/exports.js";
-import { coverage, mergeGenerated, testableRequirements, updateItem } from "../lib/workspace.js";
+import { archivedTests, coverage, mergeGenerated, testableRequirements, updateItem } from "../lib/workspace.js";
 
-const ORIGIN = { stated: ["emerald", "From stated requirement"], suggested: ["amber", "Suggested, needs review"], ai_suggestion: ["sky", "AI-generated suggestion"] };
+const ORIGIN = { stated: ["emerald", "From stated requirement"], suggested: ["amber", "Suggested, not from the client"], ai_suggestion: ["sky", "AI-generated suggestion"] };
 const STATE_TONE = { covered: "emerald", "awaiting review": "amber", untested: "rose" };
 const REVIEW_TONE = { approved: "emerald", rejected: "rose", pending: "amber" };
 
@@ -61,6 +61,11 @@ function TestCase({ test, onPatch }) {
           </select>
         </label>
       </div>
+      {test.runs?.length > 0 && (
+        <details className="mt-2"><summary className="cursor-pointer py-1 text-slate-700">Results recorded by hand ({test.runs.length})</summary>
+          <ul className="list-disc pl-5 text-slate-600">{[...test.runs].reverse().map((r, i) => <li key={i}>{new Date(r.at).toLocaleString()}: {r.run.replace("_", " ")} on requirement version {r.version}{r.notes ? ` (${r.notes})` : ""}</li>)}</ul>
+        </details>
+      )}
     </li>
   );
 }
@@ -85,23 +90,34 @@ export function TestsPanel({ workspace, onChange, blocked }) {
     `${specs.length - new Set(specs.map((t) => `${t.requirementKey}|${t.scenario.trim().toLowerCase()}`)).size} duplicate`,
     `${specs.filter((t) => t.run && t.run !== "not_run").length} with a recorded result`,
   ];
+  const archived = archivedTests(workspace);
   const request = useRef(null);
+  const running = useRef(false);
   const run = async (targets, label) => {
+    if (running.current) return;
+    running.current = true;
     setBusy(label); setError("");
     try {
       request.current = new AbortController();
       const result = await generateTests(targets, mode, request.current.signal);
-      onChange((ws) => mergeGenerated(ws, result, targets.map((t) => t.key)));
+      // Skip anything that changed while the request was running, so a late reply never overwrites newer work.
+      const sent = new Map(targets.map((t) => [t.key, `${t.title}|${t.quotes.join("|")}`]));
+      onChange((ws) => {
+        const keys = ws.id === workspace.id ? testableRequirements(ws).filter((r) => sent.get(r.key) === `${r.title}|${r.quotes.join("|")}`).map((r) => r.key) : [];
+        const mine = (list) => list.filter((x) => keys.includes(x.requirement_key));
+        return keys.length ? mergeGenerated(ws, { criteria: mine(result.criteria), tests: mine(result.tests), gaps: mine(result.gaps) }, keys) : ws;
+      });
     } catch (err) {
       setError(err.message);
     } finally {
+      running.current = false;
       setBusy(null);
     }
   };
 
   return (
     <>
-      <Panel id="panel-coverage" title="Acceptance criteria and tests" subtitle="Built from confirmed and approved requirements only. Everything needs your review.">
+      <Panel id="panel-coverage" title="Acceptance criteria and tests" subtitle="Written specifications for a person to run. BriefReady does not run any tests; results are the ones you record.">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <ModeSelect value={mode} onChange={setMode} />
           {busy && <Button onClick={() => request.current?.abort()}>Cancel</Button>}
@@ -143,7 +159,7 @@ export function TestsPanel({ workspace, onChange, blocked }) {
       {testable.filter((r) => workspace.criteria.some((c) => c.requirementKey === r.key) || workspace.gaps.some((g) => g.requirement_key === r.key)).map((r) => (
         <Panel key={r.key} id={`panel-tests-${r.key}`} title={`${r.key} · ${r.title}`} subtitle={r.quotes.map((q) => `“${q}”`).join(" ")}
           actions={<Button disabled={blocked || !!busy} onClick={() => run([r], r.key)} aria-label={`Regenerate ${r.key}`}>{busy === r.key ? <Spinner /> : "Regenerate"}</Button>}>
-          {workspace.gaps.filter((g) => g.requirement_key === r.key).map((g) => <p key={g.message} className="mb-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-950">Missing condition: {g.message}{g.question && <span className="block">Ask the client: {g.question}</span>}</p>)}
+          {workspace.gaps.filter((g) => g.requirement_key === r.key).map((g) => <p key={g.message} className="mb-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{g.kind === "not_testable" ? "Planning term" : g.kind === "coverage" ? "Not covered yet" : "Missing condition"}: {g.message}{g.question && <span className="block">Ask the client: {g.question}</span>}</p>)}
           <ul className="space-y-2">
             {workspace.criteria.filter((c) => c.requirementKey === r.key).map((c) => (
               <li key={c.id} className="rounded-lg bg-slate-50 p-3 text-sm">
@@ -159,6 +175,13 @@ export function TestsPanel({ workspace, onChange, blocked }) {
           </ul>
         </Panel>
       ))}
+      {archived.length > 0 && (
+        <Panel id="panel-archive" title="Archived tests" subtitle="Kept for the record, with any results. They are not part of coverage or exports.">
+          <ul className="divide-y divide-slate-100 text-sm">
+            {archived.map((t, i) => <li key={`${t.id}-${i}`} className="py-2"><b>{t.id}</b> {t.scenario} <Badge>{t.review}</Badge> {t.run && t.run !== "not_run" && <Badge tone="indigo">result: {t.run}</Badge>}<span className="block text-slate-600">{t.why}.</span></li>)}
+          </ul>
+        </Panel>
+      )}
     </>
   );
 }

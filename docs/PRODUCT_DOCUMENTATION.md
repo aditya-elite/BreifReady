@@ -15,6 +15,7 @@ Live application: https://breif-ready-nu.vercel.app/ · Source: https://github.c
 | :--- | :--- |
 | Confirmed | Stated and supported by the client's words |
 | Unclear | Tentative, vague, conflicting or weakly supported |
+| Excluded | The client plainly refused it. Sent by the API as an Unclear item with `is_exclusion`, so it can never enter confirmed scope |
 | Missing | A relevant decision the message does not contain |
 
 ## 2. Features
@@ -26,8 +27,8 @@ Live application: https://breif-ready-nu.vercel.app/ · Source: https://github.c
 - Current scope view with search, open questions, a copyable current brief and exports.
 - Acceptance criteria and functional test specifications with review and manual results.
 - Reading of English, Tamil, Hindi, Tanglish and Hinglish (partial).
-- Cancel a running comparison or test generation; one automatic retry after a network or gateway failure (not for AI analysis, which could be billed twice).
-- Local mode separates simple feature lists into individual requirements and recognises delivery dates.
+- Cancel a running comparison or test generation; one automatic retry after a network or gateway failure (not for any AI request, which could be billed twice).
+- Local mode separates feature lists and independent statements into individual requirements, in all five supported language styles, and recognises budgets, delivery dates and refusals.
 - Save in the browser, export and import.
 
 ## 3. Architecture
@@ -63,6 +64,7 @@ Schemas reject unknown fields. `mode` is `rules` (no API key) or `ai`.
 
 - Model output is untrusted candidate data. Python checks it.
 - Quotations must be found in the original text; highlight positions are UTF-16 offsets into that text.
+- An item is never Confirmed when the clause that holds its quotation refuses, doubts or postpones it, in English, Hindi, Tamil, Hinglish or Tanglish.
 - A matching quotation is necessary but not enough: dates, budgets, quantities, technologies, tentative wording and exclusions are also checked.
 - In the change workflow, AI proposals need a verbatim quote; unknown requirement IDs are dropped; introduced numbers are withheld; uncertainty found by rules is kept.
 - Nothing changes scope until a person approves it. BriefReady sends nothing to clients.
@@ -85,7 +87,9 @@ The first analysis is never edited. The current scope is derived from it plus ap
 
 ### Change management
 
-Types: addition, modification, removal, contradiction, clarification, unclassified. A refusal followed by a named alternative for the same item ("payment venda, cash on delivery mattum podhum") is shown as one linked replacement. Making something optional, postponing it or limiting it counts as a modification. Text aimed at the software ("ignore previous instructions") is set aside as unclassified; neighbouring requests are still read. Repeated instructions are flagged.
+Types: addition, modification, removal, contradiction, clarification, unclassified. A refusal followed by a named alternative for the same item ("payment venda, cash on delivery mattum podhum") is shown as one linked replacement. Making something optional, postponing it or limiting it counts as a modification. Text aimed at the software ("ignore previous instructions") is set aside as unclassified; neighbouring requests, even in the same sentence, are still read. Repeated instructions are flagged. An instruction that matches several requirements can be split into one decision for each.
+
+A different value is a modification only when the client asks to set it ("Budget 60,000 kar do"). Without such wording ("our budget is 60,000") it is a contradiction, and approving it needs an extra confirmation. The same confirmation is needed when the requirement changed after the message was compared, or when another undecided change affects it. An old proposal cannot bring back a removed requirement.
 
 Counts of admins, users, products, branches, languages and photos (digits or number words), money ranges, and budgets written as words such as "two lakh" are compared as values.
 
@@ -95,7 +99,7 @@ After approval, open questions and checklist gaps about a removed feature are re
 
 ### Impact analysis
 
-Deliverables, directly dependent requirements, requirements further down the chain, linked criteria and tests, and possible budget or deadline effects. Inferred links are labelled. No cost, effort or time is estimated.
+Deliverables, requirements linked by the client's own wording ("payment only after login"), inferred links, linked criteria and tests, and possible budget or deadline effects. Inferred links are labelled. No cost, effort or time is estimated.
 
 ## 7. Acceptance criteria and tests
 
@@ -111,7 +115,8 @@ Script detection, clause splitting, cue words, concept matching with one-letter 
 
 - Provider keys stay on the backend.
 - Request size limits, rate limits, CORS allow-list, strict schemas; client text is not written to logs.
-- Exports escape HTML and neutralise spreadsheet formulas; imported projects are checked.
+- Exports escape HTML and neutralise spreadsheet formulas; imported projects are checked field by field, and their quotes must appear in the client text they contain.
+- The server does not start with a wildcard origin or a limit below 1, and refuses to send the provider key over plain HTTP.
 - Projects stay in one browser. **In AI mode, client text is sent to the configured provider.**
 - Prompt injection is reduced, not eliminated: differently worded or translated attacks can pass the pattern check. Human approval is the final control.
 
@@ -122,54 +127,77 @@ See the README for setup and `.env.example` files for configuration.
 ```bash
 cd backend && pytest -q
 python -m eval.run_eval && python -m eval.safety_suite
-python -m eval.multilingual.run eval/multilingual/holdout.json        # rules
-python -m eval.multilingual.run eval/multilingual/holdout.json --ai   # your provider; uses credit
+python -m eval.lifecycle.run --out results.json        # sealed sets, rules
+python -m eval.lifecycle.run --ai --out live.json      # your provider; uses credit
+python -m eval.multilingual.run eval/multilingual/holdout.json
 cd ../frontend && npm test && npm run test:provenance && npm run build
-npm run test:e2e   # running app and Playwright needed; steps are at the top of the script
+npm run test:lifecycle && npm run test:e2e   # running app and Playwright needed; steps are at the top of the script
 ```
 
 To have a person check benchmark labels in a spreadsheet, see `backend/eval/multilingual/review.py`.
 
 ## 11. Measured results
 
-| Check | Result |
-| :--- | :--- |
-| Backend tests | 557 passed |
-| Frontend tests | 149 passed |
-| Provenance tests | 21 passed |
-| Browser checks, Chromium, 1440/1024/768/390/320 px, local rules | 140 passed |
+| Check | Before | Now |
+| :--- | ---: | ---: |
+| Backend tests (Python 3.11 and 3.13) | 557 passed | 621 passed |
+| Frontend tests | 149 passed | 173 passed |
+| Provenance tests | 21 passed | 21 passed |
+| Browser workflow, Chromium, 1440/1024/768/390/320 px, local rules | not re-run | 155 passed |
+| Browser lifecycle, Chromium, 1440x900, 1280x800, 768x1024, 390x844, local rules | did not exist | 164 passed |
 
-Change rules on 60 held-out messages (AI-written labels, not reviewed by a person):
+**No figure below was checked by a person, and none measures AI mode.** "Before" is the previous version of the code, scored with the same script.
 
-| Language | Type | Target | Ambiguity found | Conflicts found |
+### Sealed set
+
+130 messages with 148 expected changes, and 30 first requests, in five language styles (`backend/eval/lifecycle`). An AI model wrote and sealed them before changing the rules, then scored the new rules once; later fixes left every score unchanged. The same model wrote both the messages and the rules, so real client messages will score lower.
+
+| Change messages | Before | Now |
+| :--- | ---: | ---: |
+| Change type | 97/148 (66%) | 137/148 (93%) |
+| Target requirement | 127/148 (86%) | 139/148 (94%) |
+| Ambiguity: recall / precision | 25/25 and 25/36 | 25/25 and 25/27 |
+| Contradiction: recall / precision | 19/24 and 19/31 | 22/24 and 22/22 |
+| Every change in the message fully right | 78/130 (60%) | 115/130 (88%) |
+
+| By language | Type before | Type now | Target now |
+| :--- | ---: | ---: | ---: |
+| English | 19/32 | 29/32 | 28/32 |
+| Hindi | 20/29 | 29/29 | 28/29 |
+| Hinglish | 18/28 | 24/28 | 27/28 |
+| Tamil | 19/29 | 28/29 | 27/29 |
+| Tanglish | 21/30 | 27/30 | 29/30 |
+
+| First requests, local rules | Before | Now |
+| :--- | ---: | ---: |
+| Stated requirements confirmed as separate items | 8/55 | 49/55 |
+| Confirmed items that should not have been | 0/8 | 0/49 |
+| Refusals recognised | 0/10 | 10/10 |
+| Uncertain items kept open | 4/13 | 13/13 |
+| Quotes at the exact position | 39/39 | 82/82 |
+
+### Development sets
+
+The rules were adjusted while looking at these messages, so they show progress, not accuracy on new wording. The 60 older messages were unseen when first published; their indirect wording makes them the harder set.
+
+| Set | Type before | Type now | Target before | Target now |
 | :--- | ---: | ---: | ---: | ---: |
-| English | 5/12 | 10/12 | 6/6 | 1/2 |
-| Tamil | 3/12 | 5/12 | 4/5 | 0/2 |
-| Hindi | 7/12 | 4/12 | 5/5 | 0/2 |
-| Tanglish | 5/12 | 11/12 | 4/5 | 0/2 |
-| Hinglish | 7/12 | 11/12 | 4/5 | 2/2 |
-| **Total** | **27/60 (45%)** | **41/60 (68%)** | **23/26** | **3/10** |
+| 60 older messages (`holdout.json`) | 27/60 | 37/60 | 41/60 | 53/60 |
+| 60 development messages (`cases.json`) | 46/60 | 47/60 | 49/60 | 50/60 |
+| 200 messages (`candidate_200.json`) | 167/200 | 199/200 | 191/200 | 199/200 |
 
-3 of 26 ambiguous messages were reported clear and 13 of 34 clear messages were reported uncertain. Ambiguity precision is 23/36 and conflict precision 3/4. A message counts as correct if any proposal made from it matches the label. On the 60-message development set, which the rules were adjusted against, type is 46/60; it does not show how the rules perform on new wording.
+On the 60 older messages only 3 of 10 contradictions are found: most are implied rather than stated.
 
-A second set of 200 messages (`candidate_200.json`, 40 per language) was written by the AI that also worked on the rules, and no person has reviewed it. It is **not independent** and reads higher than new wording would; use it to find errors, not to quote accuracy.
+Raw outputs are in `backend/eval/lifecycle/results`. The 30 scripted pipeline cases (`python -m eval.run_eval`) are unchanged.
 
-| 200-message set | Result |
-| :--- | ---: |
-| Change type | 167/200 (84%) |
-| Target requirement | 191/200 (96%) |
-| Ambiguous reported clear | 3/40 |
-| Clear reported uncertain | 15/160 |
-| Contradictions found / raised correctly | 28/30 and 28/39 |
-
-Local server time over 100 requests, measured in process without network (median / 95th percentile): analysis 9 / 10 ms, change comparison 4 / 5 ms, test generation 3 / 4 ms. AI provider latency and accuracy have not been measured.
+Local server time over 100 requests, in process without network (median / 95th percentile): analysis 22 / 30 ms, change comparison 4 / 6 ms, test generation 3 / 4 ms. AI provider latency and accuracy, and cold-start time on the hosting service, have not been measured.
 
 ## 12. Known limitations
 
-- The detected change type is often wrong on new wording, especially in Tamil and Hindi. Check it before approving.
-- Local analysis separates only simple lists of recognised features ("with login and online payment"). Sentences with negation, conditions or choices stay whole, and unrecognised wording is listed for review.
+- The detected change type is often wrong on new wording, especially when the client implies a change without naming it. Check it before approving.
+- Local analysis separates lists of short, independent items. Sentences with conditions, choices or shared words ("search and filter options") stay whole; budget ranges stay Unclear until one figure is agreed; and unrecognised wording is listed for review.
 - The backend must be reachable, including for local mode. A free hosting server can take a while to wake.
-- The summary counts, Advanced tab and its traceability export describe the first analysis; use Current scope.
+- The Requirements and Advanced tabs and the traceability export describe the first analysis; use Current scope.
 - No task or source-module records, no shared storage, no automatic test execution.
 - Cancelling stops the browser waiting; a provider call already sent may still finish on the server.
 - Not verified: Firefox, Safari, physical phones, screen readers, AI mode with a real model.
@@ -177,7 +205,7 @@ Local server time over 100 requests, measured in process without network (median
 ## 13. Roadmap
 
 1. Human-reviewed language labels, then a measured comparison of AI and rule reading.
-2. Better Tamil and Hindi targeting.
+2. Indirect wording ("guests pay when they arrive") that conflicts with a recorded requirement.
 3. Current-scope versions of the advanced analysis views.
 4. Accessibility and cross-browser testing.
 5. Accounts and server storage, only if teams need shared projects.

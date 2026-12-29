@@ -16,7 +16,7 @@ const HINTS = {
   invalid_model_output: "No partial or unverified result is shown.",
 };
 
-export function ErrorBanner({ error, onRetry, onDismiss, busy = false }) {
+export function ErrorBanner({ error, onRetry, onLocal, onDismiss, busy = false }) {
   if (!error) return null;
   const title = TITLES[error.kind] ?? TITLES.internal;
   const wait =
@@ -35,12 +35,18 @@ export function ErrorBanner({ error, onRetry, onDismiss, busy = false }) {
             {error.message}
             {wait}
           </p>
+          <p className="mt-1 text-sm text-rose-800">Your text has been kept.</p>
           {HINTS[error.kind] ? <p className="mt-1 text-sm text-rose-800">{HINTS[error.kind]}</p> : null}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {error.retryable && onRetry ? (
             <Button variant="primary" onClick={onRetry} disabled={busy}>
               Retry
+            </Button>
+          ) : null}
+          {onLocal ? (
+            <Button onClick={onLocal} disabled={busy}>
+              Use rule-based analysis instead
             </Button>
           ) : null}
           {onDismiss ? (

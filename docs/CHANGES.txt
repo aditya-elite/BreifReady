@@ -9,7 +9,7 @@ Modified  BriefReady/backend/eval/cases.py
 Modified  BriefReady/backend/eval/last_run_scripted_v2.json
 Modified  BriefReady/backend/eval/run_eval.py
 Modified  BriefReady/backend/tests/test_eval_harness.py
-New       BriefReady/backend/tests/test_judge.py
+New       BriefReady/backend/tests/test_tentative_scope.py
 New       BriefReady/docs/CHANGES.txt
 Modified  BriefReady/docs/DEMO.md
 Modified  BriefReady/docs/ENGINEERING_REPORT.md

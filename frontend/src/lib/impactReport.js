@@ -33,9 +33,10 @@ function section(ws, response, proposal, index) {
   const links = [
     ...impact.flags,
     ...(impact.deliverables.length ? [`Deliverables: ${impact.deliverables.join("; ")}`] : []),
-    ...(impact.dependents.length ? [`Depends on this: ${impact.dependents.map((d) => `${d.key} ${d.title}${d.inferred ? " (inferred)" : ""}`).join("; ")}`] : []),
-    ...(impact.indirect.length ? [`Possibly affected further down: ${impact.indirect.map((d) => `${d.key} ${d.title}${d.inferred ? " (inferred)" : ""}`).join("; ")}`] : []),
-    ...(impact.tasks.length ? [`Criteria and tests to re-check: ${impact.tasks.join(", ")}`] : []),
+    ...(impact.direct.length ? [`Directly affected: ${impact.direct.map((d) => `${d.key} ${d.title}`).join("; ")}`] : []),
+    ...(impact.inferred.length ? [`Possibly affected (inferred, check it): ${impact.inferred.map((d) => `${d.key} ${d.title}`).join("; ")}`] : []),
+    ...(impact.criteria.length ? [`Acceptance criteria to re-check: ${impact.criteria.join(", ")}`] : []),
+    ...(impact.tests.length ? [`Tests to re-check: ${impact.tests.join(", ")}`] : []),
   ];
   return `<section>
 <h3>${index + 1}. <span>${esc(proposal.type)}</span>${key ? ` · ${esc(key)}` : ""} — ${DECISIONS[proposal.decision]}</h3>
@@ -63,7 +64,7 @@ function outstanding(ws) {
 
 export function impactReport(ws, response, date = new Date()) {
   const count = (d) => ws.proposals.filter((p) => p.decision === d).length;
-  const register = ws.requirements.map((r) => `<tr><td>${esc(r.key)}</td><td>${esc(r.title)}</td><td>${r.removed ? "removed" : esc(r.status.toLowerCase())}</td><td>${r.quotes.map((q) => `“${esc(q)}”`).join("<br>")}</td></tr>`).join("");
+  const register = ws.requirements.map((r) => `<tr><td>${esc(r.key)}</td><td>${esc(r.title)}</td><td>${r.removed ? "removed" : r.exclusion ? "excluded by client" : esc(r.status.toLowerCase())}</td><td>${r.quotes.map((q) => `“${esc(q)}”`).join("<br>")}</td></tr>`).join("");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BriefReady change-impact report</title>

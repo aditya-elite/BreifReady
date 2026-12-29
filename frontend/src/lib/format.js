@@ -28,11 +28,12 @@ function sections(draft) {
     proposedScope: nonEmpty(draft.proposedScope || []),
     evidence: (draft.evidence || []).map(r => `${r.id} [${r.status}] ${r.title}: ${r.quotes.length ? r.quotes.map(q => JSON.stringify(q)).join("; ") : "no verified quote"}`),
     constraints: (draft.intelligence?.constraints || []).map(c => `${c.requirement_id}: ${c.metric} ${c.comparator} ${c.canonical_value} ${c.canonical_unit}; source: "${c.quote}"`),
-    decisions: (draft.intelligence?.requirements || []).filter(r=>r.disposition!=="required").map(r=>`${r.requirement_id}: ${r.disposition.replaceAll("_"," ")}${r.condition_or_exception ? " – "+r.condition_or_exception:""}`),
+    decisions: (draft.intelligence?.requirements || []).filter(r=>!["required","excluded"].includes(r.disposition)).map(r=>`${r.requirement_id}: ${r.disposition.replaceAll("_"," ")}${r.condition_or_exception ? " – "+r.condition_or_exception:""}`),
     acceptance: (draft.intelligence?.requirements || []).filter(r=>r.acceptance_proposal).map(r=>`${r.requirement_id}: ${r.acceptance_proposal}`),
-    dependencies: (draft.intelligence?.edges || []).filter(e=>e.relation==="depends_on").map(e=>`${e.source} depends on ${e.target} (inferred, review required): ${e.rationale}`),
+    dependencies: (draft.intelligence?.edges || []).filter(e=>e.relation==="depends_on").map(e=>`${e.source} depends on ${e.target} (${e.inferred ? "inferred, review required" : "stated by the client"}): ${e.rationale}`),
     tbc: nonEmpty(draft.toBeConfirmed),
     conflicts: nonEmpty(draft.conflicts ?? []),
+    exclusions: nonEmpty(draft.exclusions ?? []),
     confirmedDeliverables: nonEmpty(confirmed.map((d) => d.text)),
     suggestedDeliverables: nonEmpty(suggested.map((d) => d.text)),
   };
@@ -56,6 +57,7 @@ export function formatBriefText(draft, projectType) {
     "TO BE CONFIRMED",
     bullets(s.tbc, "(nothing outstanding)"),
     "",
+    ...(s.exclusions.length ? ["EXCLUDED BY THE CLIENT", bullets(s.exclusions, ""), ""] : []),
     ...(s.conflicts.length ? ["CONFLICTS IN THE REQUEST (client must resolve)", bullets(s.conflicts, ""), ""] : []),
     "DELIVERABLES",
     "Confirmed:",
@@ -67,7 +69,7 @@ export function formatBriefText(draft, projectType) {
     ...(s.constraints.length ? ["SOURCE QUANTITIES (review in context)", bullets(s.constraints, ""), ""] : []),
     ...(s.decisions.length ? ["SCOPE DECISIONS (not agreed)", bullets(s.decisions,""), ""] : []),
     ...(s.acceptance.length ? ["PROPOSED ACCEPTANCE TESTS (not approved)", bullets(s.acceptance,""), ""] : []),
-    ...(s.dependencies.length ? ["INFERRED DEPENDENCIES", bullets(s.dependencies,""), ""] : []),
+    ...(s.dependencies.length ? ["DEPENDENCIES", bullets(s.dependencies,""), ""] : []),
     DISCLAIMER,
   ].join("\n");
 }
@@ -90,6 +92,7 @@ export function formatBriefMarkdown(draft, projectType) {
     "## To be confirmed",
     bullets(s.tbc, "Nothing outstanding"),
     "",
+    ...(s.exclusions.length ? ["## Excluded by the client", bullets(s.exclusions, ""), ""] : []),
     ...(s.conflicts.length ? ["## Conflicts in the request", bullets(s.conflicts, ""), ""] : []),
     "## Deliverables",
     "### Confirmed",
@@ -101,7 +104,7 @@ export function formatBriefMarkdown(draft, projectType) {
     ...(s.constraints.length ? ["## Source quantities (review in context)", bullets(s.constraints, ""), ""] : []),
     ...(s.decisions.length ? ["## Scope decisions (not agreed)", bullets(s.decisions,""), ""] : []),
     ...(s.acceptance.length ? ["## Proposed acceptance tests (not approved)", bullets(s.acceptance,""), ""] : []),
-    ...(s.dependencies.length ? ["## Inferred dependencies", bullets(s.dependencies,""), ""] : []),
+    ...(s.dependencies.length ? ["## Dependencies", bullets(s.dependencies,""), ""] : []),
     `> ${DISCLAIMER}`,
   ].join("\n");
 }

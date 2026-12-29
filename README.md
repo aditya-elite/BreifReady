@@ -17,7 +17,7 @@ Vague client requests lead to silent assumptions, scope disputes and rework.
 
 ## Solution
 
-BriefReady turns a client message into an editable brief. Each item is classified as **Confirmed**, **Unclear** or **Missing**, and Confirmed and Unclear items link to the client's exact words.
+BriefReady turns a client message into an editable brief. Each item is **Confirmed**, **Unclear** or **Missing**, or recorded as **Excluded** when the client says they do not want it. Everything except Missing links to the client's exact words.
 
 ---
 
@@ -28,9 +28,9 @@ BriefReady turns a client message into an editable brief. Each item is classifie
 - **Editable brief and deliverables checklist** — Review and edit the brief alongside a deliverables checklist.
 - **Prioritised client questions and traceability** — Lists prioritised questions for the client with requirement traceability.
 - **Local rule-based mode** — Runs without an API key.
-- **Change management** — Compares a new client message with current requirements. The user approves, rejects or asks the client, with undo, history, direct and indirect impact, and a downloadable HTML change-impact report. No cost or time estimates are provided.
-- **Current scope** — Shows the analysis plus every approved change, with status counts, readiness, deliverables, dependencies, open questions, search, a copyable current brief and CSV/JSON export.
-- **Acceptance criteria and test cases** — Given/When/Then where a success condition is known, linked to requirements, with review, manual results and notes. Exports to CSV, JSON, a Markdown test plan and Gherkin.
+- **Change management** — Compares a new client message with current requirements and suggests new wording. The user approves, rejects or asks the client, with undo, history, stated and inferred impact, and a downloadable HTML change-impact report. An approval that would overwrite a newer or conflicting change needs an extra confirmation. No cost or time estimates are provided.
+- **Current scope** — Its own tab. Shows the analysis plus every approved change, with status counts, readiness, deliverables, dependencies, open questions, search, a copyable current brief and CSV/JSON export.
+- **Acceptance criteria and test cases** — Given/When/Then where a success condition is known, linked to requirements, with review, manual results per requirement version, notes and an archive for removed requirements. Exports to CSV, JSON, a Markdown test plan and Gherkin.
 - **Language check (partial support)** — Partial support for English, Hindi, Tamil, Hinglish and Tanglish. Some sentences are misread or missed, so readings need human confirmation. Original wording is kept.
 - **Browser projects** — Projects save in the browser and can be exported and imported.
 
@@ -100,19 +100,16 @@ npm run dev
 
 ---
 
-## Measured Accuracy (Change Detection Rules)
+## Measured Accuracy (Built-in Rules)
 
-Measured using the built-in rules on **60 unseen messages** with AI-written labels not reviewed by a person.
+All labels were written by an AI model and have not been reviewed by a person. AI mode has not been measured.
 
-| Metric | Result |
-| :--- | :--- |
-| Change type | 45% (27/60) |
-| Target requirement | 68% (41/60) |
-| Clear message reported as uncertain | 13/34 |
-| Ambiguous message reported as clear | 3/26 |
-| Ambiguity detected | 23/26 |
-| Contradictions detected | 3/10 |
-| Raised contradictions that were correct | 3/4 |
+| Set | Change type | Target requirement |
+| :--- | :--- | :--- |
+| 130 sealed messages, 148 changes (first run) | 93% (137/148) | 94% (139/148) |
+| 60 older messages, now used for development | 62% (37/60) | 88% (53/60) |
+
+The sealed messages were written before the rules were changed, but by the same AI model that then changed them, so expect lower accuracy on real client messages. The older set has harder, more indirect wording. Details, per-language results and commands are in the [product documentation](docs/PRODUCT_DOCUMENTATION.md#11-measured-results).
 
 ---
 
@@ -122,13 +119,14 @@ Measured using the built-in rules on **60 unseen messages** with AI-written labe
 - **Unmeasured AI mode:** AI mode for change management and test generation has not been measured with a real model.
 - **Manual change-type review:** The detected change type must be checked by the user.
 - **Browser-only storage:** Saved projects stay in one browser.
-- **Baseline views:** The summary counts, Advanced tab and its traceability export describe the first analysis. Use **Current scope** on the Changes tab for the approved state.
+- **Baseline views:** The Requirements and Advanced tabs keep the first analysis. Use the **Current scope** tab for the approved state.
 
 ---
 
 ## Documentation
 
 - [Product documentation](docs/PRODUCT_DOCUMENTATION.md): architecture, trust boundaries, workflows, evaluation, security and roadmap
+- [Automated checks](.github/workflows/ci.yml): tests, build and browser checks without any provider key
 - [Demonstration and usability guide](docs/DEMO_AND_USABILITY.md)
 
 ---

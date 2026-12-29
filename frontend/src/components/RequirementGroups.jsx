@@ -3,6 +3,9 @@ import { PROJECT_TYPES, projectTypeLabel } from "../lib/constants.js";
 import { evidenceSpans } from "../lib/highlight.js";
 import { Badge, Panel, Spinner } from "./ui.jsx";
 
+/** A plain refusal is shown as its own group instead of as an open question. */
+const groupOf = (r) => (r.is_exclusion ? "EXCLUDED" : r.status);
+
 const VERIFICATION = {
   verified: { tone: "emerald", icon: "\u2713", label: "Verified", title: "Quote existence checked; semantic support is heuristic" },
   partially_verified: { tone: "amber", icon: "\u25D0", label: "Partly verified", title: "Some quotes could not be found and were dropped or flagged" },
@@ -21,6 +24,8 @@ const GROUPS = [
     blurb: "Source matched and conservative semantic checks passed; review before committing." },
   { status: "UNCLEAR", label: "Unclear", icon: "?", tone: "amber", border: "border-l-amber-500",
     blurb: "Mentioned, but vague or contradictory." },
+  { status: "EXCLUDED", label: "Excluded", icon: "\u2212", tone: "slate", border: "border-l-slate-500",
+    blurb: "The client said they do not want these. Recorded as decisions and kept out of scope." },
   { status: "MISSING", label: "Missing", icon: "\u2205", tone: "slate", border: "border-l-slate-400",
     blurb: "Normally needed, but not stated." },
 ];
@@ -88,7 +93,7 @@ function EvidenceQuote({ text, evidence, onEvidence }) {
 
 function RequirementCard({ notes, requirement, text, focusedId, pinnedId, onHover, onPin, onEvidence }) {
   const vstatus = VERIFICATION[requirement.verification_status];
-  const group = GROUPS.find((g) => g.status === requirement.status);
+  const group = GROUPS.find((g) => g.status === groupOf(requirement));
   const focused = focusedId === requirement.id;
   const pinned = pinnedId === requirement.id;
   return (
@@ -119,7 +124,7 @@ function RequirementCard({ notes, requirement, text, focusedId, pinnedId, onHove
           <Badge tone={group.tone} icon={group.icon}>
             {group.label}
           </Badge>
-          {vstatus && requirement.status !== "MISSING" ? (
+          {vstatus && requirement.status !== "MISSING" && !requirement.is_exclusion ? (
             <Badge tone={vstatus.tone} icon={vstatus.icon} title={vstatus.title}>{vstatus.label}</Badge>
           ) : null}
           {requirement.ambiguity_category ? (
@@ -150,7 +155,7 @@ function RequirementCard({ notes, requirement, text, focusedId, pinnedId, onHove
         </p>
       ) : null}
 
-      {requirement.verification_warning ? (
+      {requirement.verification_warning && !requirement.is_exclusion ? (
         <p className="mt-2 text-sm font-medium text-rose-800">
           <span aria-hidden="true">{"\u26A0 "}</span>
           {requirement.verification_warning}
@@ -167,7 +172,7 @@ function RequirementCard({ notes, requirement, text, focusedId, pinnedId, onHove
           {(requirement.evidence ?? []).map((ev, i) => (
             <EvidenceQuote key={i} text={text} evidence={ev} onEvidence={onEvidence} />
           ))}
-          {requirement.status === "UNCLEAR" ? (
+          {requirement.status === "UNCLEAR" && !requirement.is_exclusion ? (
             <dl className="mt-2 space-y-1 text-sm">
               {requirement.vague_term ? (
                 <div className="flex flex-wrap gap-1">
@@ -201,6 +206,7 @@ export function RequirementGroups({
   canReanalyse,
   busy,
   notes = {},
+  changed = false,
 }) {
   const selectId = "project-type-select";
   const [expanded,setExpanded] = React.useState(false);
@@ -218,7 +224,7 @@ export function RequirementGroups({
     : [...PROJECT_TYPES, { value: response.project_type, label: projectTypeLabel(response.project_type) }];
 
   return (
-    <Panel id="panel-requirements" title="Requirements" subtitle="Grouped by how well the request supports them.">
+    <Panel id="panel-requirements" title="Requirements" subtitle={changed ? "The original analysis, kept as it was. Items changed since then are marked; the Current scope tab shows the project as it stands." : "Grouped by how well the request supports them."}>
       <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-slate-50 p-3">
         <label htmlFor={selectId} className="text-sm font-medium text-slate-900">
           Detected project type
@@ -261,12 +267,14 @@ export function RequirementGroups({
         <input id="req-search" className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Search requirements and evidence" value={query} onChange={e=>setQuery(e.target.value)} />
         <label className="sr-only" htmlFor="req-filter">Filter requirements</label>
         <select id="req-filter" className="rounded-lg border border-slate-300 px-2 py-2 text-sm" value={filter} onChange={e=>setFilter(e.target.value)}>
-          <option value="ALL">All statuses</option><option value="CONFIRMED">Confirmed</option><option value="UNCLEAR">Unclear</option><option value="MISSING">Missing</option><option value="CONFLICT">Conflicts only</option>
+          <option value="ALL">All statuses</option><option value="CONFIRMED">Confirmed</option><option value="UNCLEAR">Unclear</option><option value="EXCLUDED">Excluded</option><option value="MISSING">Missing</option><option value="CONFLICT">Conflicts only</option>
         </select>
       </div>
       <div className="space-y-5">
         {GROUPS.filter(g => filter === "ALL" || filter === "CONFLICT" || filter === g.status).map((group) => {
-          const items = response.requirements.filter(r => r.status === group.status && (filter !== "CONFLICT" || r.is_contradiction) && [r.id,r.title,r.description,r.reason,...(r.evidence || []).map(e=>e.quote)].filter(Boolean).join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+          const items = response.requirements.filter(r => groupOf(r) === group.status && (filter !== "CONFLICT" || r.is_contradiction) && [r.id,r.title,r.description,r.reason,...(r.evidence || []).map(e=>e.quote)].filter(Boolean).join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+          // An empty "Excluded" group says nothing useful, so it is left out.
+          if(group.status==="EXCLUDED" && !items.length) return null;
           const missing=group.status==="MISSING";
           if(missing) items.sort((a,b)=>(priority.get(a.id)??3)-(priority.get(b.id)??3));
           const visible=missing && !expanded ? items.slice(0,5) : items;

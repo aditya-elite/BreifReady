@@ -38,7 +38,7 @@ _NUM_WORDS: dict[str, int] = {
 }
 _NUM_WORD_RE = "|".join(sorted(_NUM_WORDS.keys(), key=len, reverse=True))
 
-_CLAUSE_SPLIT = re.compile(r"[;!?\n]+|\.(?=\s|$)")
+_CLAUSE_SPLIT = re.compile(r"[;!?\n\u0964]+|\.(?=\s|$)")
 _DELIVERY_CUE = re.compile(
     r"\b(?:by|before|due|deliver(?:y|ed|ing)?|deadline|launch(?:ing|ed)?|go[\s-]live|ship(?:ping|ped)?|"
     r"complete(?:d)?|finish(?:ed)?|ready|release(?:d)?|submit(?:ted)?|turnaround|timeline|schedule|"

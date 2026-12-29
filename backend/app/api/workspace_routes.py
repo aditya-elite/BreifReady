@@ -9,12 +9,10 @@ from collections.abc import Callable
 
 from fastapi import APIRouter, Depends, Request
 
-from app.api.routes import client_ip, enforce_rate_limit
+from app.api.routes import enforce_rate_limit, enforce_workspace_limit
 from app.config import Settings, get_settings
-from app.errors import ApiError
 from app.llm.base import LLMClient
 from app.llm.factory import get_llm_provider
-from app.schemas.common import ErrorCode
 from app.schemas.workspace import GenerateTestsRequest, MessageRequest, ReconcileRequest
 from app.services.language import detect_language, interpret
 from app.services.reconcile import reconcile
@@ -22,12 +20,6 @@ from app.services.testgen import generate
 from app.services.workspace_ai import ai_changes, ai_tests
 
 router = APIRouter()
-
-
-async def enforce_workspace_limit(request: Request) -> None:
-    decision = request.app.state.workspace_limiter.check(client_ip(request))
-    if not decision.allowed:
-        raise ApiError(ErrorCode.RATE_LIMIT_EXCEEDED, headers={"Retry-After": str(decision.retry_after_s)})
 
 
 @router.post("/language/interpret", dependencies=[Depends(enforce_workspace_limit)])

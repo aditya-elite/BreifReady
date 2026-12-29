@@ -2,7 +2,7 @@
 
 # BriefReady: Offline Intelligence Upgrade
 
-This release extends the Excellence Edition without deployment, paid API calls, or model downloads.
+This release extends the previous release without deployment, paid API calls, or model downloads.
 
 ## Changes
 - New explicit POST /analyze/local route and frontend mode. It uses a deterministic, English-first, extractive rules engine rather than a provider, on the same verification, contradiction, checklist and brief pipeline. It does not call a provider or claim NLI. Arbitrary user requests can be analysed without an API key.

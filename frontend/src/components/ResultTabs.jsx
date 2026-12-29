@@ -6,6 +6,7 @@ export const RESULT_TABS = [
   ["questions", "Questions"],
   ["deliverables", "Deliverables"],
   ["changes", "Changes"],
+  ["scope", "Current scope"],
   ["tests", "Tests"],
   ["languages", "Languages"],
   ["advanced", "Advanced"],

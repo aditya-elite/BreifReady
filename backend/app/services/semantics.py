@@ -38,7 +38,8 @@ from app.services.structured_evidence import (
 )
 from app.services.textnorm import normalise
 
-_WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
+# Vowel signs are part of a Tamil or Hindi word, so they must not split it.
+_WORD_RE = re.compile(r"(?:[^\W_]|[\u0900-\u0963\u0966-\u097F\u0B80-\u0BFF])+", re.UNICODE)
 
 # Words that carry no topic information on their own.
 _STOP = frozenset(
@@ -236,7 +237,7 @@ def evaluate_semantic_support(
 
     # 2. Conservative topic coverage including the description.
     title_tokens = [t for t in claim_tokens if t not in _STOP and not t.isdigit()]
-    if not title_tokens:
+    if not title_tokens and not (re.search(r"\bsite\b", normalise(title)) and normalise(title).strip() in normalise(raw_evidence)):
         return SemanticDecision(
             SemanticSupport.WEAK,
             CODE_INSUFFICIENT,

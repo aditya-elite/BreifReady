@@ -22,7 +22,10 @@ import { copyText } from "./lib/clipboard.js";
 import { Button } from "./components/ui.jsx";
 import { ResultTabs, TabView, RESULT_TABS } from "./components/ResultTabs.jsx";
 import { scrollToElement } from "./lib/scroll.js";
-import { draftFromResponse, isDirty, toFormatDraft } from "./lib/draft.js";
+import { draftFromResponse, isDirty, isDraft, toFormatDraft } from "./lib/draft.js";
+import { NextStep } from "./components/NextStep.jsx";
+import { ScopePanel } from "./components/ScopePanel.jsx";
+import { SlowNotice } from "./components/SlowNotice.jsx";
 import { ChangesPanel } from "./components/ChangesPanel.jsx";
 import { TestsPanel } from "./components/TestsPanel.jsx";
 import { LanguagesPanel } from "./components/LanguagesPanel.jsx";
@@ -142,7 +145,7 @@ export default function App() {
     setResult(project.result);
     setText(project.result.text);
     setWorkspace(project.workspace);
-    setDraft(project.draft || draftFromResponse(project.result.response));
+    setDraft(isDraft(project.draft) ? project.draft : draftFromResponse(project.result.response));
     setSourceHistory(project.sources || [{ label: "Original client request", text: project.result.text }]);
     setPreviousAnalysis(null);
     setComparison(project.comparison || null);
@@ -258,6 +261,11 @@ export default function App() {
     if (last && !abortRef.current) run(last);
   };
 
+  // Offered, never automatic: the reader chooses to switch from AI to the built-in rules.
+  const localInstead = error && lastRequestRef.current?.analysisMode === "provider" && ["provider_unavailable", "timeout", "invalid_model_output", "rate_limit"].includes(error.kind)
+    ? () => { if (!abortRef.current) run({ ...lastRequestRef.current, analysisMode: "local_rules" }); }
+    : null;
+
   const handleProjectType = (type) => {
     if (!result || result.isSample || type === result.response.project_type) return;
     if (!reviewed) return showToast("Review or reject the current candidate first.",false);
@@ -310,7 +318,7 @@ export default function App() {
     const fn = format === "markdown" ? formatBriefMarkdown : formatBriefText;
     const prepared = {...toFormatDraft(view.draft), analysisMode:result.isSample?"sample":result.response.analysis_mode||"provider", intelligence: exportIntelligence || null, localOmissions: result.response.local_omissions ?? null, changeReview: comparison ? { acknowledged: reviewed, ...comparison } : null};
     const extra = appendix(workspace);
-    const out = format === "json" ? JSON.stringify({workspace, draft: prepared, projectType: result.response.project_type, sample: result.isSample, sources: sourceHistory, revisionHistory: revisionLog, traceability: traceRows(result.response), readiness: readinessReport(result.response,reviewed)}, null, 2) : fn(prepared, result.response.project_type) + (extra ? "\n" + extra : "");
+    const out = format === "json" ? JSON.stringify({currentScope: workspace ? currentScope(workspace, result.response) : null, workspace, draft: prepared, projectType: result.response.project_type, sample: result.isSample, sources: sourceHistory, revisionHistory: revisionLog, originalAnalysis: {traceability: traceRows(result.response), readiness: readinessReport(result.response,reviewed)}}, null, 2) : fn(prepared, result.response.project_type) + (extra ? "\n" + extra : "");
     const ok = await copyText(out);
     showToast(ok ? "Copied!" : "Copy failed \u2014 select the text and copy it manually", ok);
   };
@@ -394,7 +402,7 @@ export default function App() {
           </div>
         ) : null}
 
-        {onApp ? <ErrorBanner error={error} onRetry={handleRetry} onDismiss={() => setError(null)} busy={loading} /> : null}
+        {onApp ? <ErrorBanner error={error} onRetry={handleRetry} onLocal={localInstead} onDismiss={() => setError(null)} busy={loading} /> : null}
 
         {!onApp ? null : !result ? (
           <div className="mx-auto max-w-3xl">
@@ -423,8 +431,9 @@ export default function App() {
               onExportProject={workspace && reviewed && !loading ? exportProject : null}
             />
             {loading && <div role="status" className="flex items-center justify-between gap-3 rounded-lg border bg-white p-3"><span>Reanalysing client sources…</span><button type="button" className="rounded border px-3 py-1.5" onClick={handleCancel}>Cancel analysis</button></div>}
+            <SlowNotice active={loading} />
             {result.response.analysis_mode==="local_rules"&&<div role="status" data-testid="local-rules-banner" className="rounded-xl border-2 border-indigo-300 bg-indigo-50 p-3 text-sm font-semibold">Local rules analysis — no AI provider or model used. Limited recognition; inspect the full source and unresolved items.</div>}
-            {result.response.analysis_mode==="local_rules" && Array.isArray(result.response.local_omissions) && (
+            {result.response.analysis_mode==="local_rules" && result.response.local_omissions?.length > 0 && (
               <details className="rounded-xl border border-amber-200 bg-amber-50 p-4" data-testid="local-coverage">
                 <summary className="cursor-pointer font-semibold">Review {result.response.local_omissions.length} skipped or duplicate source clauses</summary>
                 <p className="mt-2 text-sm">These clauses were not independently extracted. Review them before sharing the brief. A skipped clause is not a rejected requirement.</p>
@@ -443,7 +452,7 @@ export default function App() {
             {view.applied > 0 && (
               <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-950">
                 {view.applied} approved change(s) applied to the brief, questions, deliverables and exports.
-                {editing ? " Edit mode shows your original draft." : ""} The counts above describe the original analysis; the Changes tab shows the current scope.
+                {editing ? " Edit mode shows your original draft." : ""} Undo any of them on the Changes tab.
               </p>
             )}
             {Object.keys(warnings).length > 0 && (
@@ -451,6 +460,7 @@ export default function App() {
                 Language check: {Object.keys(warnings).length} confirmed requirement(s) may rest on tentative wording. See the notes on the Requirements tab.
               </p>
             )}
+            {!loading && workspace && <NextStep workspace={workspace} reviewed={reviewed} active={tab} onGo={selectTab} />}
             <div ref={tabsTop} />
             <ResultTabs active={tab} onSelect={selectTab} />
             {editing && <p className="text-sm text-slate-700">Edit mode is on. You can change the Brief, Questions and Deliverables tabs.</p>}
@@ -480,6 +490,7 @@ export default function App() {
                   canReanalyse={!result.isSample && reviewed}
                   busy={loading}
                   notes={notes}
+                  changed={view.applied > 0}
                 />
               </div>
             </TabView>
@@ -519,6 +530,9 @@ export default function App() {
               {visited.changes && workspace && <ChangesPanel key={workspace.id} workspace={workspace} response={result.response} onChange={setWorkspace} blocked={!reviewed || loading}
                 onCopy={async (value) => { const ok = await copyText(value); showToast(ok ? "Copied!" : "Copy failed \u2014 select the text and copy it manually", ok); }} />}
             </TabView>
+            <TabView id="scope" active={tab}>
+              {visited.scope && workspace && <ScopePanel key={workspace.id} workspace={workspace} response={result.response} />}
+            </TabView>
             <TabView id="tests" active={tab}>
               {visited.tests && workspace && <TestsPanel key={workspace.id} workspace={workspace} onChange={setWorkspace} blocked={!reviewed || loading} />}
             </TabView>
@@ -536,7 +550,7 @@ export default function App() {
               </details>
             </TabView>
 
-            {nextTab && ["brief", "questions", "deliverables", "changes", "tests"].includes(nextTab[0]) && (
+            {nextTab && ["brief", "questions", "deliverables", "changes", "scope", "tests"].includes(nextTab[0]) && (
               <div className="flex justify-end">
                 <Button variant="primary" onClick={() => selectTab(nextTab[0])}>
                   Next: {nextTab[1]} <span aria-hidden="true">&rarr;</span>

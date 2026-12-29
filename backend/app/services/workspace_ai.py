@@ -18,6 +18,7 @@ from app.llm.base import LLMClient, LLMError, LLMMalformedOutputError, LLMTimeou
 from app.schemas.common import ErrorCode
 from app.services.language import detect_language, read_values
 from app.services.prompts import new_nonce
+from app.services.reconcile import suggested_wording
 from app.services.verifier import TextIndex
 
 _KINDS = Literal["addition", "modification", "removal", "contradiction", "clarification"]
@@ -82,7 +83,8 @@ async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[d
         "You compare a client's new message (English, Hindi, Tamil, Hinglish or Tanglish) with the current requirements and "
         "list proposed changes. quote must be copied character for character from the message. english_meaning is a faithful "
         "English rendering. target_key is a key from the requirements or null. Set uncertain=true for hedged, conditional or "
-        "ambiguous statements.",
+        "ambiguous statements. Use modification only when the client clearly replaces something already agreed (for example 'Budget 60,000 kar do' or 'change it to'); a different "
+        "value without such wording is a contradiction. A request for something not listed is an addition. venda, vendam, nahi chahiye, வேண்டாம் and नहीं चाहिए mean not wanted.",
         json.dumps({"requirements": [b.model_dump() for b in baseline], "message": message}, ensure_ascii=False),
         settings,
     )
@@ -104,6 +106,13 @@ async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[d
         target = by_key.get(item.target_key or "")
         if any(r.get("type") == "unclassified" and any(a.startswith("Looks like") for a in r["ambiguities"]) for r in overlapping):
             continue  # never let the model act on text aimed at the software
+        # Two independent readings that disagree are a reason to ask, not to pick one.
+        if len(overlapping) == 1 and overlapping[0]["type"] != "unclassified":
+            rule = overlapping[0]
+            if {rule["type"], item.type} & {"removal", "modification", "contradiction"} and rule["type"] != item.type:
+                ambiguities.append(f"The built-in rules read this as {rule['type']}, the AI as {item.type}.")
+            if rule["target_key"] and rule["target_key"] != (target.key if target else None):
+                ambiguities.append(f"The built-in rules link this to {rule['target_key']}. Check which requirement is meant.")
         covered.append((match.start16, match.end16))
         out.append({
             "type": item.type,
@@ -118,7 +127,9 @@ async def ai_changes(llm: LLMClient, message: str, baseline: list, rules: list[d
             "reason": item.reason,
             "confidence": "uncertain" if ambiguities else "clear",
             "ambiguities": list(dict.fromkeys(ambiguities)),
-            "topics": [],
+            "topics": list(dict.fromkeys(t for r in overlapping for t in r.get("topics", []))),
+            "candidates": [],
+            "proposed_wording": suggested_wording(item.type, {"original": match.matched_text, "values": read_values(match.matched_text)}, {"item": target} if target else None),
             "source": "ai",
         })
     # Anything the model skipped is still shown to the reviewer.

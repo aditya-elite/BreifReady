@@ -54,3 +54,8 @@ def normalise(text: str) -> str:
     return normalise_with_map(text)[0]
 
 
+def to_utf16(original: str, start_cp: int, end_cp: int) -> tuple[int, int]:
+    """Convert code-point offsets (Python) into UTF-16 code-unit offsets (JavaScript)."""
+    start16 = len(original[:start_cp].encode("utf-16-le", "surrogatepass")) // 2
+    end16 = start16 + len(original[start_cp:end_cp].encode("utf-16-le", "surrogatepass")) // 2
+    return start16, end16

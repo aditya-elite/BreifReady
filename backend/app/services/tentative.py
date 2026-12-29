@@ -5,7 +5,7 @@ from app.services.textnorm import normalise
 HEDGE = re.compile(r"\b(?:maybe|perhaps|if possible|ideally|could|might|nice[ -]to[ -]have|not sure|we(?: are|'re) thinking)\b")
 # Keep 'if possible, add X' together. Split only at a new decision.
 BOUNDARY = re.compile(
-    r"[.!?;]+(?=\s|$)|\n+|\b(?:but|however|whereas|yet)\b|"
+    r"[.!?;\u0964]+(?=\s|$)|\n+|\b(?:but|however|whereas|yet)\b|"
     r"(?:,\s*|\band\s+)(?=(?:maybe|perhaps|ideally|if possible|we |i |(?:[\w-]+ ){1,4}(?:must|shall|is required|could|might)\b))"
 )
 def tentative_only(source, quotes, title):

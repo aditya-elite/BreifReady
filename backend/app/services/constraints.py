@@ -12,18 +12,19 @@ _NUM_WORDS: dict[str, str] = {
     "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
     "eleven": "11", "twelve": "12", "fifteen": "15", "twenty": "20", "thirty": "30",
 }
-_NUM = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
-_MAG = r"(?:k|m|lakh|lakhs|crore|crores)?"
-_CCY = r"(?:US\$|USD|INR|EUR|GBP|₹|\$|€|£|rupees?)"
+# Western (120,000) and Indian (1,20,000) digit grouping.
+_NUM = r"(?:\d{1,3}(?:,\d{2,3})*,\d{3}|\d+)(?:\.\d+)?"
+_MAG = r"(?:k|m|lakh|lakhs|lac|lacs|crore|crores)?"
+_CCY = r"(?:US\$|USD|INR|EUR|GBP|₹|\$|€|£|rupees?|(?<![A-Za-z])rs\b\.?)"
 _UNIT = r"(?:milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?|weeks?|pages?|users?|requests?\s*(?:/s|per\s+second)|req/s|(?:kib|mib|gib|kb|mb|gb|bytes?)|%)"
 _WORD_NUM = "|".join(_NUM_WORDS.keys())
 _PATTERN = re.compile(
-    rf"(?P<currency>{_CCY})\s*(?P<money>{_NUM})(?P<money_mag>\s*(?:k|m|lakhs?|crores?)\b)?(?!\d|[.,]\d)"
-    rf"|(?<![\w.])(?P<num>{_NUM})(?P<num_mag>(?:k|m|lakhs?|crores?)(?!\w)|\s+(?:lakhs?|crores?)\b)?\s*(?P<suffix>{_CCY}|{_UNIT})(?![\w])"
+    rf"(?P<currency>{_CCY})\s*(?P<money>{_NUM})(?P<money_mag>\s*(?:k|m|lakhs?|lacs?|crores?)\b)?(?!\d|[.,]\d)"
+    rf"|(?<![\w.])(?P<num>{_NUM})(?P<num_mag>(?:k|m|lakhs?|lacs?|crores?)(?!\w)|\s+(?:lakhs?|lacs?|crores?)\b)?\s*(?P<suffix>{_CCY}|{_UNIT})(?![\w])"
     rf"|\b(?P<wnum>{_WORD_NUM})[\s-]+(?P<wsuffix>{_UNIT})(?![\w])",
     re.I,
 )
-_CURRENCIES = {"₹": "INR", "inr": "INR", "rupee": "INR", "rupees": "INR", "usd": "USD", "us$": "USD", "$": "DOLLAR_SYMBOL", "eur": "EUR", "€": "EUR", "gbp": "GBP", "£": "POUND_SYMBOL"}
+_CURRENCIES = {"₹": "INR", "inr": "INR", "rupee": "INR", "rupees": "INR", "rs": "INR", "rs.": "INR", "usd": "USD", "us$": "USD", "$": "DOLLAR_SYMBOL", "eur": "EUR", "€": "EUR", "gbp": "GBP", "£": "POUND_SYMBOL"}
 _NON_BUDGET_MONEY = re.compile(r"\b(?:fee|shipping|tax|gst|vat|discount|refund|salary|revenue|penalty|fine|deposit|commission|hosting\s+cost|subscription)\b", re.I)
 _MAG_MULT = {
     "": Decimal(1),
@@ -31,6 +32,8 @@ _MAG_MULT = {
     "m": Decimal(1000000),
     "lakh": Decimal(100000),
     "lakhs": Decimal(100000),
+    "lac": Decimal(100000),
+    "lacs": Decimal(100000),
     "crore": Decimal(10000000),
     "crores": Decimal(10000000),
 }

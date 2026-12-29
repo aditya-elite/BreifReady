@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
@@ -72,9 +73,30 @@ class Settings:
     allowed_origins: list[str] = field(default_factory=list)
 
 
+def _validated(settings: Settings) -> Settings:
+    """Stop at startup on a value that would fail, or quietly weaken a limit, in the middle of a request.
+
+    Provider settings are checked when the provider is first used, so /health and the rule-based
+    features keep working without them."""
+    problems = []
+    if not 1 <= settings.llm_timeout_s <= 300:
+        problems.append("LLM_TIMEOUT_S must be between 1 and 300")
+    for name, value in (("LLM_MAX_OUTPUT_TOKENS", settings.llm_max_output_tokens), ("MIN_CHARS", settings.min_chars), ("MAX_BODY_BYTES", settings.max_body_bytes),
+                        ("RATE_LIMIT_PER_MINUTE", settings.rate_limit_per_minute), ("RATE_LIMIT_PER_DAY", settings.rate_limit_per_day)):
+        if value < 1:
+            problems.append(f"{name} must be at least 1")
+    if settings.max_chars < settings.min_chars:
+        problems.append("MAX_CHARS must not be smaller than MIN_CHARS")
+    if any(not re.fullmatch(r"https?://[^/*\s]+", origin) for origin in settings.allowed_origins):
+        problems.append("ALLOWED_ORIGINS must list exact origins such as https://app.example.com, without wildcards or paths")
+    if problems:
+        raise RuntimeError("Invalid configuration: " + "; ".join(problems))
+    return settings
+
+
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    return Settings(
+    return _validated(Settings(
         llm_provider=os.getenv("LLM_PROVIDER", "openai").strip().lower(),
         llm_model=os.getenv("LLM_MODEL", "").strip(),
         llm_api_key=os.getenv("LLM_API_KEY", "").strip(),
@@ -89,4 +111,4 @@ def get_settings() -> Settings:
         rate_limit_per_minute=_int("RATE_LIMIT_PER_MINUTE", 5),
         rate_limit_per_day=_int("RATE_LIMIT_PER_DAY", 50),
         allowed_origins=_origins(os.getenv("ALLOWED_ORIGINS", "http://localhost:5173")),
-    )
+    ))

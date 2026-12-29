@@ -18,7 +18,7 @@ const csv = (rows) => rows.map((r) => r.map(cell).join(",")).join("\r\n");
 
 export const scopeCsv = (scope) => csv([
   ["ID", "Requirement", "Status", "Changed after analysis", "Version", "Client evidence", "Deliverables", "Depends on", "Criteria", "Tests", "Outdated tests"],
-  ...scope.rows.map((r) => [r.key, r.title, r.status, r.changed ? "yes" : "no", r.version, r.quotes.join(" | "), r.deliverables.join("; "), r.dependsOn.join("; "), r.criteria.join(" "), r.tests.join(" "), r.stale]),
+  ...scope.rows.map((r) => [r.key, r.title, r.excluded ? "EXCLUDED BY CLIENT" : r.status, r.changed ? "yes" : "no", r.version, r.quotes.join(" | "), r.deliverables.join("; "), r.dependsOn.join("; "), r.criteria.join(" "), r.tests.join(" "), r.stale]),
 ]);
 
 const live = (ws) => {

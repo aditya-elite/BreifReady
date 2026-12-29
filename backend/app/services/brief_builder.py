@@ -73,13 +73,14 @@ def build_brief(project_type: ProjectType, requirements: Sequence[Requirement]) 
             "see To be confirmed."
         )
 
-    unclear = [r for r in open_items if r.status == Status.UNCLEAR]
+    unclear = [r for r in open_items if r.status == Status.UNCLEAR and not r.is_exclusion]
     missing = [r for r in open_items if r.status == Status.MISSING]
     return Brief(
         project_overview=overview,
         confirmed_scope=[r.title for r in confirmed],
         to_be_confirmed=[to_be_confirmed_line(r) for r in (*unclear, *missing)],
         conflicts=[conflict_line(r) for r in unclear if r.is_contradiction],
+        exclusions=[r.title for r in open_items if r.is_exclusion],
         disclaimer=DISCLAIMER,
     )
 
@@ -164,7 +165,8 @@ def build_questions(
     """
     id_remap = id_remap or {}
     by_id = {r.id: r for r in requirements}
-    open_ids = [r.id for r in requirements if r.status != Status.CONFIRMED]
+    # An exclusion is already decided, so nothing is asked about it.
+    open_ids = [r.id for r in requirements if r.status != Status.CONFIRMED and not r.is_exclusion]
 
     # (priority, text, topic, group, requirement ids)
     staged: list[list] = []

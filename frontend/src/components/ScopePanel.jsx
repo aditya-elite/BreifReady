@@ -4,14 +4,15 @@ import { currentBrief, currentScope } from "../lib/current.js";
 import { saveFile, scopeCsv } from "../lib/exports.js";
 
 const TONE = { CONFIRMED: "emerald", UNCLEAR: "amber", MISSING: "rose" };
-const COUNTS = [["confirmed", "Confirmed"], ["unclear", "Unclear"], ["missing", "Missing"], ["changed", "Changed"], ["removed", "Removed"], ["pending", "Undecided changes"], ["rejected", "Rejected changes"], ["staleTests", "Outdated tests"]];
+const COUNTS = [["confirmed", "Confirmed"], ["unclear", "Unclear"], ["missing", "Missing"], ["excluded", "Excluded"], ["changed", "Changed"], ["removed", "Removed"], ["pending", "Undecided changes"], ["rejected", "Rejected changes"], ["staleTests", "Outdated tests"]];
 
 export function ScopePanel({ workspace, response }) {
   const scope = currentScope(workspace, response);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
+  const kind = (r) => (r.excluded ? "EXCLUDED" : r.status);
   const [copied, setCopied] = useState("");
-  const shown = scope.rows.filter((r) => (!status || r.status === status) && `${r.key} ${r.title} ${r.quotes.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const shown = scope.rows.filter((r) => (!status || kind(r) === status) && `${r.key} ${r.title} ${r.quotes.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase()));
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(currentBrief(scope));
@@ -21,7 +22,7 @@ export function ScopePanel({ workspace, response }) {
     }
   };
   return (
-    <Panel id="panel-scope" title="Current scope" subtitle="The analysis plus every change you have approved. The other tabs' baseline views describe the first analysis.">
+    <Panel id="panel-scope" title="Current scope" subtitle="The project as it stands: the first analysis plus every change you have approved. Undecided changes are not included.">
       <p role="status" className="text-sm font-semibold">{scope.readiness}</p>
       {scope.reasons.length > 0 && <ul className="mt-1 list-disc pl-5 text-sm text-slate-700">{scope.reasons.map((r) => <li key={r}>{r}</li>)}</ul>}
       <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -39,11 +40,12 @@ export function ScopePanel({ workspace, response }) {
           <ul className="list-disc pl-5 text-slate-700">{scope.questions.map((q) => <li key={q}>{q}</li>)}</ul>
         </details>
       )}
+      {scope.removed.length > 0 && <p className="mt-2 text-sm text-slate-600">Removed by an approved change: {scope.removed.join("; ")}.</p>}
       {scope.notApplicable.length > 0 && <p className="mt-2 text-sm text-slate-600">No longer applicable after a change: {scope.notApplicable.join("; ")}.</p>}
       <div className="mt-3 flex flex-wrap gap-2 text-sm">
         <input type="search" aria-label="Search current requirements" placeholder="Search requirements" value={query} onChange={(e) => setQuery(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2" />
         <select aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2">
-          <option value="">All statuses</option><option value="CONFIRMED">Confirmed</option><option value="UNCLEAR">Unclear</option><option value="MISSING">Missing</option>
+          <option value="">All statuses</option><option value="CONFIRMED">Confirmed</option><option value="UNCLEAR">Unclear</option><option value="EXCLUDED">Excluded</option><option value="MISSING">Missing</option>
         </select>
       </div>
       {!shown.length && <p className="mt-2 text-sm text-slate-600">Nothing matches.</p>}
@@ -51,7 +53,7 @@ export function ScopePanel({ workspace, response }) {
         {shown.map((r) => (
           <li key={r.key} className="py-2 text-sm">
             <details>
-              <summary className="cursor-pointer"><b>{r.key}</b> {r.title} <Badge tone={TONE[r.status]}>{r.status.toLowerCase()}</Badge> {r.changed && <Badge tone="indigo">changed</Badge>} {r.stale > 0 && <Badge tone="rose">tests outdated</Badge>} {r.lostPrerequisite && <Badge tone="rose">depends on a removed item</Badge>}{r.changed && r.quotes.length > 0 && <span className="block pl-4 text-slate-600">Now: “{r.quotes.join("” “")}”</span>}</summary>
+              <summary className="cursor-pointer"><b>{r.key}</b> {r.title} <Badge tone={r.excluded ? "slate" : TONE[r.status]}>{kind(r).toLowerCase()}</Badge> {r.changed && <Badge tone="indigo">changed</Badge>} {r.stale > 0 && <Badge tone="rose">tests outdated</Badge>} {r.lostPrerequisite && <Badge tone="rose">depends on a removed item</Badge>}{r.changed && r.quotes.length > 0 && <span className="block pl-4 text-slate-600">Now: “{r.quotes.join("” “")}”</span>}</summary>
               <div className="mt-1 space-y-1 pl-4 text-slate-700">
                 {r.quotes.map((q) => <p key={q}>“{q}”</p>)}
                 <p>Deliverables: {r.deliverables.join("; ") || "none recorded"}</p>

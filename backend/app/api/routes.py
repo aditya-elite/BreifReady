@@ -40,6 +40,13 @@ async def enforce_rate_limit(request: Request) -> None:
         )
 
 
+async def enforce_workspace_limit(request: Request) -> None:
+    """Work done by built-in rules calls no provider, so it has its own, larger allowance."""
+    decision = request.app.state.workspace_limiter.check(client_ip(request))
+    if not decision.allowed:
+        raise ApiError(ErrorCode.RATE_LIMIT_EXCEEDED, headers={"Retry-After": str(decision.retry_after_s)})
+
+
 @router.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -67,7 +74,7 @@ async def analyze(
         raise ApiError(ErrorCode.INTERNAL_ERROR) from exc
 
 
-@router.post("/analyze/local", response_model=AnalyzeResponse, dependencies=[Depends(enforce_rate_limit)])
+@router.post("/analyze/local", response_model=AnalyzeResponse, dependencies=[Depends(enforce_workspace_limit)])
 async def analyze_local(payload: AnalyzeRequest, request: Request) -> AnalyzeResponse:
     """Explicit no-provider analysis; never falls back silently from /analyze."""
     from app.services.local_analysis import run_local_analysis

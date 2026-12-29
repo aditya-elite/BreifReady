@@ -103,6 +103,126 @@
           }
         }
       }
+    },
+    "/language/interpret": {
+      "post": {
+        "summary": "Language Interpret",
+        "operationId": "language_interpret_language_interpret_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Language Interpret Language Interpret Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes/reconcile": {
+      "post": {
+        "summary": "Changes Reconcile",
+        "operationId": "changes_reconcile_changes_reconcile_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReconcileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Changes Reconcile Changes Reconcile Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tests/generate": {
+      "post": {
+        "summary": "Tests Generate",
+        "operationId": "tests_generate_tests_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateTestsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Tests Generate Tests Generate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -328,6 +448,13 @@
             "type": "array",
             "title": "Conflicts"
           },
+          "exclusions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exclusions"
+          },
           "disclaimer": {
             "type": "string",
             "title": "Disclaimer",
@@ -543,6 +670,34 @@
         ],
         "title": "Evidence"
       },
+      "GenerateTestsRequest": {
+        "properties": {
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/TestableItem"
+            },
+            "type": "array",
+            "maxItems": 80,
+            "minItems": 1,
+            "title": "Requirements"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "ai"
+            ],
+            "title": "Mode",
+            "default": "rules"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "requirements"
+        ],
+        "title": "GenerateTestsRequest"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -731,6 +886,29 @@
         ],
         "title": "LocalOmission"
       },
+      "MessageRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "ai"
+            ],
+            "title": "Mode",
+            "default": "rules"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "MessageRequest"
+      },
       "Node": {
         "properties": {
           "id": {
@@ -885,6 +1063,78 @@
         ],
         "title": "RankedQuestion"
       },
+      "ReconcileRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "rules",
+              "ai"
+            ],
+            "title": "Mode",
+            "default": "rules"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/RegisterItem"
+            },
+            "type": "array",
+            "maxItems": 80,
+            "title": "Requirements"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "requirements"
+        ],
+        "title": "ReconcileRequest"
+      },
+      "RegisterItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{1,24}$",
+            "title": "Key"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "UNCLEAR",
+              "MISSING"
+            ],
+            "title": "Status"
+          },
+          "quotes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Quotes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "status"
+        ],
+        "title": "RegisterItem"
+      },
       "Requirement": {
         "properties": {
           "id": {
@@ -999,6 +1249,11 @@
             "title": "Is Contradiction",
             "default": false
           },
+          "is_exclusion": {
+            "type": "boolean",
+            "title": "Is Exclusion",
+            "default": false
+          },
           "semantic_support": {
             "$ref": "#/components/schemas/SemanticSupport",
             "default": "not_applicable"
@@ -1067,6 +1322,48 @@
           "MISSING"
         ],
         "title": "Status"
+      },
+      "TestableItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{1,24}$",
+            "title": "Key"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 600
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Evidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "title"
+        ],
+        "title": "TestableItem"
       },
       "ValidationError": {
         "properties": {

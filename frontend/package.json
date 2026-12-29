@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:provenance": "node --test tests/*.mjs",
-    "test:e2e": "node e2e/workflow.e2e.mjs"
+    "test:e2e": "node e2e/workflow.e2e.mjs",
+    "test:lifecycle": "node e2e/lifecycle.e2e.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

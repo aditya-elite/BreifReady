@@ -67,7 +67,9 @@ export function LanguagesPanel({ workspace, sourceText, onChange }) {
     try {
       const proposals = await reconcileMessage(item.original, activeRequirements(workspace), "rules");
       onChange((ws) => {
-        const next = addMessage(ws, item.original, "rules", proposals.map((p) => ({ ...p, target_key: item.requirementKey || p.target_key, previous: ws.requirements.find((r) => r.key === (item.requirementKey || p.target_key))?.title || p.previous, normalized: `Confirmed by reviewer: ${item.correction}` })));
+        const next = addMessage(ws, item.original, "rules", proposals.map((p) => ({ ...p, target_key: item.requirementKey || p.target_key, previous: ws.requirements.find((r) => r.key === (item.requirementKey || p.target_key))?.title || p.previous,
+          // The suggested wording belongs to the requirement the rules chose.
+          proposed_wording: item.requirementKey && item.requirementKey !== p.target_key ? null : p.proposed_wording, candidates: item.requirementKey ? [] : p.candidates, normalized: `Confirmed by reviewer: ${item.correction}` })));
         return { ...next, statements: next.statements.map((s) => (s.id === item.id ? { ...s, sent: true } : s)) };
       });
     } catch (err) {

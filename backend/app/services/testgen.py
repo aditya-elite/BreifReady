@@ -48,9 +48,38 @@ _T: dict[str, tuple[str, dict[str, tuple[str, list[str], str]]]] = {
     "notification": ("the intended recipient receives the notification after the triggering event", {
         "error": ("Delivery failure", ["Trigger a notification to an unreachable address"], "The failure is logged and does not block the user's action."),
     }),
+    "tracking": ("the customer sees the current status of their own order", {
+        "negative": ("Another customer's order", ["Sign in as one customer", "Open the tracking page of an order placed by someone else"], "The order details are not shown."),
+        "validation": ("Unknown order number", ["Enter an order number that does not exist"], "A clear message says that no order was found."),
+    }),
+    "wishlist": ("a saved item is still listed after the user leaves and returns", {
+        "boundary": ("Same item saved twice", ["Save an item that is already in the list"], "The item appears once."),
+    }),
+    "reviews": ("a submitted review appears with its item after any agreed moderation", {
+        "validation": ("Empty review", ["Submit a review without text or rating"], "The missing part is identified and nothing is saved."),
+    }),
+    "gallery": ("every agreed image is shown and can be opened", {
+        "error": ("Image fails to load", ["Block one image file", "Open the gallery"], "The rest of the gallery still works and the gap is not a broken page."),
+    }),
+    "chat": ("a message sent by a visitor reaches the agreed recipient", {
+        "error": ("Nobody available", ["Send a message while no agent is online"], "The visitor is told what will happen next and the message is not lost."),
+    }),
+    "languages": ("every agreed page is shown in the chosen language", {
+        "negative": ("Text without a translation", ["Switch language on a page with untranslated text"], "The agreed fallback is shown instead of an empty space or a code."),
+    }),
+    "approval": ("an item stays unpublished until an authorised person approves it", {
+        "negative": ("Approval by someone without permission", ["Sign in without approval rights", "Try to approve an item"], "The approval is refused and the item stays pending."),
+    }),
+    "map": ("the map shows the agreed address", {
+        "error": ("Map service unavailable", ["Block the map service", "Open the page"], "The address is still readable as text."),
+    }),
+    "blog": ("a published post appears in the list and can be opened", {
+        "negative": ("Unpublished draft", ["Save a post as a draft", "Open its address as a visitor"], "The draft is not shown."),
+    }),
 }
 _VAGUE = ("modern", "fast", "quick", "user-friendly", "easy", "simple", "secure", "good", "nice", "professional", "responsive", "scalable", "asap", "beautiful", "clean", "attractive")
 _NON_FUNCTIONAL = {"budget", "deadline", "hosting"}
+_COUNT_NOUNS = {"count_admins": "admin accounts", "count_users": "users", "count_products": "products", "count_branches": "branches", "count_languages": "languages", "count_photos": "images", "count_staff": "staff accounts"}
 # concept -> (Given, When) for the success condition. Then is the condition itself.
 _GW = {
     "login": ("a registered user is on the sign-in screen", "they submit valid credentials"),
@@ -64,6 +93,15 @@ _GW = {
     "cart": ("a visitor is viewing products", "they add items to the cart"),
     "booking": ("an available slot exists", "a booking is confirmed"),
     "notification": ("a recipient can be reached", "the triggering event happens"),
+    "tracking": ("a customer has placed an order", "they open its tracking page"),
+    "wishlist": ("a signed-in user is viewing an item", "they save it and come back later"),
+    "reviews": ("a customer is on the page of an item", "they submit a review"),
+    "gallery": ("the agreed images have been added", "a visitor opens the gallery"),
+    "chat": ("a visitor has the chat open", "they send a message"),
+    "languages": ("a visitor is on any agreed page", "they choose another offered language"),
+    "approval": ("an item is waiting for approval", "a visitor looks for it before anyone approves it"),
+    "map": ("a visitor is on the page with the map", "the page finishes loading"),
+    "blog": ("a post has been published", "a visitor opens the blog"),
 }
 _OPERATORS = {"eq": "equals", "le": "is at most", "lt": "is below", "ge": "is at least", "gt": "is above"}
 
@@ -80,7 +118,7 @@ def generate(requirements: list) -> dict:
             gaps.append({"requirement_key": req.key, "kind": "ambiguous", "message": f"“{words}” is not measurable. Agree what would count as success.",
                          "question": f"You asked for “{words}” in “{req.title}”. What result would tell you this has been met?"})
         if concepts and set(concepts) <= _NON_FUNCTIONAL:
-            gaps.append({"requirement_key": req.key, "kind": "not_testable", "message": "This is a commercial or planning term. Confirm it with the client; no functional test applies."})
+            gaps.append({"requirement_key": req.key, "kind": "not_testable", "message": "This is a commercial or planning term, so no functional test applies. Track it in the project plan."})
             continue
 
         def criterion(body: str, measurable: bool, origin: str, gwt: tuple[str, str, str] | None = None) -> str:
@@ -105,8 +143,10 @@ def generate(requirements: list) -> dict:
             extra = {}
             cid = criterion(f"“{req.title}” can be demonstrated and its visible result matches the client's wording.", False, "stated")
             gaps.append({"requirement_key": req.key, "kind": "no_success_condition", "message": "No measurable success condition is stated. Add one before approval."})
-        case(cid, "positive", f"{req.title}: normal use", [f"Set up what is needed for “{req.title}”", "Carry out the main action as a typical user"],
-             criteria[-1]["text"], "stated")
+            key = None
+        # The success condition comes from a template, so the scenario is a suggestion even though the feature was stated.
+        steps = [f"Given {_GW[key][0]}", f"When {_GW[key][1]}"] if key else [f"Set up what is needed for “{req.title}”", "Carry out the main action as a typical user"]
+        case(cid, "positive", f"{req.title}: normal use", steps, f"{condition[0].upper()}{condition[1:]}." if key else criteria[-1]["text"], "suggested" if key else "stated")
 
         for c in constraints:
             metric = c.metric.replace("_", " ")
@@ -119,6 +159,11 @@ def generate(requirements: list) -> dict:
         for v in read_values(" ".join(req.evidence)):
             if v["kind"] == "pages" and not any(c.metric == "page_count" for c in constraints):
                 criterion(f"The delivered site has the stated number of pages ({v['raw']}).", True, "stated")
+            noun = _COUNT_NOUNS.get(v["kind"])
+            if noun and not any(c.metric == "user_count" for c in constraints):
+                limit = criterion(f"The stated number is met: {v['value']} {noun}.", True, "stated")
+                case(limit, "boundary", f"Exactly {v['value']} {noun}", [f"Add {v['value']} {noun}", "Check that all of them work", "Agree with the client what should happen with one more, then try it"],
+                     f"All {v['value']} {noun} work. What happens beyond that number follows the agreed rule.", "stated")
 
         for kind, (scenario, steps, expected) in extra.items():
             case(cid, kind, scenario, steps, expected, "suggested")

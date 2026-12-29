@@ -43,7 +43,7 @@ def load_env(path):
             os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
-def ai_proposer():
+def ai_proposer(strict=False):
     """Same path as the app: rules first, then the configured model, with the same validation."""
     from app.config import get_settings
     from app.llm.factory import get_llm_provider
@@ -58,6 +58,8 @@ def ai_proposer():
         try:
             return asyncio.run(ai_changes(llm, message, register, rules, settings))
         except Exception as exc:  # one failed call must not lose the rest of the run
+            if strict:
+                raise
             print(f"AI call failed ({type(exc).__name__}); counted as no answer", file=sys.stderr)
             return []
 

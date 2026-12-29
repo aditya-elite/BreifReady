@@ -23,6 +23,7 @@ fails the existence check and is demoted for human review, the safe direction.
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
@@ -52,19 +53,8 @@ from app.services.tentative import tentative_only
 from app.services.textnorm import (  # noqa: E402,F401  (re-exported for callers and tests)
     normalise,
     normalise_with_map,
+    to_utf16,
 )
-
-# --------------------------------------------------------------------------------------
-# UTF-16 conversion
-# --------------------------------------------------------------------------------------
-
-
-def to_utf16(original: str, start_cp: int, end_cp: int) -> tuple[int, int]:
-    """Convert code-point offsets (Python) into UTF-16 code-unit offsets (JavaScript)."""
-    start16 = len(original[:start_cp].encode("utf-16-le", "surrogatepass")) // 2
-    end16 = start16 + len(original[start_cp:end_cp].encode("utf-16-le", "surrogatepass")) // 2
-    return start16, end16
-
 
 # --------------------------------------------------------------------------------------
 # Locating quotes
@@ -402,6 +392,36 @@ def verify_requirement(
         is_contradiction=item.is_contradiction and len(evidence) >= 2,
         verification_checks=checks,
     )
+
+
+def mark_exclusions(original: str, requirements: list[Requirement]) -> list[Requirement]:
+    """Flag items whose every verified quote is a plain refusal ("no mobile app", "ब्लॉग नहीं चाहिए").
+
+    The status stays UNCLEAR so a refusal can never enter confirmed scope; the flag only says that the
+    client did decide this, so it is not reported as an open question.
+    """
+    from app.services.language import interpret, is_exclusion
+
+    clauses = None
+    out = []
+    for req in requirements:
+        quotes = [e.quote for e in (req.evidence or []) if e.backend.verified]
+        if req.status == Status.UNCLEAR and not req.is_contradiction and not req.demoted and quotes and len(quotes) == len(req.evidence or []):
+            clauses = clauses if clauses is not None else interpret(original)
+            own = [[c for c in clauses if normalise(q).strip(" .,") in normalise(c["original"])] for q in quotes]
+            # A quote that also asks for something ("a website, not an app") is mixed and stays open.
+            plain = [interpret(q) for q in quotes]
+            if all(o and all(is_exclusion(c) for c in o) for o in own) and all(p and all(is_exclusion(c) for c in p) for p in plain) and not any(
+                re.search(r"\b(?:but|except|unless|only|with|if|until|yet)\b|(?<!not )(?<!n't )\b(?:build|create|add)\b", q, re.I) for q in quotes
+            ):
+                req = req.model_copy(update={
+                    "is_exclusion": True,
+                    "reason": "The client said this is not wanted. It is recorded as an exclusion, not as an open question.",
+                    "clarification_needed": "No question needed unless the client changes their mind.",
+                    "verification_warning": None if req.semantic_support != SemanticSupport.WEAK else req.verification_warning,
+                })
+        out.append(req)
+    return out
 
 
 def verify_requirements(

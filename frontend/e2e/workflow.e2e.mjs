@@ -88,15 +88,17 @@ for (const width of [1440, 1024, 768, 390, 320]) {
   for (let i = 0; i < total; i += 1) {
     const card = cards.nth(i);
     const box = card.getByRole('checkbox');
-    if (await box.count()) await box.check();
+    for (let n = await box.count(); n > 0; n -= 1) await box.nth(n - 1).check();
     const accept = card.getByRole('button', { name: 'Approve change' });
     if (await accept.count() && await accept.isEnabled()) await accept.click();
   }
-  ok(Number(await page.getByTestId('count-changed').textContent()) >= 1, `${width} current scope updated`);
   await layout('changes');
+  ok((await download('Download impact report')).includes('History'), `${width} impact report`);
+  await page.getByRole('tab', { name: 'Current scope' }).click();
+  ok(Number(await page.getByTestId('count-changed').textContent()) >= 1, `${width} current scope updated`);
+  await layout('scope');
   const scope = await download('Export scope (CSV)');
   ok(scope.includes('Requirement') && scope.includes('50,000'), `${width} scope export has the new budget`);
-  ok((await download('Download impact report')).includes('History'), `${width} impact report`);
   ok((await download('Download brief')).includes('# Current project brief'), `${width} current brief`);
   const search = page.getByLabel('Search current requirements');
   await search.fill('login');

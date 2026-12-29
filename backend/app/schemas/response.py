@@ -99,6 +99,8 @@ class Requirement(_Strict):
     verification_warning: str | None = None
     demoted: bool = False
     is_contradiction: bool = False
+    # The client plainly refused this ("no mobile app"). Kept out of confirmed scope, but not an open question.
+    is_exclusion: bool = False
     semantic_support: SemanticSupport = SemanticSupport.NOT_APPLICABLE
     # Derived from the evidence by `_derive_status`; callers never set it by hand.
     verification_status: VerificationStatus | None = None
@@ -138,8 +140,8 @@ class Requirement(_Strict):
                 raise ValueError(f"{self.id}: MISSING items require why_relevant")
             if self.source is None:
                 raise ValueError(f"{self.id}: MISSING items require a source")
-            if self.demoted or self.is_contradiction:
-                raise ValueError(f"{self.id}: MISSING items cannot be demoted or contradictions")
+            if self.demoted or self.is_contradiction or self.is_exclusion:
+                raise ValueError(f"{self.id}: MISSING items cannot be demoted, exclusions or contradictions")
             return self
 
         if self.source is not None:
@@ -150,6 +152,8 @@ class Requirement(_Strict):
         if self.status == Status.CONFIRMED:
             if self.demoted:
                 raise ValueError(f"{self.id}: a demoted item cannot be CONFIRMED")
+            if self.is_exclusion:
+                raise ValueError(f"{self.id}: an exclusion cannot be CONFIRMED")
             if self.is_contradiction:
                 raise ValueError(f"{self.id}: a contradiction cannot be CONFIRMED")
             if not all(e.backend.verified for e in self.evidence):
@@ -188,6 +192,8 @@ class Brief(_Strict):
     to_be_confirmed: list[str]
     # Explicitly highlighted contradictions (one line per conflicting requirement).
     conflicts: list[str] = Field(default_factory=list)
+    # What the client said they do not want.
+    exclusions: list[str] = Field(default_factory=list)
     disclaimer: str = DISCLAIMER
 
 
@@ -248,11 +254,14 @@ class AnalyzeResponse(_Strict):
         # The brief must be exactly the deterministic projection of the requirements:
         # only CONFIRMED items in scope, everything else under "To be confirmed".
         n_confirmed = sum(r.status == Status.CONFIRMED for r in self.requirements)
-        n_open = len(self.requirements) - n_confirmed
+        excluded = [r.title for r in self.requirements if r.is_exclusion]
+        n_open = len(self.requirements) - n_confirmed - len(excluded)
         if self.brief.confirmed_scope != [r.title for r in self.requirements if r.status == Status.CONFIRMED]:
             raise ValueError("brief.confirmed_scope must contain exactly the CONFIRMED requirements")
         if len(self.brief.to_be_confirmed) != n_open:
             raise ValueError("brief.to_be_confirmed must contain exactly the UNCLEAR and MISSING requirements")
+        if self.brief.exclusions != excluded:
+            raise ValueError("brief.exclusions must list exactly the requirements the client refused")
         n_conflicts = sum(r.is_contradiction for r in self.requirements)
         if len(self.brief.conflicts) != n_conflicts:
             raise ValueError("brief.conflicts must list exactly the contradictory requirements")

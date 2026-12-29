@@ -51,6 +51,7 @@ export function approvedView(draft, ws) {
       questions,
       evidence,
       toBeConfirmed: draft.toBeConfirmed.filter((i) => !namesOld(i.text)),
+      exclusions: (draft.exclusions || []).filter((i) => !byRid.has(i.id)),
       conflicts: (draft.conflicts || []).filter((i) => !namesOld(i.text)),
     },
   };

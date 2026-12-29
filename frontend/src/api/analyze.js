@@ -89,6 +89,15 @@ export function assertValidResponse(data) {
   return data;
 }
 
+/** For imported projects: every highlighted quote must be the client's own words at the stated position. */
+export function assertEvidence(data, text) {
+  for (const r of data.requirements) for (const { backend } of r.evidence || []) {
+    const spans = [...(backend.occurrences || []), ...(backend.start == null ? [] : [backend])];
+    if (backend.verified && spans.some((s) => text.slice(s.start, s.end) !== s.matched_text)) throw new AnalyzeError("invalid_model_output", VALIDATION_MESSAGE);
+  }
+  return data;
+}
+
 async function readErrorBody(response) {
   try {
     const body = await response.json();

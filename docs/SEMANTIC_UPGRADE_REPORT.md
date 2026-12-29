@@ -94,12 +94,12 @@ Recorded in `Requirement.verification_checks` (keeping the exact 3 check slots `
 | | Semantic downgrades | 10 | **6** | -4 |
 | | Requirement precision / recall | 91.7% / 95.1% | **91.7% / 95.1%** | 0.0 pp |
 | | Contradictions detected | 7/7 | **7/7** | 0 |
-| `eval/championship` (frozen 200 cases) | Accuracy / FCR / FDR | 100% / 0% / 0% | **100% / 0% / 0%** | 0 |
-| `eval/championship/fresh` (frozen 40 cases) | Accuracy / FCR / FDR | 100% / 0% / 0% | **100% / 0% / 0%** | 0 |
-| `eval/excellence` (frozen 45 cases)* | Accuracy / FCR / FDR | 93.33% / 13.64% / 0% | **100% / 0% / 0%** | +6.67 pp / -13.64 pp |
+| `eval/scope_200` (frozen 200 cases) | Accuracy / FCR / FDR | 100% / 0% / 0% | **100% / 0% / 0%** | 0 |
+| `eval/scope_200/fresh` (frozen 40 cases) | Accuracy / FCR / FDR | 100% / 0% / 0% | **100% / 0% / 0%** | 0 |
+| `eval/scope_45` (frozen 45 cases)* | Accuracy / FCR / FDR | 93.33% / 13.64% / 0% | **100% / 0% / 0%** | +6.67 pp / -13.64 pp |
 | `eval/final_diagnostic` (30 cases) | Passed | 30/30 | **30/30** | 0 |
 
-*\*Transparency note on `eval/excellence` 45 cases:* The stored baseline JSON (`baseline_excellence_45.json`) had 3 false confirmations (`H12`, `H38`, `H39`) from an earlier snapshot. Those 3 patterns are already blocked by `scope_safety.py`'s existing historical/multilingual rules in the current codebase, so we do **not** attribute those 3 flipped rows solely to the new structured-evidence layer.
+*\*Transparency note on `eval/scope_45` 45 cases:* The stored baseline JSON (`baseline_45.json`) had 3 false confirmations (`H12`, `H38`, `H39`) from an earlier snapshot. Those 3 patterns are already blocked by `scope_safety.py`'s existing historical/multilingual rules in the current codebase, so we do **not** attribute those 3 flipped rows solely to the new structured-evidence layer.
 
 ### New Phase 6 Structured-Evidence Benchmark (`eval/semantic_upgrade/run_benchmark.py`)
 `validation_heldout.sha256`: `4721720ea6cf857519f02f60407e6fe1a3228cc48d3941b159902b1f583e2ba8`

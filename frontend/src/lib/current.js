@@ -39,7 +39,7 @@ export function currentScope(ws, response) {
     const suggested = !listed.length && r.changed && r.status === "CONFIRMED" ? [`${r.title} (suggested deliverable, not yet agreed)`] : [];
     const tests = ws.tests.filter((t) => t.requirementKey === r.key && t.review !== "rejected");
     return {
-      key: r.key, title: r.title, status: r.status, changed: r.changed, version: r.versions.length, quotes: r.quotes,
+      key: r.key, title: r.title, status: r.status, excluded: Boolean(r.exclusion), changed: r.changed, version: r.versions.length, quotes: r.quotes,
       deliverables: [...listed, ...suggested],
       questions: original ? response.questions.filter((q) => q.requirement_ids.includes(r.rid)).map((q) => q.text) : [],
       dependsOn: edges.filter((e) => e.source === r.rid && !byRid.get(e.target)?.changed).map((e) => `${byRid.get(e.target)?.key || e.target}${e.inferred ? " (inferred)" : ""}`),
@@ -49,11 +49,14 @@ export function currentScope(ws, response) {
       stale: tests.filter((t) => t.stale).length,
     };
   });
-  const count = (status) => rows.filter((r) => r.status === status).length;
+  // A refusal is settled, so it is counted on its own and never as something still unclear.
+  const count = (status) => rows.filter((r) => r.status === status && !r.excluded).length;
   const decisions = (d) => ws.proposals.filter((p) => p.decision === d).length;
   const counts = {
     confirmed: count("CONFIRMED"), unclear: count("UNCLEAR"), missing: count("MISSING"),
+    excluded: rows.filter((r) => r.excluded).length,
     removed: ws.requirements.filter((r) => r.removed).length, changed: ws.requirements.filter((r) => r.changed).length,
+    conflicts: active.filter((r) => r.rid && !r.changed && response.requirements.find((q) => q.id === r.rid)?.is_contradiction).length,
     pending: decisions("pending"), clarify: decisions("clarify"), rejected: decisions("rejected"),
     staleTests: rows.reduce((n, r) => n + r.stale, 0),
   };
@@ -61,6 +64,7 @@ export function currentScope(ws, response) {
   if (counts.pending) reasons.push(`${counts.pending} proposed change(s) not decided.`);
   if (counts.clarify) reasons.push(`${counts.clarify} change(s) waiting for the client.`);
   if (counts.unclear) reasons.push(`${counts.unclear} requirement(s) unclear.`);
+  if (counts.conflicts) reasons.push(`${counts.conflicts} contradiction(s) in the original request not resolved.`);
   if (counts.missing) reasons.push(`${counts.missing} decision(s) missing.`);
   if (counts.staleTests) reasons.push(`${counts.staleTests} test(s) outdated by a change.`);
   if (rows.some((r) => r.lostPrerequisite)) reasons.push("Something depends on a removed requirement.");
@@ -85,7 +89,8 @@ export function currentBrief(scope) {
   return [
     "# Current project brief", "", `Status: ${scope.readiness}.`,
     ...part("Confirmed", by("CONFIRMED").map(described)),
-    ...part("Unclear", by("UNCLEAR").map(described)),
+    ...part("Unclear", by("UNCLEAR").filter((r) => !r.excluded).map(described)),
+    ...part("Excluded by the client", scope.rows.filter((r) => r.excluded).map(described)),
     ...part("Not yet decided", by("MISSING").map(described)),
     ...part("Deliverables", scope.rows.flatMap((r) => r.deliverables)),
     ...part("Questions for the client", scope.questions),

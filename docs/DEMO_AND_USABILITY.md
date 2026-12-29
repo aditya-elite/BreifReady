@@ -6,6 +6,8 @@ Rehearse with your own deployment first. Wording of generated items can differ b
 
 First: "We need an e-commerce website for a bakery. Product listings are required. Customer login is required. Admin dashboard is required. Online payment is required. Budget is INR 60,000. Delivery by 25 January 2027."
 
+Example buttons under the message boxes fill in further messages; they are analysed like any other text.
+
 Follow-up: "Payment integration venda. Cash on delivery mattum podhum. Budget 50,000 ah change pannunga."
 
 ## Three minutes
@@ -16,7 +18,7 @@ Follow-up: "Payment integration venda. Cash on delivery mattum podhum. Budget 50
 | 0:40 | Show Missing items and a client question. |
 | 1:00 | Tests tab: generate, open one test, approve it. |
 | 1:30 | Changes tab: paste the follow-up. Read the type and "Previous" box aloud before approving. |
-| 2:20 | Current scope: new counts and new wording. Tests tab: outdated marks. |
+| 2:20 | Current scope tab: new counts and new wording. Tests tab: outdated marks. |
 | 2:45 | Download the impact report. State that language reading is partial and a person decides. |
 
 ## Five minutes

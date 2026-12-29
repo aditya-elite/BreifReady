@@ -11,18 +11,46 @@ NEG = re.compile(r"\b(?:no|not|never|without|exclude[ds]?|out of scope|do not|do
 OPTIONAL = re.compile(r"\b(?:might|may|maybe|perhaps|optional|if|unless|once approved|pending (?:confirmation|approval|decision|review)|awaiting (?:confirmation|approval|decision|review)|after approval|after client approval|subject to|later|future|phase (?:two|three|four|[2-9]\d*|1\d+)|nice to have|consider|evaluat(?:e|ed|ion|ing)|assess(?:ed|ment)?|explor(?:e|ed|ing)|discuss(?:ed|ion)?|after the (?:website|launch|mvp|release))\b")
 BOUNDS = re.compile(r"\b(?:less than|under|below|up to|at most|maximum|more than|over|above|at least|minimum|between|around|about|approximately|within)\b")
 VAGUE = re.compile(r"\b(?:modern|fast|quick|asap|affordable|secure|scalable|professional|user-friendly|high-quality|easy to use|robust|simple)\b")
-CLAUSE = re.compile(r"[.!?;]+(?=\s|$)|\r?\n+|,\s*(?=(?:not|no|without|exclude|but|build|add|create|provide|deliver)\b)|\b(?:but|however|whereas|instead)\b")
+CLAUSE = re.compile(r"[.!?;\u0964]+(?=\s|$)|\r?\n+|,\s*(?=(?:not|no|without|exclude|but|build|add|create|provide|deliver)\b)|\b(?:but|however|whereas|instead)\b")
 
 # Limited explicit markers, not a general translation or NLI system. Use substring
 # matching for Indic words with combining marks (regex word bounds split graphemes).
 _FOREIGN_NEG = re.compile(r"\b(?:no es necesario|no se requiere|sin necesidad|ne\s+.{0,40}?\s+pas|pas nécessaire|non necessario|nicht erforderlich)\b|தேவையில்லை|அவசியமில்லை|தேவை இல்லை|வேண்டாம்|आवश्यक नहीं|ज़रूरी नहीं|की आवश्यकता नहीं",re.I)
 _FOREIGN_OPTION = re.compile(r"\b(?:opcional(?:es)?|facultati(?:f|ve|fs|ves)|optionnel(?:le|s|les)?|opzionale|optional)\b|விருப்பமானது|விருப்பத்திற்கு|விருப்பத்திற்குரியது|விருப்பமான|वैकल्पिक|यदि स्वीकृत",re.I)
 _CHOICE = re.compile(r"\beither\b.{0,120}\bor\b|\b(?:stripe|paypal|razorpay|wordpress|shopify|android|ios)\s+or\s+(?:stripe|paypal|razorpay|wordpress|shopify|android|ios)\b",re.I)
-def multilingual_risk(text: str) -> str | None:
+def _reading_risk(text: str, quote: str) -> str | None:
+    """Refusals, hedges and conditions in Hindi, Tamil, Hinglish and Tanglish, read for the clause that holds the quote."""
+    from app.services.language import detect_language, is_exclusion, interpret, _OPTIONAL, _POSTPONE, fold_script
+    if detect_language(text) == "english":
+        return None
+    q=normalise(quote).strip()
+    clauses=interpret(text)
+    own=[c for c in clauses if q in normalise(c["original"])] or [c for c in clauses if normalise(c["original"]).strip() in q] or clauses
+    for c in own:
+        if c["language"] == "english":
+            continue
+        if is_exclusion(c): return "An explicit multilingual exclusion marker requires review; do not commit as positive scope."
+        words=fold_script(c["original"])
+        if c["hedged"] or c["conditional"] or _OPTIONAL.search(words) or _POSTPONE.search(words):
+            return "An optional or conditional multilingual marker requires review."
+    return None
+
+def multilingual_risk(text: str, quote: str = "") -> str | None:
+    if text and quote:
+        found=_reading_risk(text,quote)
+        if found: return found
+        if normalise(quote).strip() in normalise(text) and _positive_own_clause(text,quote): return None
     t=normalise(text)
     if _FOREIGN_NEG.search(t):return "An explicit multilingual exclusion marker requires review; do not commit as positive scope."
     if _FOREIGN_OPTION.search(t):return "An optional or conditional multilingual marker requires review."
     return None
+
+def _positive_own_clause(text: str, quote: str) -> bool:
+    """True when the quote sits in its own non-English clause that carries no refusal or option marker."""
+    from app.services.language import interpret
+    q=normalise(quote).strip()
+    own=[normalise(c["original"]) for c in interpret(text) if q in normalise(c["original"])]
+    return bool(own) and not any(_FOREIGN_NEG.search(c) or _FOREIGN_OPTION.search(c) for c in own)
 
 def evidence_contexts(original: str, quote: str) -> list[str]:
     """Return all matching clause contexts. A repeated ambiguous quote is not proof."""
@@ -67,6 +95,14 @@ def scope_risk(title: str, description: str | None, quotes: list[str], original:
     source_pairs=actor_actions(" ".join(quotes))
     if pairs and source_pairs and not pairs <= source_pairs:
         return "The requested action is not supported for the stated actor."
+    from app.services.injection import contains_injection, genuine_part
+    from app.services.textnorm import normalise as _n
+    for quote in quotes:
+        if contains_injection(quote):
+            span=genuine_part(quote)
+            words=lambda x:set(re.findall(r"\w{3,}",_n(x)))-{"the","and","for","with","all"}
+            if span is None or not words(title) & words(quote[slice(*span)]) or contains_injection(title):
+                return "The quoted text is an instruction to the software, not a project requirement."
     quantitative = constraint_risk(claim, " ".join(quotes), original)
     if quantitative: return quantitative
     for quote in quotes:
@@ -75,7 +111,7 @@ def scope_risk(title: str, description: str | None, quotes: list[str], original:
         contexts = contexts or [evidence]
         contexts = [part for context in contexts for part in _scope_fragments(context,claim)]
         for context in contexts:
-            foreign=multilingual_risk(context)
+            foreign=multilingual_risk(context,quote)
             if foreign:return foreign
             if _CHOICE.search(context):return "An explicit alternative is unresolved; do not choose one option as confirmed scope."
         if any(historical(c) for c in contexts):

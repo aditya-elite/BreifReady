@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import re
 
-from app.services.language import CONCEPTS, concepts_in, interpret, read_values, _REMOVE
+from app.services.language import CONCEPTS, concepts_in, fold_script, interpret, read_values, same_date, sounds_like, _OPTIONAL, _POSTPONE, _REMOVE, _SET, _WANT
 
 _STOP = set("a an the and or to of for with in on is are be we i you it this that need needs want required please add change make website site app project new also".split())
 
@@ -28,7 +28,7 @@ def _profile(item) -> dict:
         "concepts": set(title_concepts or concepts_in(text)),
         "words": _words(item.title),
         "values": read_values(" ".join(item.quotes) or item.title),
-        "excluded": bool(_REMOVE.search(text)),
+        "excluded": bool(_REMOVE.search(fold_script(text))),
         "limit": bool(_LIMIT.search(item.title)),
     }
 
@@ -39,6 +39,8 @@ def _targets(clause: dict, profiles: list[dict]) -> list[dict]:
     scored = []
     for p in profiles:
         score = 3 * len(p["concepts"] & set(clause["concepts"])) + len(p["words"] & words)
+        # कैटलॉग and கேலரி are the English words in the register, written in another script.
+        score += len(sounds_like(clause["original"], p["words"] - words))
         if score:
             scored.append((score, p))
     if not scored:
@@ -47,7 +49,11 @@ def _targets(clause: dict, profiles: list[dict]) -> list[dict]:
     if any(p["item"].status != "MISSING" for _, p in scored):
         scored = [(s, p) for s, p in scored if p["item"].status != "MISSING"]
     best = max(s for s, _ in scored)
-    return [p for s, p in scored if s == best]
+    top = [p for s, p in scored if s == best]
+    # An item on record only as a refusal, with a positive item on the same topic, is not what a new wish refers to.
+    if len(top) > 1 and clause["intent"] != "remove" and any(not p["excluded"] for p in top):
+        top = [p for p in top if not p["excluded"]]
+    return top
 
 
 def _value_change(new: list[dict], old: list[dict]) -> str | None:
@@ -58,7 +64,7 @@ def _value_change(new: list[dict], old: list[dict]) -> str | None:
         previous = [o for o in old if group(o) == group(v)]
         if not previous:
             continue
-        if any(o["value"] == v["value"] for o in previous):
+        if any(o["value"] == v["value"] or (o["kind"] == v["kind"] == "date" and same_date(o["raw"], v["raw"])) for o in previous):
             verdict = verdict or "same"
         else:
             return "different"
@@ -72,6 +78,8 @@ def _classify(clause: dict, target: dict | None) -> tuple[str, str]:
             return "addition", "Adds something that is not in the current requirements."
         if intent == "remove":
             return "removal", "Asks to remove something, but it does not match a current requirement."
+        if intent == "modify" and clause["concepts"] and clause["normalized"].startswith(("Postpone", "Make optional")):
+            return "addition", "Names something that is not in the current requirements, as optional or for later."
         if intent == "modify":
             return "modification", "Asks for a change, but it does not match a current requirement."
         if clause["concepts"]:
@@ -94,11 +102,46 @@ def _classify(clause: dict, target: dict | None) -> tuple[str, str]:
         return "modification", f"Change wording refers to “{title}”."
     if change == "same":
         return "clarification", f"Repeats the value already recorded for “{title}”."
-    if item.status != "CONFIRMED":
+    if item.status != "CONFIRMED" and not target["excluded"]:
         return "clarification", f"Adds information to the open item “{title}”."
     if intent == "add":
         return "addition", f"Adds to the existing requirement “{title}”."
     return "clarification", f"Gives more detail about “{title}” without changing it."
+
+
+def _swap_value(title: str, clause_values: list[dict]) -> str | None:
+    """The recorded title with its old value replaced by the client's new one, when there is exactly one of each."""
+    kinds = {"money", "date", "duration", "pages"} | {v["kind"] for v in clause_values if v["kind"].startswith("count_")}
+    new = [v for v in clause_values if v["kind"] in kinds]
+    if len(new) != 1:
+        return None
+    family = {"date", "duration"} if new[0]["kind"] in ("date", "duration") else {new[0]["kind"]}
+    old = [v for v in read_values(title) if v["kind"] in family]
+    if len(old) != 1 or old[0]["raw"] not in title:
+        return None
+    raw = new[0]["raw"]
+    # Keep the recorded currency when the client gave a bare figure.
+    symbol = re.match(r"\s*(₹|\$|rs\.?|inr|usd)\s*", old[0]["raw"], re.I)
+    if new[0]["kind"] == "money" and symbol and re.match(r"\d", raw) and not re.search(r"rupe|rs\b|inr|ரூபாய்|रुप", raw, re.I):
+        raw = symbol.group() + raw
+    if {new[0]["kind"], old[0]["kind"]} == {"date", "duration"}:
+        return None  # "in 8 weeks" and a calendar date need different wording around them
+    return title.replace(old[0]["raw"], raw, 1)
+
+
+def suggested_wording(kind: str, clause: dict, target: dict | None) -> str | None:
+    """A derived title for the reviewer to accept or edit. It never contains a value the client did not write."""
+    if kind not in ("modification", "contradiction") or target is None:
+        return None
+    title, cue = target["item"].title, fold_script(clause["original"])
+    swapped = _swap_value(title, clause["values"])
+    if swapped:
+        return swapped
+    if kind == "modification" and _OPTIONAL.search(cue):
+        return f"{title} (optional)"
+    if kind == "modification" and _POSTPONE.search(cue):
+        return f"{title} (later phase)"
+    return None
 
 
 def _link_replacements(proposals: list[dict], message: str) -> list[dict]:
@@ -193,6 +236,9 @@ def reconcile(baseline: list, message: str) -> list[dict]:
         fresh = [c for c in clause["concepts"] if c not in known and c not in ("languages",)]
         if clause["intent"] == "add" and fresh:
             matches = []
+        # A wish for a listed thing that shares only a stray word with the register is still something new.
+        if clause["intent"] == "add" and matches and not clause["concepts"] and not any(p["excluded"] or p["limit"] for p in matches):
+            matches = []
         target = matches[0] if matches else None
         kind, reason = _classify(clause, target)
         if clause["suspicious"]:
@@ -224,6 +270,9 @@ def reconcile(baseline: list, message: str) -> list[dict]:
             "confidence": "uncertain" if ambiguities or kind == "unclassified" else "clear",
             "ambiguities": ambiguities,
             "topics": [CONCEPTS[c][0] for c in clause["concepts"]],
+            "proposed_wording": suggested_wording(kind, clause, target),
+            # More than one equally good match: the reviewer picks one or splits the change.
+            "candidates": [p["item"].key for p in matches[:6]] if len(matches) > 1 else [],
             "source": "rules",
         })
     proposals = _link_replacements(proposals, message)

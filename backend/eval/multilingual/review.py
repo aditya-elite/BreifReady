@@ -5,6 +5,12 @@
 
 In the CSV, correct type, target and uncertain where needed and put your name in "reviewer".
 Only rows with a reviewer name are written to the reviewed file.
+
+The set in eval/lifecycle works too; it gives one row per expected change:
+  python -m eval.multilingual.review export eval/lifecycle/changes_holdout.json labels.csv
+
+For independent labels, give the sheet to two people who have not seen the rules, with the type, target and
+uncertain columns cleared (add --blank), and compare their answers before importing one agreed sheet.
 """
 import csv
 import json
@@ -16,7 +22,7 @@ HERE = Path(__file__).parent
 FIELDS = ["id", "language", "baseline", "message", "type", "target", "uncertain", "reviewer"]
 
 
-def export(cases, out):
+def export(cases, out, blank=False):
     # utf-8-sig so spreadsheet programs show Tamil and Hindi correctly.
     with open(out, "w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, FIELDS)
@@ -24,7 +30,7 @@ def export(cases, out):
         for c in cases:
             want = c["expected"]
             writer.writerow({"id": c["id"], "language": c["language"], "baseline": "; ".join(f"{b['id']} {b['title']}" for b in c["baseline"]),
-                             "message": c["message"], "type": want["type"], "target": want["target"] or "", "uncertain": "yes" if want["uncertain"] else "no", "reviewer": ""})
+                             "message": c["message"], "type": "" if blank else want["type"], "target": "" if blank else want["target"] or "", "uncertain": "" if blank else "yes" if want["uncertain"] else "no", "reviewer": ""})
 
 
 def import_labels(cases, source):
@@ -45,12 +51,21 @@ def import_labels(cases, source):
     return reviewed, changed
 
 
+def flatten(data):
+    """The lifecycle set shares baselines and can expect several changes; the sheet needs one row for each."""
+    if isinstance(data, list):
+        return data
+    return [{"id": f"{c['id']}/{i}", "language": c["language"], "message": c["message"], "baseline": data["baselines"][c["baseline"]], "expected": want}
+            for c in data["cases"] for i, want in enumerate(c["expected"], start=1)]
+
+
 if __name__ == "__main__":
-    action, source, sheet, *rest = sys.argv[1:]
+    blank = "--blank" in sys.argv
+    action, source, sheet, *rest = [a for a in sys.argv[1:] if a != "--blank"]
     path = Path(source) if Path(source).exists() else HERE / source
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = flatten(json.loads(path.read_text(encoding="utf-8")))
     if action == "export":
-        export(data, sheet)
+        export(data, sheet, blank)
         print(f"{len(data)} rows written to {sheet}")
     else:
         rows, changed = import_labels(data, sheet)

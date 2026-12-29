@@ -1,4 +1,4 @@
-"""Round 2 behaviours: semantic support, occurrences, ambiguity, contradictions, relevance, dedupe, brief."""
+"""Semantic support, occurrences, ambiguity, contradictions, relevance, dedupe, brief."""
 from __future__ import annotations
 
 import pytest

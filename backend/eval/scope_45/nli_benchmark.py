@@ -4,7 +4,7 @@ from pathlib import Path
 from app.services.nli import load_model
 from app.services.verifier import verify_requirements
 from app.schemas.llm_output import LLMRequirement
-from eval.excellence.run_ablation import metrics
+from eval.scope_45.run_ablation import metrics
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--model-dir",required=True);p.add_argument("--max-cases",type=int,default=45);a=p.parse_args()
