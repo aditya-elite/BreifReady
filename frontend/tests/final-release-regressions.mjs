@@ -93,3 +93,48 @@ test('an already cancelled AI workspace request never reaches the provider', asy
     globalThis.fetch = original;
   }
 });
+
+test('current intelligence replaces old titles, never copies old offsets to approved follow-up text, and flags original dependencies', async () => {
+  const {currentAnalysis,currentTraceCsv} = await import('../src/lib/currentAnalysis.js');
+  const original = {
+    ...response, requirements:[req('Login'),{...req('Dashboard'),id:'R2'}],
+    intelligence:{requirements:[],constraints:[{id:'C1',requirement_id:'R1',metric:'limit',quote:'Login'}],
+      edges:[{source:'R2',target:'R1',relation:'depends_on',inferred:true}]},
+  };
+  const ws = change(mergeGenerated(createWorkspace(original),specs('Login check'),['R1']));
+  const actual = currentAnalysis(ws,original);
+  const changed = actual.rows.find(r=>r.key==='R1');
+  assert.equal(changed.title,'Email login');
+  assert.ok(changed.evidence.every(e=>e.start===null&&e.end===null));
+  assert.equal(changed.evidence[0].source,'reviewer_approved_client_quote');
+  assert.equal(actual.constraints.length,0);
+  assert.equal(actual.graph.edges.length,0);
+  assert.equal(actual.reviewLinks[0].target,'R1');
+  assert.equal(changed.testRecords[0].stale,true);
+  assert.match(currentTraceCsv(actual.rows),/Email login/);
+  assert.match(currentTraceCsv(actual.rows),/reviewer_approved_client_quote/);
+  assert.equal(original.requirements[0].title,'Login');
+});
+
+test('removed requirement disappears from current trace and graph; undo restores original edge', async () => {
+  const {currentAnalysis} = await import('../src/lib/currentAnalysis.js');
+  const baseline={...response,requirements:[req('Login'),{...req('Dashboard'),id:'R2'}],
+    intelligence:{requirements:[],constraints:[],edges:[{source:'R2',target:'R1',relation:'depends_on',inferred:true}]}};
+  let ws=addMessage(createWorkspace(baseline),'remove login','rules',[{type:'removal',target_key:'R1',instruction:'remove login',confidence:'clear',ambiguities:[]}]);
+  ws=decide(ws,ws.proposals[0].id,'approved');
+  let view=currentAnalysis(ws,baseline);
+  assert.deepEqual(view.rows.map(r=>r.key),['R2']);
+  assert.deepEqual(view.graph.nodes.map(n=>n.id),['R2']);
+  assert.equal(view.reviewLinks[0].reason,'Prerequisite removed or no longer applicable');
+  ws=undoDecision(ws,ws.proposals[0].id);
+  view=currentAnalysis(ws,baseline);
+  assert.equal(view.graph.edges.length,1);
+  assert.equal(view.reviewLinks.length,0);
+});
+
+test('undecided change never appears in current intelligence', async () => {
+  const {currentAnalysis}=await import('../src/lib/currentAnalysis.js');
+  const ws=addMessage(createWorkspace(response),'add chat','rules',[{type:'addition',target_key:null,instruction:'add chat',confidence:'clear',ambiguities:[]}]);
+  assert.equal(currentAnalysis(ws,response).rows.length,1);
+  assert.equal(currentAnalysis(ws,response).scope.counts.pending,1);
+});

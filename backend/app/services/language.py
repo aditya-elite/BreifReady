@@ -246,7 +246,7 @@ _RELATIVE = _rx(
 _COUNTED = {
     "admins": r"admins?|அட்மின்\w*|एडमिन", "users": r"users?|members?|customers?|பயனர்\w*|यूज़र\w*|यूजर\w*",
     "products": r"products?|items?|பொருட்கள்\w*|प्रोडक्ट\w*", "branches": r"branch(?:es)?|கிளை\w*|शाखा\w*",
-    "languages": r"languages?|மொழி\w*|भाषा\w*", "staff": r"staff|employees?|people|பேர்|लोग\w*", "photos": r"photos?|images?|pictures?|புகைப்பட\w*|போட்டோ\w*|फोटो\w*|फ़ोटो\w*",
+    "languages": r"languages?|மொழி\w*|भाषा\w*", "staff": r"staff|employees?|people|per(?:\s+ku|ukku)|பேர்|लोग\w*", "photos": r"photos?|images?|pictures?|புகைப்பட\w*|போட்டோ\w*|फोटो\w*|फ़ोटो\w*",
 }
 _WORD_NUMBERS = {
     "do": 2, "chaar": 4, "இரண்டு": 2, "மூன்று": 3, "நான்கு": 4, "twelve": 12, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,

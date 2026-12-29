@@ -87,6 +87,15 @@ def _classify(clause: dict, target: dict | None) -> tuple[str, str]:
         return "unclassified", "No recognised topic or change wording."
     item = target["item"]
     change = _value_change(clause["values"], target["values"])
+    # Staff, people and users are comparable ONLY when both sides explicitly
+    # refer to the same administrative-access requirement. Keep other counts separate.
+    admin_access = lambda text: bool({"login", "dashboard"} <= set(concepts_in(text)))
+    if change is None and item.status == "CONFIRMED" and admin_access(item.title) and admin_access(clause["original"]):
+        roles = {"count_users", "count_staff", "count_admins"}
+        old_counts = {v["value"] for v in target["values"] if v["kind"] in roles}
+        new_counts = {v["value"] for v in clause["values"] if v["kind"] in roles}
+        if len(old_counts) == len(new_counts) == 1:
+            change = "same" if old_counts == new_counts else "different"
     title = item.title
     if intent == "remove":
         return "removal", f"Removal wording refers to “{title}”."
@@ -195,7 +204,7 @@ def _pays_in_person_instead(clause: dict, target: dict | None) -> bool:
     # online requirement even when language interpretation sees "nothing online"
     # as a refusal. An explicit removal command still remains a removal.
     if clause["intent"] == "remove":
-        return bool(re.search(r"\bonline\s+kuch\s+nah(?:i|in)\b|\bnothing online\b", text, re.I)) and not bool(re.search(r"\b(?:remove|drop|delete|cancel|hata|nikaal|nikal|venda|vendam)\b", text, re.I))
+        return bool(re.search(r"\bonline\s+(?:kuch\s+nah(?:i|in)|vend(?:a|am)|venam)\b|\bnothing online\b", text, re.I)) and not bool(re.search(r"\b(?:remove|drop|delete|cancel|hata|nikaal|nikal)\b", text, re.I))
     return clause["intent"] in ("statement", "confirm", "add")
 
 

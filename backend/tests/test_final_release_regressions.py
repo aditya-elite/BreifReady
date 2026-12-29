@@ -61,3 +61,37 @@ def test_optional_or_delayed_payment_is_not_an_exclusion(message):
 def test_explicit_offline_replacement_remains_a_removal():
     (proposal,) = reconcile(PAYMENT, "Remove online payment and accept cash only")
     assert proposal["type"] == "removal"
+
+
+ADMIN = [RegisterItem(key="R1", title="Admin login for 2 users", status="CONFIRMED", quotes=["Admin login for 2 users"])]
+
+
+@pytest.mark.parametrize("message", [
+    "Five staff need the admin login.",
+    "Admin login 4 per ku venum.",
+    "Admin login for 3 people.",
+])
+def test_count_of_same_admin_access_group_is_compared(message):
+    (p,) = reconcile(ADMIN, message)
+    assert (p["type"], p["target_key"]) == ("contradiction", "R1")
+
+
+@pytest.mark.parametrize("message", [
+    "Admin login for 2 people.",
+    "Admin login 2 per ku venum.",
+    "We have 5 staff in the office.",
+])
+def test_equal_count_or_unrelated_staff_does_not_conflict(message):
+    assert all(p["type"] != "contradiction" for p in reconcile(ADMIN,message))
+
+
+def test_explicit_admin_count_modification_stays_modification():
+    (p,) = reconcile(ADMIN, "Change admin login to 4 users.")
+    assert p["type"] == "modification"
+
+
+def test_tanglish_exclusive_payment_statement_is_conflict_not_command():
+    (p,) = reconcile(PAYMENT, "Fees cash la dhaan vaanguvom, online venda.")
+    assert (p["type"], p["target_key"]) == ("contradiction", "R1")
+    (p,) = reconcile(PAYMENT, "Payment integration venda.")
+    assert p["type"] == "removal"

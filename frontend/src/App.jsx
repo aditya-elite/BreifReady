@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { analyzeRequest } from "./api/analyze.js";
 import { IntelligencePanel } from "./components/IntelligencePanel.jsx";
+import { CurrentIntelligencePanel } from "./components/CurrentIntelligencePanel.jsx";
+import { currentAnalysis } from "./lib/currentAnalysis.js";
 import { traceRows, readinessReport, reviewGate } from "./lib/traceability.js";
 import { compareAnalyses } from "./lib/impact.js";
 import { ActionBar } from "./components/ActionBar.jsx";
@@ -41,6 +43,13 @@ import { formatBriefMarkdown, formatBriefText, formatQuestions } from "./lib/for
 const TOAST_MS = 2200;
 
 const isAppHash = () => window.location.hash === "#analyse";
+
+function OriginalAnalysisSection({ collapsed, children }) {
+  return collapsed ? <details className="rounded-lg border border-slate-200 p-3">
+    <summary className="cursor-pointer font-semibold text-slate-700">Original analysis and revision history (baseline only)</summary>
+    <div className="mt-3 space-y-4">{children}</div>
+  </details> : <>{children}</>;
+}
 
 export default function App() {
   // The cover page is the default; "#analyse" opens the tool (deep-linkable, back button works).
@@ -306,6 +315,7 @@ export default function App() {
 
   // What people read, copy and print: the draft with approved changes applied.
   const view = approvedView(draft, workspace);
+  const hasCurrentChanges = Boolean(workspace?.requirements.some(r => r.changed || r.removed || !r.inLatest));
   const shown = editing ? draft : view.draft;
   const exportIntelligence = result ? approvedIntelligence(result.response.intelligence, view.affected) : null;
   const warnings = result ? languageWarnings(result.response.requirements, readings) : {};
@@ -318,7 +328,7 @@ export default function App() {
     const fn = format === "markdown" ? formatBriefMarkdown : formatBriefText;
     const prepared = {...toFormatDraft(view.draft), analysisMode:result.isSample?"sample":result.response.analysis_mode||"provider", intelligence: exportIntelligence || null, localOmissions: result.response.local_omissions ?? null, changeReview: comparison ? { acknowledged: reviewed, ...comparison } : null};
     const extra = appendix(workspace);
-    const out = format === "json" ? JSON.stringify({currentScope: workspace ? currentScope(workspace, result.response) : null, workspace, draft: prepared, projectType: result.response.project_type, sample: result.isSample, sources: sourceHistory, revisionHistory: revisionLog, originalAnalysis: {traceability: traceRows(result.response), readiness: readinessReport(result.response,reviewed)}}, null, 2) : fn(prepared, result.response.project_type) + (extra ? "\n" + extra : "");
+    const out = format === "json" ? JSON.stringify({currentScope: workspace ? currentScope(workspace, result.response) : null, currentAnalysis: workspace ? currentAnalysis(workspace, result.response) : null, workspace, draft: prepared, projectType: result.response.project_type, sample: result.isSample, sources: sourceHistory, revisionHistory: revisionLog, originalAnalysis: {traceability: traceRows(result.response), readiness: readinessReport(result.response,reviewed)}}, null, 2) : fn(prepared, result.response.project_type) + (extra ? "\n" + extra : "");
     const ok = await copyText(out);
     showToast(ok ? "Copied!" : "Copy failed \u2014 select the text and copy it manually", ok);
   };
@@ -542,10 +552,13 @@ export default function App() {
 
             <TabView id="advanced" active={tab}>
               <details key={result.text} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="advanced" open={advancedOpen} onToggle={(e) => setAdvancedOpen(e.currentTarget.open)}>
-                <summary className="cursor-pointer font-semibold text-indigo-800">Advanced analysis (original message){!reviewed ? " · Review changes before export" : ""}</summary>
+                <summary className="cursor-pointer font-semibold text-indigo-800">Advanced analysis ({hasCurrentChanges ? "current scope" : "original message"}){!reviewed ? " · Review changes before export" : ""}</summary>
                 <div className="mt-4 space-y-4">
+              {hasCurrentChanges && reviewed && <CurrentIntelligencePanel workspace={workspace} response={result.response} reviewed={reviewed} onFocusScope={()=>selectTab("scope")}/>}
+              <OriginalAnalysisSection collapsed={hasCurrentChanges && reviewed}>
               <IntelligencePanel response={result.response} comparison={comparison} reviewed={reviewed} onReview={(decisions)=>{if(!reviewGate(comparison,decisions).canAccept)return;setReviewed(true);setRevisionLog(log=>[...log,{decision:"acknowledged_for_draft",decisions,comparison,snapshot:resultRef.current}].slice(-12));}} revisionLog={revisionLog} onReject={previousAnalysis && !reviewed ? rejectCandidate : null} onFocusRequirement={focusRequirement} />
               <ClarificationPanel key={result.text} response={result.response} history={sourceHistory} busy={loading} sample={result.isSample} onSubmit={handleClarify} />
+              </OriginalAnalysisSection>
                 </div>
               </details>
             </TabView>
